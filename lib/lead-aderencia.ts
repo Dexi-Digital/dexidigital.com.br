@@ -6,6 +6,10 @@
  * O site do Fykos (repositório separado, Astro) replica as opções em
  * src/lib/aderencia.ts — mudou um `value` aqui, mude lá também.
  *
+ * `site` e `faturamento` são opcionais: o fykos.com.br/acesso só os pede no
+ * modo diagnóstico de prontidão (Agentic Commerce). Valor inválido é
+ * descartado, nunca recusa o lead.
+ *
  * Sem imports com alias: roda no Next e no `node --test`.
  */
 
@@ -38,8 +42,25 @@ export const DESAFIOS: Opcao[] = [
   { value: 'entrada-demanda', label: 'Atendimento de entrada sem qualificação ou sem transição ao vendedor' },
   { value: 'rastreabilidade', label: 'Pouca rastreabilidade das ações comerciais' },
   { value: 'gestao-carteira', label: 'Gestão de carteira com financiamento próprio: cobrança e renegociação' },
+  { value: 'agentes-ia', label: 'Ser encontrado e acionado por agentes de IA' },
   { value: 'outro', label: 'Outro' },
 ];
+
+export const FATURAMENTO_ANUAL: Opcao[] = [
+  { value: 'ate-1mm', label: 'Até R$ 1 milhão' },
+  { value: '1mm-12mm', label: 'De R$ 1 a 12 milhões' },
+  { value: '12mm-50mm', label: 'De R$ 12 a 50 milhões' },
+  { value: '50mm-300mm', label: 'De R$ 50 a 300 milhões' },
+  { value: 'acima-300mm', label: 'Acima de R$ 300 milhões' },
+  { value: 'nao-informar', label: 'Prefiro não informar' },
+];
+
+/**
+ * Faixas abaixo do mínimo do diagnóstico gratuito. Se o corte mudar, mude também
+ * a cópia no site do Fykos (src/lib/aderencia.ts) e o texto do requisito que a
+ * pessoa lê (src/lib/diagnostico.ts), ou o lead é marcado com outra regra.
+ */
+export const FATURAMENTO_ABAIXO_DO_MINIMO: readonly string[] = ['ate-1mm'];
 
 export const ORIGENS = ['dexi', 'fykos'] as const;
 export type Origem = (typeof ORIGENS)[number];
@@ -62,6 +83,8 @@ export interface LeadAderencia {
   tamanhoOperacao: string;
   desafio: string;
   crm: string;
+  site: string;
+  faturamento: string;
   origem: Origem;
   cta: string;
   pagina: string;
@@ -116,6 +139,27 @@ export function dominioDaOrigem(origem: Origem): string {
   return DOMINIO_POR_ORIGEM[origem];
 }
 
+export function abaixoDoMinimo(faturamento: string): boolean {
+  return FATURAMENTO_ABAIXO_DO_MINIMO.includes(faturamento);
+}
+
+const ESQUEMA = /^[a-z][a-z0-9+.-]*:/i;
+
+/** Site digitado de qualquer jeito vira URL http(s) ou vazio. Nunca lança. */
+export function normalizarSite(valor: unknown): string {
+  const bruto = texto(valor, 1000);
+  if (!bruto || bruto.length > 200) return '';
+  try {
+    const url = new URL(ESQUEMA.test(bruto) ? bruto : `https://${bruto}`);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return '';
+    // Domínio com sufixo de letras (.com, .br): descarta IP e texto solto.
+    if (!/\.[a-z]{2,}$/i.test(url.hostname)) return '';
+    return url.href;
+  } catch {
+    return '';
+  }
+}
+
 export function validarLeadAderencia(corpo: unknown): ResultadoValidacao {
   if (!ehObjeto(corpo)) return { ok: false, erro: 'Requisição inválida.' };
 
@@ -137,6 +181,8 @@ export function validarLeadAderencia(corpo: unknown): ResultadoValidacao {
     tamanhoOperacao: texto(corpo.tamanhoOperacao, 50),
     desafio: texto(corpo.desafio, 50),
     crm: texto(corpo.crm, 100),
+    site: normalizarSite(corpo.site),
+    faturamento: opcaoValida(FATURAMENTO_ANUAL, texto(corpo.faturamento, 50)) ? texto(corpo.faturamento, 50) : '',
     origem,
     cta: slug(corpo.cta, 60) || 'direto',
     pagina: texto(corpo.pagina, 300),
@@ -172,12 +218,15 @@ export function validarLeadAderencia(corpo: unknown): ResultadoValidacao {
  */
 export function montarRegistroLead(lead: LeadAderencia): RegistroLead {
   const linhas = [
+    ...(abaixoDoMinimo(lead.faturamento) ? ['[Abaixo do perfil do diagnóstico gratuito]'] : []),
     '[Conversa de aderência]',
     `Cargo: ${lead.cargo}`,
     `Segmento: ${rotulo(SEGMENTOS, lead.segmento)}`,
     `Tamanho da operação: ${rotulo(TAMANHOS_OPERACAO, lead.tamanhoOperacao)}`,
     `Desafio mais relevante: ${rotulo(DESAFIOS, lead.desafio)}`,
     `CRM: ${lead.crm || 'Não informado'}`,
+    ...(lead.site ? [`Site: ${lead.site}`] : []),
+    ...(lead.faturamento ? [`Faturamento anual: ${rotulo(FATURAMENTO_ANUAL, lead.faturamento)}`] : []),
     `Origem: ${dominioDaOrigem(lead.origem)} · CTA: ${lead.cta}`,
   ];
   if (lead.pagina) linhas.push(`Página: ${lead.pagina}`);

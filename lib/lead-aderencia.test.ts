@@ -5,6 +5,9 @@ import {
   montarRegistroLead,
   cabecalhosCors,
   escaparHtml,
+  normalizarSite,
+  abaixoDoMinimo,
+  FATURAMENTO_ANUAL,
 } from './lead-aderencia.ts';
 
 const VALIDO = {
@@ -117,6 +120,56 @@ test('montarRegistroLead: rótulos legíveis, CRM opcional e rastreio de origem'
   assert.match(registro.message, /Origem: fykos\.com\.br · CTA: hero/);
   assert.match(registro.message, /UTM: utm_source=linkedin/);
   assert.equal(montarRegistroLead(leadValido({ whatsapp: '' })).phone, null);
+});
+
+test('desafio agentes-ia é aceito', () => {
+  assert.equal(leadValido({ desafio: 'agentes-ia' }).desafio, 'agentes-ia');
+});
+
+test('site e faturamento são opcionais', () => {
+  const lead = leadValido();
+  assert.equal(lead.site, '');
+  assert.equal(lead.faturamento, '');
+});
+
+test('normalizarSite: completa protocolo, aceita só http(s), nunca lança', () => {
+  assert.equal(normalizarSite('  grupo.com.br '), 'https://grupo.com.br/');
+  assert.equal(normalizarSite('http://grupo.com.br/estoque'), 'http://grupo.com.br/estoque');
+  assert.equal(normalizarSite('javascript:alert(1)'), '');
+  assert.equal(normalizarSite('ftp://grupo.com.br'), '');
+  assert.equal(normalizarSite('não sei'), '');
+  assert.equal(normalizarSite(42), '');
+  assert.equal(normalizarSite('a'.repeat(300) + '.com'), '');
+});
+
+test('site inválido é descartado sem recusar o lead', () => {
+  assert.equal(leadValido({ site: 'javascript:alert(1)' }).site, '');
+  assert.equal(leadValido({ site: 'grupo.com.br' }).site, 'https://grupo.com.br/');
+});
+
+test('faturamento: só valores da lista', () => {
+  assert.equal(leadValido({ faturamento: '12mm-50mm' }).faturamento, '12mm-50mm');
+  assert.equal(leadValido({ faturamento: 'bilhoes' }).faturamento, '');
+});
+
+test('abaixoDoMinimo: só ate-1mm', () => {
+  assert.equal(abaixoDoMinimo('ate-1mm'), true);
+  assert.equal(abaixoDoMinimo('nao-informar'), false);
+  assert.equal(abaixoDoMinimo(''), false);
+  assert.equal(FATURAMENTO_ANUAL.length, 6);
+});
+
+test('montarRegistroLead: site, faturamento e marca de abaixo do perfil', () => {
+  const normal = montarRegistroLead(leadValido({ site: 'grupo.com.br', faturamento: '12mm-50mm' }));
+  assert.ok(normal.message.startsWith('[Conversa de aderência]'));
+  assert.match(normal.message, /Site: https:\/\/grupo\.com\.br\//);
+  assert.match(normal.message, /Faturamento anual: De R\$ 12 a 50 milhões/);
+
+  const abaixo = montarRegistroLead(leadValido({ faturamento: 'ate-1mm' }));
+  assert.ok(abaixo.message.startsWith('[Abaixo do perfil do diagnóstico gratuito]\n[Conversa de aderência]'));
+
+  const semCampos = montarRegistroLead(leadValido());
+  assert.doesNotMatch(semCampos.message, /Site:|Faturamento anual:/);
 });
 
 test('escaparHtml neutraliza marcação', () => {
