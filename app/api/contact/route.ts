@@ -10,9 +10,11 @@ import {
   escaparHtml,
   rotulo,
   dominioDaOrigem,
+  abaixoDoMinimo,
   SEGMENTOS,
   TAMANHOS_OPERACAO,
   DESAFIOS,
+  FATURAMENTO_ANUAL,
   type LeadAderencia,
 } from '@/lib/lead-aderencia';
 
@@ -118,8 +120,12 @@ async function sendContactNotification(lead: LeadAderencia): Promise<void> {
     ['Tamanho da operação', rotulo(TAMANHOS_OPERACAO, lead.tamanhoOperacao)],
     ['Desafio mais relevante', rotulo(DESAFIOS, lead.desafio)],
     ['CRM', lead.crm || 'Não informado'],
+    ['Site', lead.site || 'Não informado'],
+    ['Faturamento anual', lead.faturamento ? rotulo(FATURAMENTO_ANUAL, lead.faturamento) : 'Não informado'],
     ['Origem', `${origem} · CTA ${lead.cta}`],
   ];
+  const tipo = lead.cta.startsWith('agentic-commerce') ? 'Diagnóstico de prontidão' : 'Conversa de aderência';
+  const prefixo = abaixoDoMinimo(lead.faturamento) ? '[Abaixo do perfil] ' : '';
   const tabela = linhas
     .map(
       ([campo, valor]) => `
@@ -135,7 +141,7 @@ async function sendContactNotification(lead: LeadAderencia): Promise<void> {
     await resend.emails.send({
       from: FROM_EMAIL,
       to: INTERNAL_EMAIL,
-      subject: `Conversa de aderência: ${lead.empresa} (${origem})`,
+      subject: `${prefixo}${tipo}: ${lead.empresa} (${origem})`,
       html: `
 <!DOCTYPE html>
 <html>
