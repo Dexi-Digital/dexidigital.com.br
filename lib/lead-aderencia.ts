@@ -55,7 +55,11 @@ export const FATURAMENTO_ANUAL: Opcao[] = [
   { value: 'nao-informar', label: 'Prefiro não informar' },
 ];
 
-/** Faixas abaixo do mínimo do diagnóstico gratuito. Único lugar a mudar se o corte mudar. */
+/**
+ * Faixas abaixo do mínimo do diagnóstico gratuito. Se o corte mudar, mude também
+ * a cópia no site do Fykos (src/lib/aderencia.ts) e o texto do requisito que a
+ * pessoa lê (src/lib/diagnostico.ts), ou o lead é marcado com outra regra.
+ */
 export const FATURAMENTO_ABAIXO_DO_MINIMO: readonly string[] = ['ate-1mm'];
 
 export const ORIGENS = ['dexi', 'fykos'] as const;
