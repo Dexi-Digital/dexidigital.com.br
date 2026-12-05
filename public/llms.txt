@@ -1,12 +1,13 @@
 # Dexi Digital
 
-> A Dexi Digital desenvolve tecnologia para decisões comerciais de alto valor: sistemas que transformam dados da operação em prioridades e ações comerciais. Criadora do Fykos, produto de inteligência e execução comercial.
+> A Dexi Digital desenvolve tecnologia para decisões comerciais de alto valor: sistemas que transformam dados da operação em prioridades e ações comerciais. Criadora do Fykos, Agentic Revenue Platform com duas frentes: Agentic Commerce e Revenue OS.
 
 A Dexi identifica oportunidades relevantes nos dados da operação, orquestra a próxima ação com regras de negócio e executa processos com supervisão e rastreabilidade, para que a receita que já está na base vire previsibilidade de venda. Atua principalmente com grupos automotivos, além de construtoras e incorporadoras (gestão de carteira para quem financia com recursos próprios: cobrança periódica com o código de barras tirado do sistema da empresa e encaminhamento para renegociação humana) e clínicas no Brasil.
 
 ## Produto
 
-- [O Fykos](https://dexidigital.com.br/o-fykos): produto de inteligência e execução comercial da Dexi: da oportunidade identificada à ação executada, com controle
+- [O Fykos](https://dexidigital.com.br/o-fykos): Agentic Revenue Platform da Dexi: Agentic Commerce (ser encontrado e acionado por agentes de IA) e Revenue OS (inteligência e execução comercial)
+- [Fykos Agentic Commerce](https://fykos.com.br/agentic-commerce/): programa Founding Partners e diagnóstico de prontidão para agentes de IA
 - [Metodologia](https://dexidigital.com.br/metodologia): como a Dexi implementa e opera o Fykos
 - [WebOS](https://dexidigital.com.br/produtos/webos): produto de infraestrutura web da Dexi
 
