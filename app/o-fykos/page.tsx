@@ -3,15 +3,17 @@ import TrackedCTA from '@/components/ui/TrackedCTA';
 import { getFykosSchema } from '@/lib/structured-data';
 
 const DESCRICAO =
-  'O Fykos é o produto da Dexi para inteligência e execução comercial: atua sobre os sistemas existentes, identifica oportunidades, orienta a próxima ação e executa processos dentro de regras definidas, com rastreabilidade.';
+  'O Fykos, plataforma da Dexi, tem duas frentes: Agentic Commerce, para ser encontrado e acionado por agentes de IA, e Revenue OS, para identificar oportunidades e executar a próxima ação comercial com controle.';
 
 export const metadata = buildMeta({
-  title: 'O Fykos: inteligência e execução comercial',
-  description:
-    'O Fykos, produto da Dexi, identifica oportunidades nos sistemas que a empresa já usa e executa a próxima ação comercial dentro de regras definidas.',
+  title: 'O Fykos: Agentic Revenue Platform',
+  description: DESCRICAO,
   path: '/o-fykos',
   keywords: [
     'Fykos',
+    'Agentic Commerce',
+    'Agentic Revenue Platform',
+    'Revenue OS',
     'inteligência comercial',
     'execução comercial',
     'camada de inteligência sobre CRM',
@@ -132,12 +134,63 @@ export default function OFykosPage() {
         </div>
       </section>
 
-      {/* Fluxo de trabalho */}
+      {/* Duas frentes do Fykos (Agentic Revenue Platform) */}
+      <section id="duas-frentes" className="section bg-[var(--bg-primary)] border-b border-[var(--border-subtle)]">
+        <div className="container">
+          <div className="max-w-5xl mx-auto">
+            <div className="section-header text-center">
+              <p className="text-overline mb-2">AGENTIC REVENUE PLATFORM</p>
+              <h2 className="text-h2">Da recomendação da IA à venda fechada</h2>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="card p-6 md:p-8 text-left flex flex-col">
+                <p className="text-overline mb-3">NOVO · FOUNDING PARTNERS</p>
+                <h3 className="text-h4 mb-2">Agentic Commerce</h3>
+                <p className="text-body-sm text-[var(--text-secondary)] mb-6">
+                  Prepara sua operação para ser encontrada e acionada por agentes de IA. Em
+                  implantação no programa Founding Partners, que começa por um diagnóstico de
+                  prontidão.
+                </p>
+                <div className="mt-auto">
+                  <TrackedCTA
+                    type="custom"
+                    location="o-fykos-agentic"
+                    variant="secondary"
+                    text="Conhecer o Agentic Commerce →"
+                    href="https://fykos.com.br/agentic-commerce/?utm_source=dexidigital&utm_medium=site&utm_content=dexi-o-fykos"
+                  />
+                </div>
+              </div>
+
+              <div className="card p-6 md:p-8 text-left flex flex-col">
+                <p className="text-overline mb-3">INTELIGÊNCIA E EXECUÇÃO COMERCIAL</p>
+                <h3 className="text-h4 mb-2">Revenue OS</h3>
+                <p className="text-body-sm text-[var(--text-secondary)] mb-6">
+                  Identifica oportunidades nos sistemas que a empresa já usa e executa a próxima ação
+                  comercial dentro de regras definidas, com cada etapa registrada.
+                </p>
+                <div className="mt-auto">
+                  <TrackedCTA
+                    type="custom"
+                    location="o-fykos-revenue-os"
+                    variant="secondary"
+                    text="Como funciona"
+                    href="#como-funciona"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Fluxo de trabalho (Revenue OS) */}
       <section id="como-funciona" className="section bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
         <div className="container">
           <div className="max-w-5xl mx-auto">
             <div className="section-header text-center">
-              <p className="text-overline mb-2">FLUXO DE TRABALHO</p>
+              <p className="text-overline mb-2">REVENUE OS · COMO FUNCIONA</p>
               <h2 className="text-h2">Quatro etapas, do sinal ao resultado</h2>
             </div>
 

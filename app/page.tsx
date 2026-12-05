@@ -20,6 +20,7 @@ export const metadata = buildMeta({
     'priorização de oportunidades',
     'decisões comerciais de alto valor',
     'Fykos',
+    'Agentic Commerce',
     'sistema operacional de receita',
     'grupos automotivos',
     'integração com CRM',
@@ -244,15 +245,31 @@ export default function HomePage() {
           <div className="max-w-5xl mx-auto grid md:grid-cols-5 gap-8 items-center">
             <div className="md:col-span-3 text-left">
               <p className="text-overline mb-2">O PRODUTO</p>
-              <h2 className="text-h2 mb-4">Fykos: inteligência e execução comercial</h2>
+              <h2 className="text-h2 mb-4">Fykos: Agentic Revenue Platform</h2>
               <p className="text-body text-[var(--text-secondary)]">
-                A Dexi é a empresa. O Fykos é o produto que desenvolvemos para levar a oportunidade
-                identificada até a ação executada, com regras definidas e cada etapa relevante
-                registrada.
+                A Dexi é a empresa. O Fykos é a plataforma que desenvolvemos, da recomendação da IA à
+                venda fechada, em duas frentes:
               </p>
+              <ul className="mt-4 space-y-2 text-body text-[var(--text-secondary)]">
+                <li>
+                  <strong className="text-[var(--text-primary)]">Agentic Commerce</strong> prepara sua
+                  operação para ser encontrada e acionada por agentes de IA.
+                </li>
+                <li>
+                  <strong className="text-[var(--text-primary)]">Revenue OS</strong> identifica
+                  oportunidades e executa a próxima ação comercial com controle.
+                </li>
+              </ul>
             </div>
-            <div className="md:col-span-2 flex md:justify-end">
+            <div className="md:col-span-2 flex flex-col items-start gap-4 md:items-end">
               <TrackedCTA type="synapse" location="fykos" variant="secondary" text="Conhecer o Fykos →" />
+              <TrackedCTA
+                type="custom"
+                variant="link"
+                location="fykos-agentic"
+                text="Agentic Commerce →"
+                href="https://fykos.com.br/agentic-commerce/?utm_source=dexidigital&utm_medium=site&utm_content=dexi-home"
+              />
             </div>
           </div>
         </div>

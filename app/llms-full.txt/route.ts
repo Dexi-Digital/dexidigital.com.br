@@ -44,7 +44,7 @@ export async function GET() {
   const linhas: string[] = [
     '# Dexi Digital: conteúdo completo',
     '',
-    '> A Dexi Digital desenvolve tecnologia para decisões comerciais de alto valor: sistemas que transformam dados da operação em prioridades e ações comerciais. Criadora do Fykos, produto de inteligência e execução comercial.',
+    '> A Dexi Digital desenvolve tecnologia para decisões comerciais de alto valor: sistemas que transformam dados da operação em prioridades e ações comerciais. Criadora do Fykos, Agentic Revenue Platform com duas frentes: Agentic Commerce e Revenue OS.',
     '',
     '## Quem a Dexi atende',
     '',
