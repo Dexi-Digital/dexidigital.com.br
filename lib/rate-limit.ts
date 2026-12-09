@@ -126,6 +126,10 @@ export const RATE_LIMITS = {
   leadMagnet: { maxRequests: 10, windowSeconds: 600 },
   // Newsletter do blog: 5 requests per 10 minutes
   newsletter: { maxRequests: 5, windowSeconds: 600 },
+  // Página de evento (/ai-festival): 30 por 10 minutos. Mais folgado que os
+  // outros formulários porque quem recebe o link costuma abrir no celular, e a
+  // operadora põe muita gente atrás do mesmo IP.
+  eventoFeedback: { maxRequests: 30, windowSeconds: 600 },
   // Identify API: 30 requests per minute (higher for analytics)
   identify: { maxRequests: 30, windowSeconds: 60 },
 } as const;
