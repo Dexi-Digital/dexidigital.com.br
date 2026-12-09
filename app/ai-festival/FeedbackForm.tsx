@@ -12,7 +12,7 @@ const WHATSAPP = getWhatsAppUrl('Olá! Estive no AI Festival em Uberlândia e qu
 
 /**
  * Formulário do fim da página /ai-festival. Envia para /api/ai-festival, que
- * manda a resposta por e-mail. Regras dos campos: lib/feedback-evento.ts.
+ * grava a resposta e avisa por e-mail. Regras dos campos: lib/feedback-evento.ts.
  */
 export default function FeedbackForm() {
   const [campos, setCampos] = useState(CAMPOS_INICIAIS);
@@ -80,8 +80,8 @@ export default function FeedbackForm() {
         </div>
         <h3 className="text-h4 mb-2">Resposta enviada</h3>
         <p className="text-body-sm text-[var(--text-secondary)]">
-          Sua resposta foi para o e-mail da Lorrayne. Se fizer sentido continuar a conversa, ela retorna pelo telefone
-          que você informou.
+          Sua resposta foi registrada e vai para a Lorrayne. Se fizer sentido continuar a conversa, ela retorna pelo
+          telefone que você informou.
         </p>
       </div>
     );

@@ -1,11 +1,11 @@
 /**
  * Formulário da página /ai-festival: quem esteve no evento deixa nome,
- * empresa, telefone e o que achou. A resposta vira um e-mail para a caixa
- * interna (app/api/ai-festival/route.ts).
+ * empresa, telefone e o que achou. A rota (app/api/ai-festival/route.ts)
+ * grava a resposta no banco interno (lib/evento-db.ts) e avisa a caixa
+ * interna por e-mail.
  *
  * Não vai para a tabela `leads` do Supabase: o formulário não pede e-mail, e
- * a coluna `email` é obrigatória lá. Por isso a rota só responde sucesso
- * depois que o envio do e-mail deu certo.
+ * a coluna `email` é obrigatória lá.
  *
  * Sem imports com alias: roda no Next e no `node --test`.
  */

@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { checkRateLimit, getClientIP, RATE_LIMITS } from '@/lib/rate-limit';
 import { validarFeedbackEvento, montarEmailFeedback } from '@/lib/feedback-evento';
+import { salvarRespostaEvento, marcarEmailEnviado } from '@/lib/evento-db';
 
-const isDev = process.env.NODE_ENV !== 'production';
+const EVENTO = 'ai-festival';
 
 const FROM_EMAIL = process.env.EMAIL_FROM || 'Dexi Digital <contato@dexidigital.com.br>';
 // Destino próprio da página do evento; sem ele, a mesma caixa dos outros formulários.
@@ -25,10 +26,30 @@ function getResend(): Resend | null {
   return resendInstance;
 }
 
+/** Aviso por e-mail. Devolve se saiu; nunca lança. */
+async function avisarPorEmail(subject: string, html: string): Promise<boolean> {
+  const resend = getResend();
+  if (!resend) {
+    console.warn('[ai-festival] RESEND_API_KEY ausente: resposta gravada no banco, e-mail não enviado');
+    return false;
+  }
+  try {
+    const { error } = await resend.emails.send({ from: FROM_EMAIL, to: DESTINO, subject, html });
+    if (error) {
+      console.error('[ai-festival] Resend error:', error);
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error('[ai-festival] falha no envio do e-mail:', error);
+    return false;
+  }
+}
+
 /**
- * Resposta do formulário de /ai-festival. O e-mail é o único registro (ver
- * lib/feedback-evento.ts), então o envio é aguardado: se falhar, a pessoa vê
- * o erro e pode tentar de novo, em vez de achar que a resposta chegou.
+ * Resposta do formulário de /ai-festival. Grava no banco interno
+ * (lib/evento-db.ts) e avisa por e-mail. A pessoa só vê erro se as duas
+ * coisas falharem: enquanto uma delas der certo, a resposta não se perdeu.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -57,25 +78,28 @@ export async function POST(request: NextRequest) {
     if (!resultado.ok) {
       return NextResponse.json({ error: resultado.erro }, { status: 400 });
     }
+    const { feedback } = resultado;
 
-    const quando = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
-    const { subject, html } = montarEmailFeedback(resultado.feedback, quando);
-
-    const resend = getResend();
-    if (!resend) {
-      if (isDev) {
-        // Sem chave do Resend na máquina de desenvolvimento: mostra o que seria enviado.
-        console.log(`[ai-festival] e-mail não enviado (sem RESEND_API_KEY). Para: ${DESTINO} | ${subject}`);
-        return NextResponse.json({ success: true });
-      }
-      console.error('[ai-festival] RESEND_API_KEY ausente: resposta não enviada');
-      return NextResponse.json({ error: ERRO_ENVIO }, { status: 500 });
+    let id: number | null = null;
+    try {
+      id = salvarRespostaEvento(EVENTO, feedback);
+    } catch (error) {
+      console.error('[ai-festival] falha ao gravar no banco:', error);
     }
 
-    const { error } = await resend.emails.send({ from: FROM_EMAIL, to: DESTINO, subject, html });
-    if (error) {
-      console.error('[ai-festival] Resend error:', error);
-      return NextResponse.json({ error: ERRO_ENVIO }, { status: 502 });
+    const quando = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+    const { subject, html } = montarEmailFeedback(feedback, quando);
+    const emailEnviado = await avisarPorEmail(subject, html);
+
+    if (id === null && !emailEnviado) {
+      return NextResponse.json({ error: ERRO_ENVIO }, { status: 500 });
+    }
+    if (id !== null && emailEnviado) {
+      try {
+        marcarEmailEnviado(id);
+      } catch (error) {
+        console.error('[ai-festival] falha ao marcar e-mail enviado:', error);
+      }
     }
 
     return NextResponse.json({ success: true });

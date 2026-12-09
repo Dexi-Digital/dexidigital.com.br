@@ -60,7 +60,7 @@ const CONSULTORIA = [
 ];
 
 const DEPOIS = [
-  'Sua resposta chega direto no e-mail da Lorrayne.',
+  'Sua resposta vai direto para a Lorrayne.',
   'Se fizer sentido continuar a conversa, ela retorna pelo telefone ou WhatsApp que você informar.',
   'Seus dados são usados só para isso.',
 ];
