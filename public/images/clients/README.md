@@ -15,6 +15,8 @@ nome aparece em texto. Uso de marca de cliente só com autorização dele.
 |---|---|---|
 | Grupo Trivel | `trivel.png` | Logo do perfil do grupo no LinkedIn (linkedin.com/company/grupo-trivel), com as margens brancas recortadas. |
 | Audi Center Uberlândia | `audi-center-uberlandia.png` | Logo da concessionária (argolas com o nome "Audi Center Uberlândia"), enviado pela Lorrayne em dez/2026, com as margens recortadas. Logo empilhado: `empilhado: true`. O `audi-center.png` desta pasta é só o logo da Audi: não use. |
+| BDG Brasil Dealer Group | `bdg.png` | https://irp.cdn-website.com/c634d4e1/dms3rep/multi/opt/ARQUIVO+LOGO+BDG_2026_WHITE_text-1920w.png (texto branco em fundo transparente: vai em chip escuro, `fundoEscuro: true`; margens recortadas) |
+| Euroville Zeekr | `euroville-zeekr.png` | Captura de tela enviada pela Lorrayne em dez/2026, com o fundo cinza levado a branco e as margens recortadas. Vale trocar pelo arquivo original quando houver. |
 | Euroville GWM | `euroville-gwm.webp` | https://production.autoforce.com/uploads/site/logo/2470/logo_webp_comprar-euroville-gwm_38fab49b34.png.webp |
 | Euroville Royal Enfield | `euroville-royal-enfield.png` | https://www.eurovilleroyalenfield.com.br/wp-content/uploads/2025/10/logo-royal.png (texto branco: vai em chip escuro, `fundoEscuro: true`) |
 | Attra Veículos | `attra.png` | https://attraveiculos.com.br/images/logo-black.png |

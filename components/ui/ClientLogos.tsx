@@ -21,9 +21,13 @@ export const AUTOMOTIVE_CLIENTS: ClientLogo[] = [
   // Logo da concessionária (argolas com "Audi Center Uberlândia"), passado pela
   // Lorrayne em dez/2026. O audi-center.png antigo é só a marca da montadora.
   { name: 'Audi Center Uberlândia', src: '/images/clients/audi-center-uberlandia.png', empilhado: true },
+  // BDG (Brasil Dealer Group) é o grupo dono da Euroville. Logo de texto branco.
+  { name: 'BDG Brasil Dealer Group', src: '/images/clients/bdg.png', fundoEscuro: true },
   { name: 'Euroville GWM', src: '/images/clients/euroville-gwm.png' },
   // "Euroville / Uberlândia | Juiz de Fora" é texto branco no arquivo.
   { name: 'Euroville Royal Enfield', src: '/images/clients/euroville-royal-enfield.png', fundoEscuro: true },
+  // Entrou em dez/2026 por decisão da Lorrayne, com o atendimento ainda por começar.
+  { name: 'Euroville Zeekr', src: '/images/clients/euroville-zeekr.png' },
   { name: 'Attra Veículos', src: '/images/clients/attra.png' },
   { name: 'Vamaq Motors', src: '/images/clients/vamaq.svg' },
 ];
@@ -48,25 +52,22 @@ export default function ClientLogos({
   align?: 'center' | 'start';
 }) {
   const justify = align === 'start' ? 'md:justify-start justify-center' : 'justify-center';
-  // Seis logos não cabem numa linha da seção: sem limite de largura quebram em
-  // 4 + 2. Com o limite, ficam em duas linhas de 3. O limite vai em `style`
-  // porque o globals.css força `max-width: 100% !important` em toda classe
-  // `max-w-*` logo abaixo do `.container`.
-  const emDuasLinhas = logos.length > 5;
+  // A partir de seis logos a faixa não cabe numa linha e, solta, quebra em
+  // linhas desiguais (no celular, um logo largo fica sozinho). Vira grade com
+  // cartões de mesma largura: 2 por linha no celular, 4 a partir do tablet.
+  const emGrade = logos.length > 5;
+  const faixa = emGrade
+    ? 'grid grid-cols-2 sm:grid-cols-4 gap-4'
+    : `flex flex-wrap items-center gap-4 ${justify}`;
   return (
-    <div
-      className={`flex flex-wrap items-center gap-4 ${justify} ${
-        emDuasLinhas && align !== 'start' ? 'mx-auto' : ''
-      } ${className}`}
-      style={emDuasLinhas ? { maxWidth: '36rem' } : undefined}
-    >
+    <div className={`${faixa} ${className}`}>
       {logos.map((logo) => (
         <div
           key={logo.name}
           title={logo.name}
-          className={`flex items-center justify-center h-16 px-6 rounded-xl border border-[var(--border-subtle)] shadow-sm ${
-            logo.fundoEscuro ? 'bg-[#111117]' : 'bg-white'
-          }`}
+          className={`flex items-center justify-center h-16 rounded-xl border border-[var(--border-subtle)] shadow-sm ${
+            emGrade ? 'px-4' : 'px-6'
+          } ${logo.fundoEscuro ? 'bg-[#111117]' : 'bg-white'}`}
         >
           {logo.src ? (
             // eslint-disable-next-line @next/next/no-img-element
