@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { buildMeta } from '@/lib/seo/meta';
 import ClientLogos from '@/components/ui/ClientLogos';
+import GwmCidades from '@/components/ui/GwmCidades';
 import FeedbackForm from './FeedbackForm';
 
 /**
@@ -186,6 +187,7 @@ export default function AiFestivalPage() {
 
             <p className="text-body-sm text-[var(--text-tertiary)] text-center mb-6">Alguns dos grupos atendidos</p>
             <ClientLogos />
+            <GwmCidades className="mt-8" />
           </div>
         </div>
       </section>

@@ -2,6 +2,7 @@ import { buildMeta } from '@/lib/seo/meta';
 import Link from 'next/link';
 import TrackedCTA from '@/components/ui/TrackedCTA';
 import ClientLogos from '@/components/ui/ClientLogos';
+import GwmCidades from '@/components/ui/GwmCidades';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 
 export const metadata = buildMeta({
@@ -241,6 +242,7 @@ export default function AutomotivoPage() {
               Alguns dos grupos atendidos
             </p>
             <ClientLogos />
+            <GwmCidades className="mt-8" />
           </div>
         </div>
       </section>

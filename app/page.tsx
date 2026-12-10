@@ -2,6 +2,7 @@ import Link from 'next/link';
 import FAQItem from '@/components/ui/FAQItem';
 import TrackedCTA from '@/components/ui/TrackedCTA';
 import ClientLogos from '@/components/ui/ClientLogos';
+import GwmCidades from '@/components/ui/GwmCidades';
 import { FAQSchema } from '@/components/seo/FAQSchema';
 import { getHomePageSchemas, localBusinessSchema } from '@/lib/structured-data';
 import { CAMPOS_CASO, casosPublicaveis, nomeExibido } from '@/lib/provas';
@@ -288,7 +289,8 @@ export default function HomePage() {
             <p className="text-body-sm text-[var(--text-tertiary)] text-center mb-6">
               Alguns dos grupos atendidos
             </p>
-            <ClientLogos className="mb-14" />
+            <ClientLogos className="mb-8" />
+            <GwmCidades className="mb-14" />
 
             <div className="text-center mb-8">
               <h3 className="text-h4 mb-3">Resultado com método, não número solto</h3>
