@@ -16,7 +16,7 @@ export const metadata = {
 };
 
 const LINK_TEXTO =
-  'text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] transition-base';
+  'inline-flex min-h-11 items-center text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] transition-base';
 
 export default function ServicesPage() {
   const services = [

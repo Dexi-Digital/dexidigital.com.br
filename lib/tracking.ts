@@ -92,6 +92,15 @@ export function trackOpenAIConversion(
 // ============================================
 
 /**
+ * `instagram` quando a página está aberta no navegador do Instagram ou do
+ * Facebook (handoff mobile, 4.10). Só leitura: nada no layout depende disso.
+ */
+export function contextoUa(): Record<string, string> {
+  if (typeof navigator === 'undefined') return {};
+  return /Instagram|FBAN|FBAV/i.test(navigator.userAgent) ? { ua_context: 'instagram' } : {};
+}
+
+/**
  * Clique no CTA único. No GA o evento se chama `cta_click`:
  * `cta_location` é o local do botão (o mesmo valor de `?cta=`), `cta_variant`
  * é o segmento (o mesmo de `?seg=`) e `cta_label` é o texto do botão.
@@ -105,6 +114,7 @@ export function trackCTAClick(ctaName: string, location: string, variant?: strin
       cta_location: location,
       cta_variant: variant || 'geral',
       ...(label ? { cta_label: label } : {}),
+      ...contextoUa(),
     },
   });
 }
@@ -116,6 +126,8 @@ export function trackWhatsAppClick(location: string, message?: string): void {
     label: location,
     custom_data: {
       message_type: message || 'cta_unico',
+      cta_location: location,
+      ...contextoUa(),
     },
   });
 }
@@ -157,6 +169,7 @@ export function trackFormSubmit(formName: string, success: boolean, eventId?: st
     category: 'form_submit',
     action: success ? 'form_success' : 'form_error',
     label: formName,
+    ...(success ? { custom_data: contextoUa() } : {}),
   });
 
   if (success) {

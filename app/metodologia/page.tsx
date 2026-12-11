@@ -19,7 +19,7 @@ export const metadata = {
   title: { absolute: 'Como a Dexi Digital decide e implementa IA | Dexi Digital' },
 };
 
-const LINK_TEXTO = 'text-sm font-semibold text-[var(--text-link)] hover:underline';
+const LINK_TEXTO = 'inline-flex min-h-11 items-center text-sm font-semibold text-[var(--text-link)] hover:underline';
 
 const principios = [
   {
@@ -151,7 +151,7 @@ export default function MetodologiaPage() {
               <p className="text-lead">Da decisão ao resultado, com entregas em cada etapa.</p>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-3 md:space-y-6">
               {steps.map((step, index) => (
                 // O id casa com o `url` de cada HowToStep no schema (#etapa-N).
                 // Sem ele o schema apontaria para ancora inexistente, e de
@@ -159,33 +159,40 @@ export default function MetodologiaPage() {
                 <div
                   key={step.number}
                   id={`etapa-${index + 1}`}
-                  className="card card-interactive p-8 scroll-mt-24"
+                  className="card card-interactive p-5 md:p-8 scroll-mt-24"
                 >
-                  <div className="flex flex-col md:flex-row gap-6">
+                  <div className="flex flex-row gap-4 md:gap-6">
                     <div className="flex-shrink-0">
-                      <div className="w-16 h-16 bg-[var(--color-primary-800)] text-white rounded-2xl flex items-center justify-center text-xl font-bold shadow-lg">
+                      <div className="w-11 h-11 md:w-16 md:h-16 bg-[var(--color-primary-800)] text-white rounded-xl md:rounded-2xl flex items-center justify-center text-base md:text-xl font-bold shadow-lg">
                         {step.number}
                       </div>
                     </div>
-                    <div className="flex-1">
-                      <div className="flex flex-wrap items-center gap-3 mb-3">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 md:gap-3 mb-2 md:mb-3">
                         <h3 className="text-h4">{step.title}</h3>
                         <span className="px-3 py-1 text-xs font-semibold bg-[var(--color-primary-800)] text-white rounded-full">{step.fase}</span>
                       </div>
-                      <p className="text-body-sm text-[var(--text-secondary)] mb-4">{step.description}</p>
-                      <div>
-                        <p className="text-xs font-semibold text-[var(--text-primary)] mb-2 uppercase tracking-wide">Entregáveis:</p>
-                        <ul className="grid sm:grid-cols-2 gap-2">
+                      <p className="text-body-sm text-[var(--text-secondary)]">{step.description}</p>
+                      {/* Entregáveis em acordeão fechado (handoff mobile, 10.13): a
+                          etapa cabe em poucas linhas e o detalhe continua no HTML. */}
+                      <details className="group mt-2">
+                        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 text-sm font-semibold text-[var(--text-link)] [&::-webkit-details-marker]:hidden">
+                          Entregáveis
+                          <svg className="h-4 w-4 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                          </svg>
+                        </summary>
+                        <ul className="grid sm:grid-cols-2 gap-2 pt-1">
                           {step.deliverables.map((item) => (
                             <li key={item} className="flex items-center gap-2 text-body-sm text-[var(--text-secondary)]">
-                              <svg className="w-4 h-4 text-[var(--color-success-500)] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <svg className="w-4 h-4 text-[var(--color-success-500)] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                               </svg>
                               {item}
                             </li>
                           ))}
                         </ul>
-                      </div>
+                      </details>
                     </div>
                   </div>
                 </div>

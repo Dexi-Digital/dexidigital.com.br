@@ -21,9 +21,13 @@ export const LOCAIS_CTA = [
   'quem-conduz',
   'cta-final',
   'footer',
-  'mobile-sticky',
+  // Barra inferior do celular (handoff mobile, 11/12/2026). O mesmo valor vai
+  // em `?cta=` e em `cta_location`.
+  'bar_mobile',
   'whatsapp-flutuante',
   'blog-fim-post',
+  // Link "Outro segmento?" abaixo das portas da home.
+  'home_outro_segmento',
 ] as const;
 export type LocalCta = (typeof LOCAIS_CTA)[number];
 
@@ -39,11 +43,13 @@ const COMPLEMENTO: Record<SegmentoCta, string> = {
 
 const BASE_ROTULO = 'Descobrir onde a IA vende';
 
-/** Versão curta: só no botão do header e no botão fixo do celular. */
+/** Versão curta: só no botão do header (e no menu) e na barra inferior do celular. */
 export const ROTULO_CTA_CURTO = BASE_ROTULO;
 
+// "Se não fizer sentido, ela diz." substituiu "Sem compromisso." com aprovação
+// da Lorrayne em 11/12/2026 (handoff mobile, 10.14).
 export const MICROTEXTO_CTA =
-  'Conversa de 30 minutos com a Lorrayne Paraiso, CTO da Dexi Digital. Sem compromisso.';
+  '30 minutos com a Lorrayne Paraiso, CTO da Dexi Digital. Se não fizer sentido, ela diz.';
 
 function complemento(seg: SegmentoCta, variante?: VarianteCta): string {
   return variante === 'grupo' ? 'no meu grupo' : COMPLEMENTO[seg];

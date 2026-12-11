@@ -18,13 +18,13 @@ const FRENTES = [
     momento: 'Antes do lançamento',
     titulo: 'Interessado que chega pronto',
     texto:
-      'O lead que aparece no dia do lançamento não pode chegar frio. A IA mantém contato com cada interessado desde o pré-lançamento e entrega ao plantão alguém pronto para a proposta.',
+      'A IA mantém contato com cada interessado desde o pré-lançamento e entrega ao plantão alguém pronto para a proposta.',
   },
   {
     momento: 'Depois da venda',
     titulo: 'Carteira em dia',
     texto:
-      'Na venda com recursos próprios, a receita se realiza na carteira. A IA faz a cobrança periódica com o boleto que o seu sistema já emite e encaminha ao seu time quem pede para renegociar.',
+      'A cobrança segue a régua que você aprova, com o boleto que o seu sistema já emite. Quem pede renegociação vai para o seu time.',
   },
 ];
 
@@ -64,9 +64,9 @@ export default function ConstrutorasPage() {
                 Duas frentes que avaliamos na conversa
               </h2>
             </div>
-            <ul className="grid md:grid-cols-2 gap-6">
+            <ul className="lista-frentes grid md:grid-cols-2 gap-3 md:gap-6">
               {FRENTES.map((frente) => (
-                <li key={frente.titulo} className="card p-6 md:p-8 text-left">
+                <li key={frente.titulo} className="card p-5 md:p-8 text-left">
                   <p className="text-overline mb-3">{frente.momento}</p>
                   <h3 className="text-h5 mb-2">{frente.titulo}</h3>
                   <p className="text-body-sm text-[var(--text-secondary)]">{frente.texto}</p>
@@ -92,8 +92,8 @@ export default function ConstrutorasPage() {
               Roda sobre o que você já usa
             </h2>
             <p className="text-body text-[var(--text-secondary)]">
-              A IA trabalha sobre o CRM de vendas e o ERP ou sistema financeiro da sua incorporadora. O boleto
-              continua saindo do seu sistema. Cada contato fica registrado e segue as regras da LGPD.
+              Trabalhamos sobre o CRM e o ERP que você já usa. O boleto continua saindo do seu sistema e cada
+              contato fica registrado, conforme a LGPD.
             </p>
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function ConstrutorasPage() {
       </section>
 
       {/* 5) Como a gente trabalha */}
-      <ComoTrabalhamos passos={passosDoMetodo('vendas, carteira em dia e renegociações encaminhadas')} />
+      <ComoTrabalhamos passos={passosDoMetodo('venda e carteira em dia')} />
 
       {/* 6) Perguntas frequentes */}
       <FaqSecao itens={FAQ} className="bg-[var(--bg-primary)]" />

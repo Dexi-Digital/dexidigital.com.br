@@ -31,8 +31,10 @@ export type Inline =
 // dentro do outro (`**[texto](url)**` e `[**texto**](url)`).
 const MARCA_INLINE = /`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)|\*\*(.+?)\*\*/g;
 
-// "Dexi" sozinho, fora de endereço (github.com/Dexi-Digital) e de e-mail.
-const DEXI_SEM_DIGITAL = /(?<![\w/@.-])Dexi\b(?![\w.-])(?!\s+Digital)/g;
+// "Dexi" sozinho, fora de endereço (github.com/Dexi-Digital) e de e-mail. Depois
+// de barra também conta ("Fykos/Dexi", numa tabela de post): endereço com
+// "Dexi" tem hífen ou ponto em seguida e cai no lookahead.
+const DEXI_SEM_DIGITAL = /(?<![\w@.-])Dexi\b(?![\w.-])(?!\s+Digital)/g;
 
 /**
  * O nome da empresa é sempre "Dexi Digital". Os posts antigos guardam "Dexi"

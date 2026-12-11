@@ -124,7 +124,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               <span className="px-3 py-1 text-xs font-semibold bg-[var(--color-primary-100)] dark:bg-[var(--color-primary-900)]/30 text-[var(--color-primary-900)] dark:text-[var(--color-primary-300)] rounded-full">{article.category}</span>
               <span className="text-xs text-[var(--text-tertiary)]">{article.readTime} de leitura</span>
             </div>
-            <h1 className="text-display-lg md:text-display-xl text-[var(--text-primary)] mb-4 animate-fade-in-up delay-75">{article.title}</h1>
+            <h1 className="titulo-post text-display-lg md:text-display-xl text-[var(--text-primary)] mb-4 animate-fade-in-up delay-75">{article.title}</h1>
             <div className="flex items-center gap-4 text-body-sm text-[var(--text-secondary)] animate-fade-in-up delay-100">
               <span>{article.author}</span>
               <span>•</span>

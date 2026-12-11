@@ -47,7 +47,13 @@ export function BlogGrid({ articles }: { articles: BlogCard[] }) {
 
   return (
     <>
-      <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filtrar por categoria">
+      {/* No celular os filtros ficam numa linha só, rolável de lado, em vez de
+          quebrar em três linhas (handoff mobile, 5.8). */}
+      <div
+        className="-mx-4 px-4 scroll-px-4 flex gap-2 mb-8 overflow-x-auto snap-x snap-proximity sm:mx-0 sm:px-0 sm:scroll-px-0 sm:flex-wrap sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        role="group"
+        aria-label="Filtrar por categoria"
+      >
         {categories.map((c) => {
           const ativa = c.name === category;
           return (
@@ -56,7 +62,7 @@ export function BlogGrid({ articles }: { articles: BlogCard[] }) {
               type="button"
               onClick={() => trocarCategoria(c.name)}
               aria-pressed={ativa}
-              className={`px-4 py-2 rounded-full text-sm font-semibold transition-base border ${
+              className={`shrink-0 snap-start inline-flex min-h-11 items-center whitespace-nowrap px-4 rounded-full text-sm font-semibold transition-base border ${
                 ativa
                   ? 'bg-[var(--color-primary-800)] text-white border-transparent'
                   : 'bg-[var(--bg-primary)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--color-primary-400)]'
@@ -96,7 +102,7 @@ export function BlogGrid({ articles }: { articles: BlogCard[] }) {
                 </span>
                 <Link
                   href={`/blog/${article.slug}`}
-                  className="text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] transition-base inline-flex items-center gap-1"
+                  className="min-h-11 text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] transition-base inline-flex items-center gap-1"
                 >
                   Ler mais
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">

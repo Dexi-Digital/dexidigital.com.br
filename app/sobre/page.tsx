@@ -17,15 +17,15 @@ const ETIQUETAS = ['Arquitetura de software', 'Dados', 'Gestão de projetos'];
 const COMO_PENSAMOS = [
   {
     titulo: 'Decisão antes da ferramenta.',
-    texto: 'Começamos por entender onde a IA chega mais perto da venda. Só depois escolhemos o que implementar.',
+    texto: 'Primeiro entendemos onde a IA chega mais perto da venda. Só depois escolhemos o que implementar.',
   },
   {
     titulo: 'Resultado, não mensagem enviada.',
-    texto: 'Medimos visita, agendamento e venda. Quando a IA não vale a pena, dizemos isso com clareza.',
+    texto: 'Medimos visita, agendamento e venda. Quando a IA não vale a pena, dizemos.',
   },
   {
     titulo: 'IA com a sua equipe no controle.',
-    texto: 'Regras definidas, registro de cada etapa e uma pessoa para tratar as exceções.',
+    texto: 'Regras definidas, registro de cada etapa e uma pessoa para as exceções.',
   },
 ];
 
@@ -42,20 +42,21 @@ export default function AboutPage() {
         comBotao={false}
         eyebrow="Sobre a Dexi Digital"
         titulo="Quem decide onde a IA entra na sua operação."
-        subtitulo="A Dexi Digital é uma empresa de Uberlândia, em Minas Gerais. A gente decide com você onde a IA chega mais perto da venda e implementa."
+        subtitulo="Empresa de Uberlândia, em Minas Gerais. Decidimos com você onde a IA chega mais perto da venda e implementamos."
       />
 
       {/* 2) Lorrayne Paraiso */}
       <section id="lorrayne" className="section bg-[var(--bg-primary)]" aria-labelledby="lorrayne-titulo">
         <div className="container">
           <div className="max-w-5xl mx-auto grid md:grid-cols-[minmax(0,360px)_1fr] gap-10 md:gap-14 items-center">
-            <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-[var(--border-subtle)] aspect-[4/5] relative">
+            {/* No celular a foto tem no máximo 320 px de altura (handoff mobile, 5.4). */}
+            <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-[var(--border-subtle)] h-[320px] sm:h-auto sm:aspect-[4/5] relative">
               <Image
                 src={LORRAYNE.foto}
                 alt={LORRAYNE.fotoAlt}
                 fill
                 sizes="(max-width: 768px) 90vw, 360px"
-                className="object-cover object-[50%_18%]"
+                className="object-cover object-[50%_20%] sm:object-[50%_18%]"
                 priority
               />
             </div>
@@ -66,11 +67,12 @@ export default function AboutPage() {
               <p className="text-body font-semibold text-[#1565C0] dark:text-[var(--color-primary-300)] mb-5">
                 Co-fundadora e CTO
               </p>
+              <p className="text-body text-[var(--text-secondary)] mb-3">
+                Lorrayne tem 10 anos em tecnologia. É ela quem conduz a conversa inicial, decide com o dono do
+                negócio onde a IA entra e responde pela implementação.
+              </p>
               <p className="text-body text-[var(--text-secondary)] mb-6">
-                Lorrayne tem 10 anos em tecnologia. Na Dexi Digital, é ela quem conduz a conversa inicial com
-                cada empresa: decide com o dono do negócio onde a IA chega mais perto da venda e responde pela
-                implementação. Hoje atuamos em concessionárias, como Audi Center Uberlândia, Attra Veículos e
-                Euroville.
+                Hoje atuamos em concessionárias, como Audi Center Uberlândia, Attra Veículos e Euroville.
               </p>
               <ul className="flex flex-wrap gap-2 mb-6">
                 {ETIQUETAS.map((etiqueta) => (
@@ -86,7 +88,7 @@ export default function AboutPage() {
                 href={LORRAYNE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold text-[var(--text-link)] hover:underline"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--text-link)] hover:underline"
               >
                 LinkedIn
               </a>
@@ -110,7 +112,7 @@ export default function AboutPage() {
             </div>
             <ul className="grid md:grid-cols-3 gap-6">
               {COMO_PENSAMOS.map((item) => (
-                <li key={item.titulo} className="card p-6 md:p-8 text-left">
+                <li key={item.titulo} className="card p-5 md:p-8 text-left">
                   <h3 className="text-h5 mb-2">{item.titulo}</h3>
                   <p className="text-body-sm text-[var(--text-secondary)]">{item.texto}</p>
                 </li>

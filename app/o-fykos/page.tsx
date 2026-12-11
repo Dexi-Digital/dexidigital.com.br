@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { buildMeta } from '@/lib/seo/meta';
 import Link from 'next/link';
 import CtaUnico, { MicrotextoCta } from '@/components/ui/CtaUnico';
@@ -9,7 +10,8 @@ import { LORRAYNE } from '@/lib/pessoas';
 const DESCRICAO =
   'O Fykos identifica oportunidades nos sistemas que a empresa já usa e executa a próxima ação comercial com regras e supervisão humana. Da Dexi Digital.';
 
-const LINK_TEXTO = 'text-sm font-semibold text-[var(--text-link)] hover:underline';
+// Links de texto com 44 px de altura de toque (handoff mobile, 4.5).
+const LINK_TEXTO = 'inline-flex min-h-11 items-center text-sm font-semibold text-[var(--text-link)] hover:underline';
 
 export const metadata = buildMeta({
   title: 'Fykos: do sinal à ação com supervisão',
@@ -95,17 +97,35 @@ export default function OFykosPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getFykosSchema(DESCRICAO)) }}
       />
-      {/* Hero: fundo por imagem (dark/light por tema) */}
+      {/* Hero: fundo por imagem (dark/light por tema). `hero-pagina` compacta o
+          topo no celular (handoff mobile, 5.6); as imagens são <img> com
+          prioridade, como no hero da home. */}
       <section
         id="hero"
-        className="relative overflow-hidden bg-[var(--bg-primary)] py-24 md:py-36 border-b border-[var(--border-subtle)]"
+        className="hero-pagina relative overflow-hidden bg-[var(--bg-primary)] py-24 md:py-36 border-b border-[var(--border-subtle)]"
       >
-        <div className="hero-img-bg hero-img-bg--light" aria-hidden="true" />
-        <div className="hero-img-bg hero-img-bg--dark" aria-hidden="true" />
+        <Image
+          src="/images/hero/home-hero-light.webp"
+          alt=""
+          fill
+          preload
+          fetchPriority="high"
+          sizes="100vw"
+          className="hero-img-bg hero-img-bg--light"
+        />
+        <Image
+          src="/images/hero/home-hero-dark.webp"
+          alt=""
+          fill
+          preload
+          fetchPriority="high"
+          sizes="100vw"
+          className="hero-img-bg hero-img-bg--dark"
+        />
         <div className="hero-img-scrim" aria-hidden="true" />
         <div className="container relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-body-sm text-[var(--text-secondary)] mb-6 animate-fade-in-up-subtle">
+            <p className="text-body-sm text-[var(--text-secondary)] mb-3 md:mb-6 animate-fade-in-up-subtle">
               O Fykos é uma das ferramentas que a Dexi Digital implementa depois de decidir onde a
               IA vale.{' '}
               <Link href="/metodologia" className="font-semibold text-[var(--text-link)] hover:underline">
@@ -118,16 +138,16 @@ export default function OFykosPage() {
               <span className="text-result">com regras e supervisão humana.</span>
             </h1>
 
-            <p className="text-lead text-[var(--text-secondary)] mb-10 max-w-2xl mx-auto animate-fade-in-up delay-150">
+            <p className="hero-subtitulo text-lead text-[var(--text-secondary)] max-w-2xl mx-auto animate-fade-in-up delay-150">
               O Fykos é o produto que a Dexi Digital desenvolveu. Ele observa os sistemas que a
               empresa já usa, identifica o que merece atenção, orienta a próxima ação e executa
               dentro de regras definidas. Cada etapa fica registrada.
             </p>
 
-            <div className="flex flex-col items-center animate-fade-in-up delay-200">
+            <div className="hero-acao mt-10 flex flex-col items-center animate-fade-in-up delay-200">
               <CtaUnico local="hero" seg="geral" />
               <MicrotextoCta className="mt-4 text-[var(--text-secondary)]" />
-              <a href="#como-funciona" className={`${LINK_TEXTO} mt-6`}>
+              <a href="#como-funciona" className={`${LINK_TEXTO} mt-3 md:mt-6`}>
                 Como funciona →
               </a>
             </div>
@@ -269,17 +289,32 @@ export default function OFykosPage() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            {/* Quatro linhas de acordeão (handoff mobile, 10.13): a área técnica
+                ocupava quase 3 telas no celular. O texto continua no HTML. */}
+            <div className="card divide-y divide-[var(--border-subtle)] px-5 md:px-8 text-left">
               {CAMADAS.map((c) => (
-                <div key={c.n} className="card p-6 md:p-8 text-left">
-                  <span className="text-number text-[var(--color-primary-500)]">{c.n}</span>
-                  <h3 className="text-h5 mt-3 mb-2">{c.titulo}</h3>
-                  <p className="text-body-sm text-[var(--text-secondary)]">{c.corpo}</p>
-                </div>
+                <details key={c.n} name="camadas" className="group">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                    <span className="text-h5 text-[var(--color-primary-600)] tabular-nums" aria-hidden="true">
+                      {c.n}
+                    </span>
+                    <h3 className="text-h5 flex-1">{c.titulo}</h3>
+                    <svg
+                      className="h-5 w-5 shrink-0 text-[var(--color-primary-600)] transition-transform group-open:rotate-180"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </summary>
+                  <p className="text-body-sm text-[var(--text-secondary)] pb-5">{c.corpo}</p>
+                </details>
               ))}
             </div>
 
-            <div className="mt-10 card p-6 md:p-8 text-left">
+            <div className="mt-6 md:mt-10 card p-5 md:p-8 text-left">
               <h3 className="text-h5 mb-4">Integração e infraestrutura</h3>
               <p className="text-body-sm text-[var(--text-secondary)] mb-4">
                 Não há catálogo de integrações prontas: cada conexão é construída para o cliente que

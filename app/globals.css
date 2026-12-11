@@ -608,7 +608,7 @@ h6, .text-h6 {
 
 /* Overline - Section labels with brand accent */
 .text-overline {
-  font-size: 0.6875rem;
+  font-size: 0.75rem; /* 12 px: o mínimo no celular (handoff mobile, 4.5); eram 11 px */
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-normal);
   letter-spacing: 0.08em;
@@ -1958,14 +1958,16 @@ h6, .text-h6 {
     font-size: var(--font-size-xl);
   }
 
+  /* 2,5 rem no celular (eram 3 rem): o handoff mobile (10.12) pede a home
+     em até 9 telas de 375×667. */
   .section {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
   }
 
   .section-lg {
-    padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
   }
 
   .section-xl {
@@ -2236,20 +2238,17 @@ iframe {
 }
 
 /* ===== Hero da home — fundo por imagem, troca por tema ===== */
+/* As imagens são <img> (next/image com prioridade), não fundo em CSS: o
+   navegador as encontra no HTML e o LCP não espera o CSS (handoff mobile, 4.8). */
 .hero-img-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center right;
-}
-.hero-img-bg--light {
-  background-image: url('/images/hero/home-hero-light.webp');
+  object-fit: cover;
+  object-position: right center;
 }
 .hero-img-bg--dark {
-  background-image: url('/images/hero/home-hero-dark.webp');
   display: none;
 }
 /* .dark é aplicada em <html> pelo ThemeProvider */
@@ -2283,7 +2282,6 @@ iframe {
 @media (max-width: 768px) {
   .hero-img-bg {
     opacity: 0.45;
-    background-position: right center;
   }
   .hero-img-scrim {
     background: linear-gradient(
@@ -2377,4 +2375,244 @@ iframe {
 
 .range-slider:focus-visible::-moz-range-thumb {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--range-fill) 28%, transparent);
+}
+
+/* ============================================
+   CELULAR (handoff mobile, 11/12/2026)
+   No fim do arquivo de propósito: estas regras precisam vencer as anteriores
+   de mesma especificidade (.btn, .btn-lg, .section-hero-premium, h1).
+   ============================================ */
+
+/* 4.1 Botão primário (CTA único fora do header e envio do formulário): quebra
+   em duas linhas em vez de cortar o texto. */
+.btn-cta {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+  text-wrap: balance;
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  .btn-cta {
+    display: flex;
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 20px;
+    font-size: clamp(15px, 4.2vw, 17px);
+    font-weight: 700;
+  }
+}
+
+/* 4.3 Hero compacto: o botão cabe na primeira dobra até em 375×567. Vale
+   para o hero padrão (.hero-pagina) e para os heroes próprios das páginas de
+   apoio (.section-hero-premium), como pede o 5.9. */
+@media (max-width: 639px) {
+  :is(.hero-pagina, .section-hero-premium) {
+    padding-top: 20px;
+    padding-bottom: 24px;
+  }
+  :is(.hero-pagina, .section-hero-premium) .text-overline {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  :is(.hero-pagina, .section-hero-premium) h1 {
+    font-size: clamp(30px, 8.4vw, 36px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin-bottom: 16px;
+  }
+  /* Trecho em destaque dentro do título: mesmo tamanho do título (a classe
+     tinha tamanho próprio de 48 px e levava o H1 de /servicos a 6 linhas). */
+  :is(.hero-pagina, .section-hero-premium) h1 :is(.text-display-gradient, .text-result) {
+    font-size: inherit;
+  }
+  :is(.hero-pagina, .section-hero-premium) :is(.hero-subtitulo, .text-lead) {
+    font-size: 16.5px;
+    line-height: 1.5;
+  }
+  .hero-pagina .hero-acao {
+    margin-top: 20px;
+  }
+  :is(.hero-pagina, .section-hero-premium) .microtexto-cta {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-top: 10px;
+  }
+  .hero-pagina .hero-confianca {
+    margin-top: 16px;
+  }
+}
+
+/* Título de post do blog: títulos longos, até 6 linhas (handoff mobile, 5.8). */
+@media (max-width: 639px) {
+  .section-hero-premium h1.titulo-post {
+    font-size: clamp(26px, 7vw, 30px);
+    line-height: 1.15;
+  }
+}
+
+/* 320 px de largura: título e subtítulo um pouco menores, para o botão das
+   páginas de segmento continuar na primeira dobra. */
+@media (max-width: 340px) {
+  :is(.hero-pagina, .section-hero-premium) h1 {
+    font-size: 28px;
+  }
+  :is(.hero-pagina, .section-hero-premium) :is(.hero-subtitulo, .text-lead) {
+    font-size: 15.5px;
+  }
+}
+
+/* 4.8 Header: o desfoque em tela inteira pesa em celular simples. Abaixo de
+   640 px o fundo é sólido, quase opaco. */
+.cabecalho-site {
+  background-color: var(--bg-glass);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+@media (max-width: 639px) {
+  .cabecalho-site {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    /* Opaco: sem o desfoque, qualquer transparência deixa títulos e logos
+       aparecerem por trás dos itens do menu aberto. */
+    background-color: var(--bg-primary);
+  }
+}
+
+/* Frentes dos segmentos: no celular viram uma lista com divisórias dentro de
+   um único cartão, em vez de cinco cartões separados (handoff mobile, 10.11:
+   "frentes em bullets de 1 a 2 linhas"). No desktop seguem como cartões. */
+@media (max-width: 767px) {
+  .lista-frentes {
+    gap: 0;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-elevation-1);
+  }
+  .lista-frentes > .card {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 16px 20px;
+  }
+  .lista-frentes > .card + .card {
+    border-top: 1px solid var(--border-subtle);
+  }
+  .lista-frentes > .card h3 {
+    margin-bottom: 4px;
+  }
+}
+
+/* Cabeçalho de seção: 1,75 rem até o conteúdo no celular (eram 3 rem). */
+@media (max-width: 639px) {
+  .section-header {
+    margin-bottom: 1.75rem;
+  }
+}
+
+/* Portas da home: o cartão inteiro é o link. */
+.porta:hover {
+  border-color: var(--color-primary-400);
+}
+
+/* 5.5 Números grandes: em 390 px "R$ 1 milhão" cabe numa linha. */
+@media (max-width: 639px) {
+  .text-number-lg {
+    font-size: clamp(44px, 13vw, 56px);
+  }
+  .text-number-lg.numero-longo {
+    font-size: clamp(30px, 9vw, 44px);
+  }
+}
+
+/* 11.4 Barra inferior do celular: CTA curto + WhatsApp. Substitui o WhatsApp
+   flutuante e a barra antiga abaixo de 640 px (components/layout/AcoesFixas). */
+.barra-celular {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background-color: color-mix(in srgb, var(--bg-primary) 96%, transparent);
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 200ms var(--ease-out), visibility 0s linear 200ms;
+}
+
+.barra-celular[data-visivel='true'] {
+  transform: none;
+  visibility: visible;
+  transition: transform 200ms var(--ease-out), visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra-celular,
+  .barra-celular[data-visivel='true'] {
+    transition: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .barra-celular {
+    display: none;
+  }
+}
+
+.barra-celular__cta {
+  flex: 1;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background-color: var(--color-result-500);
+  color: #2a1200;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  white-space: normal;
+  text-decoration: none;
+}
+
+/* #128C7E com ícone branco: 4,1:1. O verde #25D366 com branco dava 2:1. */
+.barra-celular__whatsapp {
+  flex: 0 0 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background-color: #128c7e;
+  color: #ffffff;
+}
+
+.barra-celular__cta:focus-visible,
+.barra-celular__whatsapp:focus-visible {
+  outline: 3px solid var(--color-primary-700);
+  outline-offset: 2px;
+}
+
+.dark .barra-celular__cta:focus-visible,
+.dark .barra-celular__whatsapp:focus-visible {
+  outline-color: var(--color-primary-400);
+}
+
+/* Espaço no fim do rodapé para a barra não cobrir o último link. */
+@media (max-width: 639px) {
+  body[data-bar='true'] .rodape-site {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
 }

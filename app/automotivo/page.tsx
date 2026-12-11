@@ -21,28 +21,26 @@ export const metadata = buildMeta({
 const FRENTES = [
   {
     titulo: 'Resposta e qualificação no WhatsApp',
-    texto: 'O contato recebe resposta com contexto e chega ao vendedor qualificado, com o histórico da conversa.',
+    texto: 'O contato recebe resposta com contexto e chega ao vendedor com o histórico.',
   },
   {
     titulo: 'Retomada de quem pediu proposta e sumiu',
-    texto:
-      'O vendedor foca em quem fecha agora. Quem ainda não está na hora de comprar segue acompanhado.',
+    texto: 'O vendedor foca em quem fecha agora. Os outros seguem acompanhados.',
   },
   {
     titulo: 'Convite para a loja',
-    texto:
-      'Campanhas para a sua base de clientes que levam o cliente de volta à loja, medidas em visita confirmada.',
+    texto: 'Campanha para a sua base que traz o cliente de volta, medida em visita confirmada.',
   },
   {
     titulo: 'Pós-venda e revisão',
-    texto: 'Lembrete de revisão, agendamento de recall e contato no momento certo depois da entrega.',
+    texto: 'Lembrete de revisão, recall agendado e contato certo depois da entrega.',
   },
 ];
 
 const PASSOS = [
   {
     titulo: 'Decidimos onde',
-    texto: 'Olhamos seu atendimento, seu CRM e sua loja e escolhemos a frente que chega mais perto da venda.',
+    texto: 'Olhamos atendimento, CRM e loja e escolhemos a primeira frente.',
   },
   {
     titulo: 'Implementamos com o que você já usa',
@@ -50,7 +48,7 @@ const PASSOS = [
   },
   {
     titulo: 'Prestamos contas em visita e venda',
-    texto: 'Você acompanha visitas confirmadas e vendas, não mensagens enviadas.',
+    texto: 'Você vê visita e venda. O que não funcionou, a gente diz.',
   },
 ];
 
@@ -94,20 +92,22 @@ export default function AutomotivoPage() {
                 Onde a IA costuma entrar numa concessionária
               </h2>
               <p className="text-body text-[var(--text-secondary)] mt-3 max-w-2xl mx-auto">
-                Nem toda frente vale para toda loja. Estas são as que avaliamos na conversa; a decisão é caso a
-                caso.
+                Estas são as frentes que avaliamos. A decisão é caso a caso.
               </p>
             </div>
-            <ul className="grid md:grid-cols-2 gap-6">
+            <ul className="lista-frentes grid md:grid-cols-2 gap-3 md:gap-6">
               {FRENTES.map((frente) => (
-                <li key={frente.titulo} className="card p-6 md:p-8 text-left">
+                <li key={frente.titulo} className="card p-5 md:p-8 text-left">
                   <h3 className="text-h5 mb-2">{frente.titulo}</h3>
                   <p className="text-body-sm text-[var(--text-secondary)]">{frente.texto}</p>
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-center">
-              <Link href="/setores" className="text-sm font-semibold text-[var(--text-link)] hover:underline">
+            <p className="mt-6 md:mt-8 text-center">
+              <Link
+                href="/setores"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--text-link)] hover:underline"
+              >
                 Veja por perfil de loja e de grupo →
               </Link>
             </p>
@@ -131,8 +131,8 @@ export default function AutomotivoPage() {
             <p className="text-body-sm text-[var(--text-secondary)] text-center mb-6">
               Alguns dos grupos atendidos
             </p>
-            <ClientLogos className="mb-8" />
-            <GwmCidades className="mb-12" />
+            <ClientLogos className="mb-6" />
+            <GwmCidades className="mb-8 md:mb-12" />
             <CardsProva />
             <CasoEuroville className="mt-6" />
           </div>

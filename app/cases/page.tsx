@@ -26,11 +26,15 @@ export default function CasesPage() {
         comBotao={false}
         eyebrow="Resultados em operação real"
         titulo="Resultados de operações reais."
-        subtitulo="Nomes preservados por confidencialidade. Os números podem ser demonstrados em uma conversa."
+        subtitulo="Nomes preservados. Números detalhados em uma conversa."
       />
 
-      {/* 2) Faixa de números */}
-      <section id="numeros" className="dark section py-12 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      {/* 2) Faixa de números. Fora do celular (handoff mobile, 10.11): os mesmos
+          números abrem o título de cada case logo abaixo. */}
+      <section
+        id="numeros"
+        className="dark section py-12 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] hidden sm:block"
+      >
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             <div className="card card-result p-6 text-center">
@@ -76,21 +80,20 @@ export default function CasesPage() {
                 <div>
                   <h3 className={rotuloBloco}>O desafio</h3>
                   <p className="text-body-sm text-[var(--text-secondary)]">
-                    Vender um veículo de altíssimo ticket não é responder rápido: é conduzir uma jornada longa,
-                    com muitas idas e vindas, sem deixar o cliente esfriar entre uma etapa e outra.
+                    Vender um carro de altíssimo ticket é conduzir uma jornada longa sem deixar o cliente esfriar
+                    entre as etapas.
                   </p>
                 </div>
                 <div>
                   <h3 className={rotuloBloco}>O que a IA fez</h3>
                   <p className="text-body-sm text-[var(--text-secondary)]">
-                    Conduziu a jornada inteira: qualificou, manteve o relacionamento aquecido ao longo de toda
-                    a negociação e levou o cliente do primeiro contato ao fechamento, escalando para o time
-                    humano no momento certo.
+                    Qualificou, manteve o cliente aquecido na negociação inteira e escalou para o time humano no
+                    momento certo, do primeiro contato ao fechamento.
                   </p>
                 </div>
               </div>
 
-              <div className="card card-result p-8 flex flex-col justify-center text-center">
+              <div className="card card-result p-6 md:p-8 flex flex-col justify-center text-center">
                 <div className="text-number-lg text-result mb-2">
                   <CountUp to={1} prefix="R$ " suffix=" milhão" />
                 </div>
@@ -125,15 +128,14 @@ export default function CasesPage() {
                 <div>
                   <h3 className={rotuloBloco}>O desafio</h3>
                   <p className="text-body-sm text-[var(--text-secondary)]">
-                    Volume alto de leads e pouca estrutura para priorizar e dar continuidade em escala. Boa
-                    parte vira oportunidade perdida.
+                    Muitos leads e pouca estrutura para priorizar. Boa parte vira oportunidade perdida.
                   </p>
                 </div>
                 <div>
                   <h3 className={rotuloBloco}>O que a IA fez</h3>
                   <p className="text-body-sm text-[var(--text-secondary)]">
-                    Processou e qualificou toda a base, priorizou quem tinha intenção real e manteve o funil
-                    organizado, transformando volume disperso em pipeline mensurável.
+                    Qualificou a base toda, priorizou quem tinha intenção real e transformou volume disperso em
+                    pipeline mensurável.
                   </p>
                 </div>
               </div>
@@ -146,7 +148,7 @@ export default function CasesPage() {
                   <p className="text-body-sm text-[var(--text-secondary)]">leads processados</p>
                 </div>
                 <div className="card card-result p-6 text-center">
-                  <div className="text-number-lg text-result mb-1">R$ 1.792.818,22</div>
+                  <div className="text-number-lg numero-longo text-result mb-1">R$ 1.792.818,22</div>
                   <p className="text-body-sm text-[var(--text-secondary)]">em pipeline mapeado</p>
                 </div>
                 <p className="text-body-sm font-medium text-[var(--text-primary)] text-center">

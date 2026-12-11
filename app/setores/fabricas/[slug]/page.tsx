@@ -14,7 +14,7 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-const LINK_TEXTO = 'text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] hover:underline';
+const LINK_TEXTO = 'inline-flex min-h-11 items-center text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] hover:underline';
 
 export async function generateStaticParams() {
   return FABRICAS.map((f) => ({ slug: f.slug }));
@@ -53,16 +53,19 @@ export default async function FabricaPage({ params }: PageProps) {
       {/* Hero */}
       <section className="section-hero-premium py-24 md:py-32 border-b border-[var(--border-subtle)]">
         <div className="container">
-          <div className="max-w-4xl mx-auto">
-            <p className="mb-6">
+          {/* No celular o botão vem logo depois do título e o parágrafo de
+              resposta desce para baixo dele (handoff mobile, 4.3 e 5.9). No
+              desktop a ordem é a de sempre. */}
+          <div className="max-w-4xl mx-auto flex flex-col sm:block">
+            <p className="mb-2 sm:mb-6">
               <Link href="/automotivo" className={LINK_TEXTO}>
                 ← Ver todas as páginas para concessionárias
               </Link>
             </p>
-            <nav className="text-sm text-[var(--text-tertiary)] mb-6">
-              <Link href="/" className="hover:text-[var(--color-primary-500)]">Home</Link>
+            <nav className="text-sm text-[var(--text-tertiary)] mb-3 sm:mb-6">
+              <Link href="/" className="inline-flex min-h-11 items-center hover:text-[var(--color-primary-500)]">Home</Link>
               <span className="mx-2">/</span>
-              <Link href="/setores" className="hover:text-[var(--color-primary-500)]">Setores</Link>
+              <Link href="/setores" className="inline-flex min-h-11 items-center hover:text-[var(--color-primary-500)]">Setores</Link>
               <span className="mx-2">/</span>
               <span className="text-[var(--text-secondary)]">{data.brand}</span>
             </nav>
@@ -70,7 +73,7 @@ export default async function FabricaPage({ params }: PageProps) {
             <h1 className="text-display-xl md:text-display-2xl text-[var(--text-primary)] mb-6 animate-fade-in-up delay-75">
               {data.h1}
             </h1>
-            <p className="text-lead text-[var(--text-secondary)] max-w-3xl mb-10 animate-fade-in-up delay-100">
+            <p className="order-1 sm:order-none mt-6 sm:mt-0 text-lead text-[var(--text-secondary)] max-w-3xl sm:mb-10 animate-fade-in-up delay-100">
               {data.answerSnippet}
             </p>
             <div className="animate-fade-in-up delay-150">

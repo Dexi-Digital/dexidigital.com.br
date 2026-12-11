@@ -1,10 +1,10 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { trackFormStart, trackFormSubmit } from '@/lib/tracking';
 import { rotuloCta, ehSegmentoCta } from '@/lib/cta';
-import { digitosWhatsApp, mascaraWhatsApp, MENSAGEM_MAX } from '@/lib/lead-conversa';
+import { digitosWhatsApp, mascaraWhatsApp, MENSAGEM_MAX, type CampoLead } from '@/lib/lead-conversa';
 
 const CAMPOS_INICIAIS = { nome: '', empresa: '', whatsapp: '', mensagem: '', website: '' };
 
@@ -12,7 +12,17 @@ const CHAVES_UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm
 
 const ERRO_PADRAO =
   'Não foi possível enviar agora. Tente novamente ou escreva para contato@dexidigital.com.br';
-const ERRO_WHATSAPP = 'Informe um WhatsApp com DDD, como (34) 99999-0000.';
+
+// As mesmas mensagens do servidor (lib/lead-conversa.ts). A validação é feita
+// aqui, e não pela do navegador, para o erro sair em português em qualquer
+// aparelho e aparecer embaixo do campo (handoff mobile, 4.6).
+const ERROS: Record<CampoLead, string> = {
+  nome: 'Informe o seu nome.',
+  empresa: 'Informe a empresa.',
+  whatsapp: 'Informe um WhatsApp com DDD, como (34) 99999-0000.',
+};
+
+const ORDEM_CAMPOS: CampoLead[] = ['nome', 'empresa', 'whatsapp'];
 
 const NOME_DO_FORMULARIO = 'contact_form';
 
@@ -34,13 +44,27 @@ function rastreioDaPagina() {
   };
 }
 
+function validar(dados: typeof CAMPOS_INICIAIS): Partial<Record<CampoLead, string>> {
+  const erros: Partial<Record<CampoLead, string>> = {};
+  if (!dados.nome.trim()) erros.nome = ERROS.nome;
+  if (!dados.empresa.trim()) erros.empresa = ERROS.empresa;
+  if (!digitosWhatsApp(dados.whatsapp)) erros.whatsapp = ERROS.whatsapp;
+  return erros;
+}
+
 export default function ContactForm() {
   const [formData, setFormData] = useState(CAMPOS_INICIAIS);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
-  const [erroWhatsApp, setErroWhatsApp] = useState('');
+  const [erros, setErros] = useState<Partial<Record<CampoLead, string>>>({});
   const iniciou = useRef(false);
-  const campoWhatsApp = useRef<HTMLInputElement | null>(null);
+  const campos = useRef<Partial<Record<CampoLead, HTMLInputElement | null>>>({});
+  const sucesso = useRef<HTMLDivElement | null>(null);
+
+  // Depois do envio, a mensagem de sucesso entra na tela.
+  useEffect(() => {
+    if (status === 'success') sucesso.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, [status]);
 
   const aoFocar = () => {
     if (iniciou.current) return;
@@ -48,11 +72,20 @@ export default function ContactForm() {
     trackFormStart(NOME_DO_FORMULARIO);
   };
 
+  // Leva o foco (e a tela) ao primeiro campo com erro.
+  const focarPrimeiroErro = (comErro: Partial<Record<CampoLead, string>>) => {
+    const primeiro = ORDEM_CAMPOS.find((campo) => comErro[campo]);
+    const el = primeiro ? campos.current[primeiro] : null;
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
+    if (name in erros) setErros((atual) => ({ ...atual, [name]: undefined }));
     if (name === 'whatsapp') {
       setFormData({ ...formData, whatsapp: mascaraWhatsApp(value) });
-      if (erroWhatsApp) setErroWhatsApp('');
       return;
     }
     setFormData({ ...formData, [name]: value });
@@ -62,11 +95,12 @@ export default function ContactForm() {
     e.preventDefault();
     setErrorMessage('');
 
-    // WhatsApp inválido: o erro aparece junto ao campo e nada do que foi digitado some.
-    if (!digitosWhatsApp(formData.whatsapp)) {
-      setErroWhatsApp(ERRO_WHATSAPP);
+    // Campo inválido: o erro aparece junto ao campo e nada do que foi digitado some.
+    const comErro = validar(formData);
+    if (Object.keys(comErro).length > 0) {
+      setErros(comErro);
       setStatus('idle');
-      campoWhatsApp.current?.focus();
+      focarPrimeiroErro(comErro);
       return;
     }
 
@@ -82,10 +116,12 @@ export default function ContactForm() {
 
       if (!response.ok) {
         const corpo = await response.json().catch(() => null);
-        if (response.status === 400 && corpo?.campo === 'whatsapp') {
-          setErroWhatsApp(typeof corpo.error === 'string' ? corpo.error : ERRO_WHATSAPP);
+        const campo = corpo?.campo as CampoLead | undefined;
+        if (response.status === 400 && campo && ORDEM_CAMPOS.includes(campo)) {
+          const doServidor = { [campo]: typeof corpo.error === 'string' ? corpo.error : ERROS[campo] };
+          setErros(doServidor);
           setStatus('idle');
-          campoWhatsApp.current?.focus();
+          focarPrimeiroErro(doServidor);
           return;
         }
         throw new Error(response.status === 400 && typeof corpo?.error === 'string' ? corpo.error : ERRO_PADRAO);
@@ -103,7 +139,7 @@ export default function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="text-center py-8 animate-fade-in-up" role="status">
+      <div ref={sucesso} className="text-center py-8 animate-fade-in-up" role="status">
         <div className="w-16 h-16 bg-[var(--color-success-100)] dark:bg-[var(--color-success-900)]/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
           <svg className="w-8 h-8 text-[var(--color-success-600)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -117,28 +153,47 @@ export default function ContactForm() {
     );
   }
 
+  // `scroll-mt-[88px]`: ao rolar até um campo com erro, ele não fica sob o header fixo.
   const inputClasses =
-    'w-full px-4 py-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-primary)] text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-500)] focus:border-transparent transition-base';
+    'w-full scroll-mt-[88px] px-4 py-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-primary)] text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-500)] focus:border-transparent transition-base aria-[invalid=true]:border-[var(--color-error-600)]';
   const labelClasses = 'block text-sm font-medium text-[var(--text-primary)] mb-1.5';
   const opcional = <span className="font-normal text-[var(--text-secondary)]">(opcional)</span>;
 
+  const erroDo = (campo: CampoLead) =>
+    erros[campo] ? (
+      <p id={`${campo}-erro`} role="alert" className="mt-1.5 text-sm text-[var(--color-error-600)]">
+        {erros[campo]}
+      </p>
+    ) : null;
+  const ariaDo = (campo: CampoLead) => ({
+    'aria-invalid': erros[campo] ? true : undefined,
+    'aria-describedby': erros[campo] ? `${campo}-erro` : undefined,
+  });
+
   return (
-    <form onSubmit={handleSubmit} onFocus={aoFocar} className="space-y-5" noValidate={false}>
+    <form onSubmit={handleSubmit} onFocus={aoFocar} className="space-y-5" noValidate>
       <div>
         <label htmlFor="nome" className={labelClasses}>
           Nome
         </label>
         <input
+          ref={(el) => {
+            campos.current.nome = el;
+          }}
           type="text"
           id="nome"
           name="nome"
           required
           maxLength={100}
           autoComplete="name"
+          autoCapitalize="words"
+          enterKeyHint="next"
           value={formData.nome}
           onChange={handleChange}
           className={inputClasses}
+          {...ariaDo('nome')}
         />
+        {erroDo('nome')}
       </div>
 
       <div>
@@ -146,16 +201,23 @@ export default function ContactForm() {
           Empresa
         </label>
         <input
+          ref={(el) => {
+            campos.current.empresa = el;
+          }}
           type="text"
           id="empresa"
           name="empresa"
           required
           maxLength={200}
           autoComplete="organization"
+          autoCapitalize="words"
+          enterKeyHint="next"
           value={formData.empresa}
           onChange={handleChange}
           className={inputClasses}
+          {...ariaDo('empresa')}
         />
+        {erroDo('empresa')}
       </div>
 
       <div>
@@ -163,36 +225,36 @@ export default function ContactForm() {
           WhatsApp
         </label>
         <input
-          ref={campoWhatsApp}
+          ref={(el) => {
+            campos.current.whatsapp = el;
+          }}
           type="tel"
           inputMode="tel"
           id="whatsapp"
           name="whatsapp"
           required
           autoComplete="tel"
+          autoCorrect="off"
+          enterKeyHint="next"
           value={formData.whatsapp}
           onChange={handleChange}
           className={inputClasses}
           placeholder="(00) 00000-0000"
-          aria-invalid={erroWhatsApp ? true : undefined}
-          aria-describedby={erroWhatsApp ? 'whatsapp-erro' : undefined}
+          {...ariaDo('whatsapp')}
         />
-        {erroWhatsApp && (
-          <p id="whatsapp-erro" role="alert" className="mt-1.5 text-sm text-[var(--color-error-600)]">
-            {erroWhatsApp}
-          </p>
-        )}
+        {erroDo('whatsapp')}
       </div>
 
       <div>
         <label htmlFor="mensagem" className={labelClasses}>
-          Em uma frase, como você vende hoje? {opcional}
+          Como você vende hoje? {opcional}
         </label>
         <textarea
           id="mensagem"
           name="mensagem"
           rows={3}
           maxLength={MENSAGEM_MAX}
+          enterKeyHint="send"
           value={formData.mensagem}
           onChange={handleChange}
           className={inputClasses}
@@ -220,7 +282,12 @@ export default function ContactForm() {
         </div>
       )}
 
-      <button type="submit" disabled={status === 'loading'} className="btn btn-lg btn-money w-full justify-center text-center whitespace-normal leading-snug">
+      <button
+        type="submit"
+        disabled={status === 'loading'}
+        data-cta-primario="formulario"
+        className="btn btn-lg btn-money btn-cta w-full justify-center"
+      >
         {status === 'loading' ? 'Enviando...' : rotuloCta('geral')}
       </button>
 
@@ -229,7 +296,7 @@ export default function ContactForm() {
         <Link href="/politica-de-privacidade-fykos" className="underline hover:text-[var(--text-primary)]">
           Política de Privacidade
         </Link>
-        . Não pedimos dados confidenciais nesta etapa.
+        . Não pedimos dados confidenciais.
       </p>
     </form>
   );

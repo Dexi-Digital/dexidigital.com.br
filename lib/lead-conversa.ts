@@ -47,7 +47,7 @@ function texto(valor: unknown, max: number): string {
 function slug(valor: unknown, max: number): string {
   return texto(valor, 200)
     .toLowerCase()
-    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/[^a-z0-9_-]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, max);
 }

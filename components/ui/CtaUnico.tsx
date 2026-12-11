@@ -31,6 +31,10 @@ interface CtaUnicoProps {
 /**
  * O único botão de ação do site. Um estilo só (`btn-money`), um destino só
  * (/contato com `?cta=` e `?seg=`) e um evento só (`cta_click`).
+ *
+ * Fora do header ele é um botão primário (`btn-cta`): quebra em duas linhas
+ * no celular em vez de cortar o texto, e leva `data-cta-primario`, que a barra
+ * inferior do celular usa para nunca mostrar dois botões iguais na tela.
  */
 export default function CtaUnico({ local, seg, curto = false, variante, compacto = false, className = '' }: CtaUnicoProps) {
   const pathname = usePathname();
@@ -40,7 +44,8 @@ export default function CtaUnico({ local, seg, curto = false, variante, compacto
   return (
     <Link
       href={hrefCta(local, segmento)}
-      className={`btn btn-money ${compacto ? 'text-sm' : 'btn-lg max-w-full whitespace-normal leading-snug'} text-center ${className}`}
+      className={`btn btn-money ${compacto ? 'text-sm' : 'btn-lg btn-cta'} text-center ${className}`}
+      data-cta-primario={compacto ? undefined : local}
       onClick={() => trackCTAClick('cta_unico', local, segmento, rotulo)}
     >
       {rotulo}
@@ -50,5 +55,5 @@ export default function CtaUnico({ local, seg, curto = false, variante, compacto
 
 /** Microtexto padrão que acompanha o botão no hero e no bloco final. */
 export function MicrotextoCta({ className = '' }: { className?: string }) {
-  return <p className={`text-body-sm ${className}`}>{MICROTEXTO_CTA}</p>;
+  return <p className={`text-body-sm microtexto-cta ${className}`}>{MICROTEXTO_CTA}</p>;
 }

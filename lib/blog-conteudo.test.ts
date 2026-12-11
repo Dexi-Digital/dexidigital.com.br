@@ -188,6 +188,7 @@ test('"Dexi" sozinho vira "Dexi Digital" no texto, sem tocar em endereço nem re
   assert.equal(comNomeCompleto('Fale com a Dexi Digital.'), 'Fale com a Dexi Digital.');
   assert.equal(comNomeCompleto('Produto da Dexi, de Uberlândia'), 'Produto da Dexi Digital, de Uberlândia');
   assert.equal(comNomeCompleto('github.com/Dexi-Digital'), 'github.com/Dexi-Digital');
+  assert.equal(comNomeCompleto('Plataforma (Fykos/Dexi)'), 'Plataforma (Fykos/Dexi Digital)');
   assert.equal(comNomeCompleto('contato@dexidigital.com.br'), 'contato@dexidigital.com.br');
   const blocos = interpretarMarkdown('A **Dexi** fez isso. Veja [o site da Dexi](https://github.com/Dexi-Digital).');
   const json = JSON.stringify(blocos);

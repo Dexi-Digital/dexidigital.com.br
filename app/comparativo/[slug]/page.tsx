@@ -13,7 +13,7 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-const LINK_TEXTO = 'text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] hover:underline';
+const LINK_TEXTO = 'inline-flex min-h-11 items-center text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] hover:underline';
 
 // "2026-10-12" -> "12 de outubro de 2026", sem depender do fuso do servidor.
 function formatarData(iso: string): string {

@@ -17,12 +17,11 @@ const FRENTES = [
   {
     titulo: 'Relacionamento contínuo, não resgate de última hora',
     texto:
-      'Quem faz procedimento recorrente, como a soroterapia semanal ou a receita médica que precisa ser renovada, é acompanhado. A IA propõe a remarcação do retorno antes de a agenda abrir buraco.',
+      'Quem faz procedimento recorrente é acompanhado: a IA propõe a remarcação do retorno antes de a agenda abrir buraco.',
   },
   {
     titulo: 'Cuidado com dado de saúde',
-    texto:
-      'Cada contato segue regras definidas, fica registrado e respeita a LGPD e o cuidado com dados sensíveis de saúde.',
+    texto: 'Cada contato segue regras, fica registrado e respeita a LGPD e o cuidado com dados de saúde.',
   },
 ];
 
@@ -59,9 +58,9 @@ export default function ClinicasPage() {
                 Onde a IA costuma entrar numa clínica
               </h2>
             </div>
-            <ul className="grid md:grid-cols-2 gap-6">
+            <ul className="lista-frentes grid md:grid-cols-2 gap-3 md:gap-6">
               {FRENTES.map((frente) => (
-                <li key={frente.titulo} className="card p-6 md:p-8 text-left">
+                <li key={frente.titulo} className="card p-5 md:p-8 text-left">
                   <h3 className="text-h5 mb-2">{frente.titulo}</h3>
                   <p className="text-body-sm text-[var(--text-secondary)]">{frente.texto}</p>
                 </li>
@@ -83,8 +82,7 @@ export default function ClinicasPage() {
               Roda sobre o que você já usa
             </h2>
             <p className="text-body text-[var(--text-secondary)]">
-              A IA trabalha sobre o sistema de gestão e a agenda clínica que você já usa, sem interromper o
-              atendimento.
+              Trabalhamos sobre o sistema e a agenda que você já usa, sem interromper o atendimento.
             </p>
           </div>
         </div>
@@ -99,8 +97,8 @@ export default function ClinicasPage() {
                 O método já foi medido em vendas de alto ticket
               </h2>
               <p className="text-body text-[var(--text-secondary)] mt-3 max-w-2xl mx-auto">
-                Ainda não publicamos um caso em clínicas. Estamos selecionando as primeiras clínicas para
-                construir o primeiro caso junto.
+                Ainda não publicamos um caso em clínicas. Estamos selecionando as primeiras para construir o caso
+                junto.
               </p>
             </div>
             <CardsProva />

@@ -14,12 +14,13 @@ export default function QuemConduz({ variante = 'completa', className = 'bg-[var
     <section id="quem-conduz" className={`section ${className}`} aria-labelledby="quem-conduz-titulo">
       <div className="container">
         <div className="max-w-4xl mx-auto grid md:grid-cols-[minmax(0,260px)_1fr] gap-8 md:gap-12 items-center">
-          <div className="mx-auto w-full max-w-[260px] overflow-hidden rounded-2xl border border-[var(--border-subtle)] aspect-[4/5] relative">
+          {/* 224 × 280 px no celular (handoff mobile, 5.1), 260 px de largura no desktop. */}
+          <div className="mx-auto w-full max-w-[224px] md:max-w-[260px] overflow-hidden rounded-2xl border border-[var(--border-subtle)] aspect-[4/5] relative">
             <Image
               src={LORRAYNE.foto}
               alt={LORRAYNE.fotoAlt}
               fill
-              sizes="(max-width: 768px) 260px, 260px"
+              sizes="(max-width: 768px) 224px, 260px"
               className="object-cover object-[50%_18%]"
             />
           </div>
@@ -31,16 +32,16 @@ export default function QuemConduz({ variante = 'completa', className = 'bg-[var
             <p className="text-body-sm font-medium text-[var(--text-link)] mb-4">{LORRAYNE.cargo}</p>
             <p className="text-body text-[var(--text-secondary)]">
               {completa
-                ? 'Lorrayne tem 10 anos em tecnologia e conduz a conversa inicial com cada empresa. Ela decide com você onde a IA chega mais perto da venda e acompanha a implementação até o resultado.'
+                ? '10 anos em tecnologia. É ela quem conduz a conversa inicial e decide com você onde a IA entra.'
                 : 'Lorrayne tem 10 anos em tecnologia e conduz a conversa inicial.'}
             </p>
             {completa && (
-              <p className="mt-4">
+              <p className="mt-2">
                 <a
                   href={LORRAYNE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-semibold text-[var(--text-link)] hover:underline"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--text-link)] hover:underline"
                 >
                   LinkedIn
                 </a>

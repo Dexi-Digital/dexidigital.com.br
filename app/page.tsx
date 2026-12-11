@@ -28,42 +28,40 @@ export const metadata = buildMeta({
   ],
 });
 
-const DECISAO_PRIMEIRO = [
-  'Onde a IA entra primeiro.',
-  'O que fica de fora, porque não ajuda a vender.',
-  'Como medir: visita, agendamento ou venda, não mensagem enviada.',
-];
+// Textos curtos do handoff mobile (10.4): marcadores de uma linha.
+const DECISAO_PRIMEIRO = ['Onde a IA entra primeiro.', 'O que fica de fora.', 'Como medir: visita, agendamento ou venda.'];
 
 // Fonte única do FAQ visível e do FAQPage em JSON-LD.
 const FAQ_HOME: PerguntaFaq[] = [
   {
     question: 'A Dexi Digital vende software ou consultoria?',
     answer:
-      'As duas coisas, nesta ordem. Primeiro decidimos com você onde a IA vale. Depois implementamos, com o Fykos ou com software sob medida, conforme a decisão.',
+      'As duas, nesta ordem: primeiro decidimos onde a IA vale, depois implementamos com o Fykos ou com software sob medida.',
   },
   {
     question: 'Preciso trocar meu CRM ou meus sistemas?',
     answer:
-      'Não. Trabalhamos sobre o que você já usa, como CRM, WhatsApp, agenda e ERP. Quando o projeto pede, a Dexi Digital conecta as ferramentas.',
+      'Não. Trabalhamos sobre o que você já usa e, quando o projeto pede, conectamos os sistemas.',
   },
   {
     question: 'O que acontece na conversa de 30 minutos?',
     answer:
-      'Você conta como vende hoje. Nós apontamos onde a IA pode chegar mais perto da venda e dizemos com clareza se não fizer sentido. Nesta etapa, não pedimos dados confidenciais.',
+      'Você conta como vende hoje. Nós apontamos onde a IA entra, ou dizemos que não faz sentido. Não pedimos dados confidenciais.',
   },
   {
     question: 'Funciona no meu segmento?',
     answer:
-      'Já medimos resultado em concessionárias. Para construtoras e clínicas, aplicamos o mesmo método e decidimos caso a caso por onde começar. Depende de volume, dados disponíveis e viabilidade de implementação.',
+      'Já medimos resultado em concessionárias. Em construtoras e clínicas, aplicamos o mesmo método e decidimos caso a caso.',
   },
   {
     question: 'Quanto custa?',
     answer:
-      'Cada projeto é orçado individualmente, por escopo, complexidade e prazo. Depois da conversa, se fizer sentido, apresentamos o próximo passo com valores.',
+      'Cada projeto é orçado por escopo, complexidade e prazo, depois da conversa.',
   },
 ];
 
-const linkTexto = 'text-sm font-semibold text-[var(--text-link)] hover:underline';
+// Links de texto com 44 px de altura de toque (handoff mobile, 4.5).
+const linkTexto = 'inline-flex min-h-11 items-center text-sm font-semibold text-[var(--text-link)] hover:underline';
 
 export default function HomePage() {
   const pageSchemas = [...getHomePageSchemas(), localBusinessSchema];
@@ -89,9 +87,9 @@ export default function HomePage() {
         }
         subtitulo="A Dexi Digital começa pela decisão de onde a IA chega mais perto da venda na sua operação, implementa com as ferramentas que você já usa e presta contas em resultado, não em mensagem enviada."
       >
-        <div className="mt-8">
-          <p className="text-xs font-medium text-[var(--text-secondary)] mb-3">Já implementamos em:</p>
-          <ClientLogos logos={CLIENTES_CONFIANCA} compacto className="gap-3" />
+        <div className="hero-confianca mt-8">
+          <p className="text-xs font-medium text-[var(--text-secondary)] mb-2 sm:mb-3">Já implementamos em:</p>
+          <ClientLogos logos={CLIENTES_CONFIANCA} compacto />
         </div>
       </HeroPagina>
 
@@ -109,14 +107,13 @@ export default function HomePage() {
             <h2 id="decisao-titulo" className="text-h2 mb-5 text-balance">
               Comprar IA antes de decidir onde ela entra é o jeito mais caro de errar.
             </h2>
-            <p className="text-body text-[var(--text-secondary)] mb-8">
-              Quando a ferramenta vem primeiro, o risco é terminar com muita mensagem enviada e pouca venda. A
-              Dexi Digital inverte a ordem: antes de implementar qualquer coisa, decidimos em que ponto da sua
-              operação a IA chega mais perto da venda. O que não ajuda a vender fica de fora.
+            <p className="text-body text-[var(--text-secondary)] mb-6 md:mb-8">
+              Ferramenta primeiro dá muita mensagem e pouca venda. Aqui é ao contrário: decidimos onde a IA chega
+              mais perto da venda e deixamos de fora o resto.
             </p>
-            <ul className="grid md:grid-cols-3 gap-4 text-left">
+            <ul className="grid md:grid-cols-3 gap-2 md:gap-4 text-left">
               {DECISAO_PRIMEIRO.map((item) => (
-                <li key={item} className="card p-5 text-body-sm font-medium text-[var(--text-primary)]">
+                <li key={item} className="card px-4 py-3 md:p-5 text-body-sm font-medium text-[var(--text-primary)]">
                   {item}
                 </li>
               ))}
@@ -143,7 +140,8 @@ export default function HomePage() {
               <h2 id="provas-titulo" className="text-h2">
                 Onde isso já aconteceu
               </h2>
-              <p className="text-body text-[var(--text-secondary)] mt-3">
+              {/* Fora do celular (handoff mobile, 10.11): a nota de baixo já diz que os nomes são preservados. */}
+              <p className="hidden sm:block text-body text-[var(--text-secondary)] mt-3">
                 Alguns clientes preferem não ser citados. Nesses casos, preservamos o nome.
               </p>
             </div>
@@ -151,17 +149,16 @@ export default function HomePage() {
             <p className="text-body-sm text-[var(--text-secondary)] text-center mb-6">
               Alguns dos grupos atendidos
             </p>
-            <ClientLogos className="mb-8" />
-            <GwmCidades className="mb-12" />
+            <ClientLogos className="mb-6" />
+            <GwmCidades className="mb-8 md:mb-12" />
 
             <CardsProva className="mb-6" />
             <CasoEuroville className="mb-6" />
 
-            <p className="text-body-sm text-[var(--text-secondary)] text-center max-w-2xl mx-auto mt-10">
-              Resultados de operações reais de clientes da Dexi Digital. Nomes preservados. Os números podem ser
-              demonstrados na conversa.
+            <p className="text-body-sm text-[var(--text-secondary)] text-center max-w-2xl mx-auto mt-8">
+              Operações reais de clientes, com nomes preservados. Números detalhados na conversa.
             </p>
-            <p className="mt-4 text-center">
+            <p className="mt-2 text-center">
               <Link href="/cases" className={linkTexto}>
                 Ver os cases →
               </Link>
@@ -184,11 +181,9 @@ export default function HomePage() {
             <h2 id="fykos-titulo" className="text-h3 mb-4">
               O Fykos, produto da Dexi Digital
             </h2>
-            <p className="text-body text-[var(--text-secondary)] mb-5">
-              Quando a decisão aponta para isso, implementamos com o Fykos, a plataforma que a Dexi Digital
-              desenvolveu. Ele identifica oportunidades nos sistemas que a empresa já usa e executa a próxima
-              ação com regras definidas e supervisão humana. Não é o ponto de partida: é uma das ferramentas
-              que usamos.
+            <p className="text-body text-[var(--text-secondary)] mb-2">
+              Quando faz sentido, implementamos com o Fykos, a plataforma da Dexi Digital. É ferramenta, não ponto
+              de partida.
             </p>
             <LinkEvento href="/o-fykos" evento={{ tipo: 'fykos_click' }} className={linkTexto}>
               Conhecer o Fykos →
@@ -203,7 +198,7 @@ export default function HomePage() {
       {/* 9) CTA final */}
       <CtaFinal
         titulo="Descubra onde a IA vende na sua empresa."
-        texto="Você conta como vende hoje. Em 30 minutos, a gente mostra onde a IA entra, ou diz com clareza que ainda não é hora."
+        texto="Você conta como vende. Em 30 minutos, a gente mostra onde a IA entra, ou diz que ainda não é hora."
         seg="geral"
       />
     </main>
