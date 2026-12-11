@@ -2,9 +2,18 @@ import { buildMeta } from '@/lib/seo/meta';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getPillarBySlug } from '@/lib/pillars';
+import { getPillarBySlug, segmentoDoPilar, temaForaDoIndice } from '@/lib/pillars';
 import { getPostsByPillarLink } from '@/lib/blog-db';
-import TrackedCTA from '@/components/ui/TrackedCTA';
+import CtaFinal from '@/components/secoes/CtaFinal';
+import type { SegmentoCta } from '@/lib/cta';
+
+// Fecho da página: o CTA único do segmento do tema (um botão só por página).
+const TITULO_DO_CTA: Record<SegmentoCta, string> = {
+  geral: 'Descubra onde a IA vende na sua empresa.',
+  automotivo: 'Descubra onde a IA vende na sua loja.',
+  construtoras: 'Descubra onde a IA vende na sua incorporadora.',
+  clinicas: 'Descubra onde a IA ajuda na sua clínica.',
+};
 
 interface PillarPageProps {
   params: Promise<{ pillarSlug: string }>;
@@ -20,15 +29,16 @@ export async function generateMetadata({ params }: PillarPageProps): Promise<Met
     return { title: 'Página não encontrada' };
   }
 
-  // Pilar sem post publicado é só um "volte em breve": fica fora do índice (e do
-  // sitemap) até o primeiro post do cluster sair.
-  const semConteudo = getPostsByPillarLink(`/${pillar.slug}`).length === 0;
+  // Fora do índice (noindex, follow) e do sitemap: pilar sem post publicado, que
+  // é só um "volte em breve", e as páginas finas marcadas em lib/pillars.ts,
+  // até o tema ter 3 ou mais artigos.
+  const foraDoIndice = temaForaDoIndice(pillar, getPostsByPillarLink(`/${pillar.slug}`).length);
 
   return buildMeta({
-    title: pillar.title,
-    description: pillar.description,
+    title: pillar.metaTitle ?? pillar.title,
+    description: pillar.metaDescription ?? pillar.description,
     path: `/${pillar.slug}`,
-    noindex: semConteudo,
+    noindex: foraDoIndice,
   });
 }
 
@@ -41,6 +51,7 @@ export default async function PillarPage({ params }: PillarPageProps) {
   }
 
   const posts = getPostsByPillarLink(`/${pillar.slug}`);
+  const seg = segmentoDoPilar(pillar);
 
   return (
     <main className="min-h-screen">
@@ -59,15 +70,6 @@ export default async function PillarPage({ params }: PillarPageProps) {
       <section className="section bg-[var(--bg-surface)]">
         <div className="container">
           <div className="max-w-6xl mx-auto">
-            <div className="mb-10 text-center">
-              <TrackedCTA
-                type="aderencia"
-                location={`pillar-${pillar.slug}-topo`}
-                variant="money"
-                text="Avaliar aderência da minha operação"
-              />
-            </div>
-
             {posts.length === 0 ? (
               <div className="text-center py-16">
                 <p className="text-body text-[var(--text-secondary)]">
@@ -83,7 +85,7 @@ export default async function PillarPage({ params }: PillarPageProps) {
                         <span className="px-3 py-1 text-xs font-semibold bg-[var(--color-primary-100)] dark:bg-[var(--color-primary-900)]/30 text-[var(--color-primary-900)] dark:text-[var(--color-primary-300)] rounded-full">
                           {post.category}
                         </span>
-                        <span className="text-xs text-[var(--text-muted)]">{post.readTime}</span>
+                        <span className="text-xs text-[var(--text-tertiary)]">{post.readTime}</span>
                       </div>
                       <h2 className="text-h5 mb-3">{post.title}</h2>
                       <p className="text-body-sm text-[var(--text-secondary)] mb-4">{post.excerpt}</p>
@@ -92,7 +94,7 @@ export default async function PillarPage({ params }: PillarPageProps) {
                         className="text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] transition-base inline-flex items-center gap-1"
                       >
                         Ler mais
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                         </svg>
                       </Link>
@@ -104,6 +106,8 @@ export default async function PillarPage({ params }: PillarPageProps) {
           </div>
         </div>
       </section>
+
+      <CtaFinal titulo={TITULO_DO_CTA[seg]} seg={seg} />
     </main>
   );
 }

@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { CardConteudo } from '@/components/seo/ConteudosRelacionados';
-import TrackedCTA from '@/components/ui/TrackedCTA';
+import CtaUnico from '@/components/ui/CtaUnico';
+import CtaFinal from '@/components/secoes/CtaFinal';
 import { HUBS, SECOES_HUB, type ChaveHub } from '@/lib/seo/navegacao';
 
 interface PaginaIndiceProps {
@@ -10,7 +11,9 @@ interface PaginaIndiceProps {
   overline: string;
   titulo: string;
   intro: ReactNode;
-  /** Parágrafo depois dos cards (ex.: outras áreas atendidas). */
+  /** Mostra o CTA único no topo (`?cta=hero`). O da faixa final existe sempre. */
+  ctaNoTopo?: boolean;
+  /** Parágrafo depois dos cards (ex.: links para as outras páginas índice). */
   rodape?: ReactNode;
 }
 
@@ -18,8 +21,10 @@ interface PaginaIndiceProps {
  * Página índice (/guias, /setores, /solucoes): H1, introdução e cards com
  * link real para cada página filha. Tudo renderizado no servidor, para o
  * crawler achar as páginas sem executar JS.
+ *
+ * As três índices são do automotivo: o CTA sai com o rótulo "na minha loja".
  */
-export function PaginaIndice({ hub, overline, titulo, intro, rodape }: PaginaIndiceProps) {
+export function PaginaIndice({ hub, overline, titulo, intro, ctaNoTopo = false, rodape }: PaginaIndiceProps) {
   const { href, nome } = HUBS[hub];
   const secoes = SECOES_HUB[hub];
 
@@ -40,6 +45,11 @@ export function PaginaIndice({ hub, overline, titulo, intro, rodape }: PaginaInd
               {titulo}
             </h1>
             <div className="text-lead text-[var(--text-secondary)] max-w-3xl animate-fade-in-up delay-100">{intro}</div>
+            {ctaNoTopo && (
+              <div className="mt-10 animate-fade-in-up delay-150">
+                <CtaUnico local="hero" seg="automotivo" />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -74,24 +84,11 @@ export function PaginaIndice({ hub, overline, titulo, intro, rodape }: PaginaInd
         </section>
       )}
 
-      <section className="section-lg bg-[var(--bg-surface)] border-t border-[var(--border-subtle)]">
-        <div className="container">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-overline mb-2">CONVERSA DE ADERÊNCIA</p>
-            <h2 className="text-h2 mb-4">Faz sentido para a sua operação?</h2>
-            <p className="text-lead text-[var(--text-secondary)] mb-8">
-              Uma conversa para entender sua operação, os dados disponíveis e se existe uma oportunidade
-              concreta. Sem compromisso e sem pedir dados confidenciais de carteira nesta etapa.
-            </p>
-            <TrackedCTA
-              type="aderencia"
-              location={`${hub}-indice-cta-final`}
-              variant="primary"
-              text="Solicitar conversa de aderência"
-            />
-          </div>
-        </div>
-      </section>
+      <CtaFinal
+        titulo="Descubra onde a IA vende na sua loja."
+        texto="Você conta como a loja vende hoje. Nós apontamos onde a IA pode chegar mais perto da venda e dizemos com clareza se não fizer sentido."
+        seg="automotivo"
+      />
     </main>
   );
 }

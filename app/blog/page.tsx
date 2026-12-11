@@ -6,11 +6,12 @@ import { BlogGrid, type BlogCard } from '@/components/blog/BlogGrid';
 import NewsletterForm from '@/components/blog/NewsletterForm';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { PILLARS } from '@/lib/pillars';
+import { comNomeCompleto } from '@/lib/blog-conteudo';
 
 export const metadata = buildMeta({
-  title: 'Blog | Onde a receita vaza, e como fechar',
+  title: 'Blog: onde a venda se perde e como fechar',
   description:
-    'Para quem vende alto ticket com ciclo longo (grupos automotivos, clínicas e incorporadoras): onde a receita se perde entre o lead entrar e a venda.',
+    'Para quem vende alto ticket com ciclo longo: concessionárias, clínicas e incorporadoras. O que acontece entre o contato entrar e a venda fechar.',
   path: '/blog',
 });
 
@@ -25,8 +26,8 @@ export default function BlogPage() {
   const verticais = [...new Set(temas.map((t) => t.vertical))];
   const dbPosts = publicados.map((p) => ({
     slug: p.slug,
-    title: p.title,
-    excerpt: p.excerpt,
+    title: comNomeCompleto(p.title),
+    excerpt: comNomeCompleto(p.excerpt),
     category: p.category,
     readTime: p.readTime,
     date: p.publishedAt ?? new Date().toISOString(),
@@ -57,7 +58,7 @@ export default function BlogPage() {
           <div className="max-w-4xl mx-auto text-center">
             <p className="text-overline mb-4 animate-fade-in-up-subtle">Blog</p>
             <h1 className="text-display-xl md:text-display-2xl text-[var(--text-primary)] mb-6 animate-fade-in-up delay-75">
-              <span className="text-display-gradient">Onde a receita vaza, e como fechar</span>
+              <span className="text-display-gradient">Onde a venda se perde, e como fechar</span>
             </h1>
             <p className="text-lead max-w-2xl mx-auto animate-fade-in-up delay-100">
               Escrevemos para quem vende alto ticket com ciclo longo: grupos automotivos, clínicas de procedimento e incorporadoras. Sem teoria de transformação digital: o que acontece entre o lead entrar e o negócio fechar.

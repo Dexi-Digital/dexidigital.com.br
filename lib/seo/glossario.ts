@@ -78,12 +78,12 @@ Quando cada oportunidade vale muito, depender de alguém lembrar de olhar o sist
     category: 'tecnologia',
     metaTitle: 'O que é o Fykos: inteligência e execução comercial',
     metaDescription:
-      'Fykos é o produto da Dexi Digital: inteligência e execução comercial sobre os sistemas que a empresa já usa, sem trocar o CRM.',
+      'Fykos é o produto da Dexi Digital: inteligência e execução comercial sobre os sistemas que a empresa já usa, com regras definidas e supervisão humana.',
     answerSnippet:
       'Fykos é o produto da Dexi Digital para inteligência e execução comercial. Atua sobre os sistemas comerciais que a empresa já usa: observa dados e eventos, identifica situações que exigem atenção, orienta a próxima ação e executa processos dentro de regras definidas, com cada etapa relevante registrada. Não exige trocar o CRM.',
     longDescription: `## Fykos: inteligência e execução comercial
 
-O Fykos é o produto da Dexi Digital, empresa de tecnologia para decisões comerciais de alto valor. Foi feito para operações em que cada oportunidade vale muito, como grupos automotivos, e em que a decisão comercial depende de dados espalhados em mais de um sistema.
+O Fykos é o produto que a Dexi Digital desenvolveu. Foi feito para operações em que cada oportunidade vale muito, como grupos automotivos, e em que a decisão comercial depende de dados espalhados em mais de um sistema.
 
 ## O que ele faz
 
@@ -100,7 +100,7 @@ O Fykos é o produto da Dexi Digital, empresa de tecnologia para decisões comer
 
 ## Integração
 
-A Dexi tem capacidade de integrar o Fykos ao CRM, DMS ou ERP da operação quando o projeto pede. A aplicação depende de volume, dados disponíveis e viabilidade de implementação, e é isso que a conversa de aderência avalia.`,
+Quando o projeto pede, a Dexi Digital conecta o Fykos ao CRM, ao DMS ou ao ERP da operação. A aplicação depende de volume, dados disponíveis e viabilidade de implementação, e é isso que a conversa de 30 minutos avalia.`,
     faq: [
       {
         question: 'O Fykos é um chatbot?',
@@ -206,12 +206,12 @@ O mercado brasileiro tem sistemas proprietários de montadoras e soluções de t
 
 ## DMS e IA
 
-O DMS registra a operação. Uma camada de inteligência sobre ele pode transformar eventos (um veículo que entrou no estoque, uma condição comercial que mudou) em ação comercial. A Dexi tem capacidade de integrar o Fykos ao DMS da operação quando o projeto pede, sem substituir o sistema.`,
+O DMS registra a operação. Uma camada de inteligência sobre ele pode transformar eventos (um veículo que entrou no estoque, uma condição comercial que mudou) em ação comercial. Quando o projeto pede, a Dexi Digital conecta o Fykos ao DMS da operação, sem substituir o sistema.`,
     faq: [
       {
         question: 'O Fykos substitui o DMS?',
         answer:
-          'Não. O Fykos atua sobre os sistemas existentes. Quando o projeto pede, a Dexi integra o Fykos ao DMS da operação para usar os dados que ele já gerencia.',
+          'Não. O Fykos atua sobre os sistemas existentes. Quando o projeto pede, a Dexi Digital conecta o Fykos ao DMS da operação para usar os dados que ele já gerencia.',
       },
     ],
     relatedTerms: ['fykos', 'shadow-crm', 'execucao-autonoma-ia'],

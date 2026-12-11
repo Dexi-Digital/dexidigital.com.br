@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { WHATSAPP_DIAGNOSTIC_URL } from '@/lib/whatsapp';
+import CtaUnico from '@/components/ui/CtaUnico';
 
 export default function NotFound() {
   return (
@@ -28,7 +28,7 @@ export default function NotFound() {
               <li>
                 <Link href="/blog" className="text-[var(--text-link)] hover:underline flex items-center gap-2">
                   <span>→</span>
-                  <span><strong>Blog</strong>: artigos sobre onde a receita vaza entre o lead entrar e o negócio fechar</span>
+                  <span><strong>Blog</strong>: artigos sobre onde a venda se perde entre o contato entrar e o negócio fechar</span>
                 </Link>
               </li>
               <li>
@@ -38,60 +38,47 @@ export default function NotFound() {
                 </Link>
               </li>
               <li>
-                <Link href="/noticias" className="text-[var(--text-link)] hover:underline flex items-center gap-2">
+                <Link href="/cases" className="text-[var(--text-link)] hover:underline flex items-center gap-2">
                   <span>→</span>
-                  <span><strong>Notícias</strong>: curadoria diária de tecnologia e IA</span>
+                  <span><strong>Cases</strong>: resultados documentados de clientes</span>
                 </Link>
               </li>
             </ul>
 
-            <h2 className="text-h5 mb-4 text-[var(--text-primary)]">Serviços</h2>
+            <h2 className="text-h5 mb-4 text-[var(--text-primary)]">Por segmento</h2>
             <ul className="space-y-3">
               <li>
-                <Link href="/o-fykos" className="text-[var(--text-link)] hover:underline flex items-center gap-2">
+                <Link href="/automotivo" className="text-[var(--text-link)] hover:underline flex items-center gap-2">
                   <span>→</span>
-                  <span><strong>Fykos</strong>: inteligência e execução comercial</span>
+                  <span><strong>Concessionárias</strong>: do primeiro contato à visita na loja e à venda</span>
                 </Link>
               </li>
               <li>
-                <Link href="/servicos/inteligencia-de-dados" className="text-[var(--text-link)] hover:underline flex items-center gap-2">
+                <Link href="/construtoras" className="text-[var(--text-link)] hover:underline flex items-center gap-2">
                   <span>→</span>
-                  <span><strong>Engenharia de Dados & Ativos de Inteligência</strong>: Transforme dados em decisão</span>
+                  <span><strong>Construtoras e incorporadoras</strong>: do lançamento à carteira em dia</span>
                 </Link>
               </li>
               <li>
-                <Link href="/servicos/software-sob-medida" className="text-[var(--text-link)] hover:underline flex items-center gap-2">
+                <Link href="/clinicas" className="text-[var(--text-link)] hover:underline flex items-center gap-2">
                   <span>→</span>
-                  <span><strong>Desenvolvimento de Sistemas de Missão Crítica</strong>: Software que escala</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/setores/automotivo-premium" className="text-[var(--text-link)] hover:underline flex items-center gap-2">
-                  <span>→</span>
-                  <span><strong>IA para Grupos Automotivos</strong>: cada lead custou caro e precisa virar venda</span>
+                  <span><strong>Clínicas</strong>: da primeira conversa ao retorno do paciente</span>
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/" className="btn btn-secondary">
-              Voltar para Home
+          {/* CTA único; a volta para a home é link de texto */}
+          <CtaUnico local="cta-final" seg="geral" />
+          <p className="mt-6">
+            <Link href="/" className="text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] hover:underline">
+              Voltar para a home
             </Link>
-            <a 
-              href={WHATSAPP_DIAGNOSTIC_URL} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="btn btn-primary"
-            >
-              Falar com Especialista
-            </a>
-          </div>
+          </p>
 
           {/* Trust Signal */}
           <p className="text-sm text-[var(--text-tertiary)] mt-8">
-            Tecnologia para decisões comerciais de alto valor • Criadora do Fykos
+            Dexi Digital: IA só vale se terminar em venda.
           </p>
         </div>
       </div>

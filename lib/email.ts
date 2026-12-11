@@ -73,18 +73,18 @@ const emailTemplates = {
     </div>
     ` : ''}
     
-    <p>A simulação usa só os dados que você informou e as premissas fixas da calculadora. Para saber se esse potencial existe de fato na sua operação, o próximo passo é a conversa de aderência abaixo.</p>
+    <p>A simulação usa só os dados que você informou e as premissas fixas da calculadora. Para saber se esse potencial existe de fato na sua operação, o próximo passo é a conversa de 30 minutos abaixo.</p>
     
     <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 30px 0;">
     
     <h3 style="color: #1a1a2e;">Quer entender se esses números se aplicam à sua operação?</h3>
-    <p>Uma conversa para entender sua operação, os dados disponíveis e se existe uma oportunidade concreta. Sem compromisso e sem pedir dados confidenciais de carteira nesta etapa.</p>
+    <p>Conversa de 30 minutos com a Lorrayne Paraiso, CTO da Dexi Digital. Você conta como vende hoje e a gente mostra onde a IA chega mais perto da venda, ou diz com clareza que ainda não é hora. Sem compromisso.</p>
     
-    <a href="https://dexidigital.com.br/contato?cta=email-calculator" style="display: inline-block; background: #1a1a2e; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">Solicitar conversa de aderência →</a>
+    <a href="https://dexidigital.com.br/contato?cta=email-calculator&seg=geral" style="display: inline-block; background: #1a1a2e; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">Descobrir onde a IA vende na minha empresa</a>
   </div>
 
   <div style="background: #f8fafc; padding: 20px; border-radius: 0 0 12px 12px; text-align: center; font-size: 14px; color: #6b7280;">
-    <p style="margin: 0;">Dexi Digital | Tecnologia para decisões comerciais de alto valor</p>
+    <p style="margin: 0;">Dexi Digital | IA só vale se terminar em venda</p>
     <p style="margin: 10px 0 0;">Uberlândia, MG | contato@dexidigital.com.br</p>
   </div>
 </body>

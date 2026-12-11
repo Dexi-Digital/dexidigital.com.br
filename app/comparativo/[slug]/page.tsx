@@ -4,13 +4,16 @@ import { notFound } from 'next/navigation';
 import { COMPARATIVOS, findComparativo } from '@/lib/seo';
 import { FAQSchema } from '@/components/seo/FAQSchema';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
-import TrackedCTA from '@/components/ui/TrackedCTA';
+import LinkEvento from '@/components/ui/LinkEvento';
+import CtaFinal from '@/components/secoes/CtaFinal';
 import { ConteudosRelacionados } from '@/components/seo/ConteudosRelacionados';
 import { buildMeta } from '@/lib/seo/meta';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
+
+const LINK_TEXTO = 'text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] hover:underline';
 
 // "2026-10-12" -> "12 de outubro de 2026", sem depender do fuso do servidor.
 function formatarData(iso: string): string {
@@ -118,6 +121,16 @@ export default async function ComparativoPage({ params }: PageProps) {
                 <p className="text-[var(--text-secondary)] leading-relaxed">{s.content}</p>
               </div>
             ))}
+            {/* O único lugar da página em que o Fykos é citado. */}
+            <div id="como-implementamos">
+              <h2 className="text-h3 text-[var(--text-primary)] mb-4">Como implementamos</h2>
+              <p className="text-[var(--text-secondary)] leading-relaxed">{data.comoImplementamos}</p>
+              <p className="mt-4">
+                <LinkEvento href="/o-fykos" evento={{ tipo: 'fykos_click' }} className={LINK_TEXTO}>
+                  Conhecer o Fykos →
+                </LinkEvento>
+              </p>
+            </div>
             {data.fontes.length > 0 && (
               <div>
                 <h2 className="text-h3 text-[var(--text-primary)] mb-4">Fontes</h2>
@@ -161,26 +174,11 @@ export default async function ComparativoPage({ params }: PageProps) {
 
       <ConteudosRelacionados caminho={`/comparativo/${data.slug}`} />
 
-      {/* CTA Final */}
-      <section className="section-lg border-t border-[var(--border-subtle)]">
-        <div className="container">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-overline mb-2">CONVERSA DE ADERÊNCIA</p>
-            <h2 className="text-h2 mb-4">Faz sentido para a sua operação?</h2>
-            <p className="text-lead text-[var(--text-secondary)] mb-8">
-              Uma conversa para entender sua operação, os dados disponíveis e se existe uma
-              oportunidade concreta. Sem compromisso e sem pedir dados confidenciais de carteira nesta
-              etapa.
-            </p>
-            <TrackedCTA
-              type="aderencia"
-              location={`comparativo-${slug}-cta-final`}
-              variant="primary"
-              text="Solicitar conversa de aderência"
-            />
-          </div>
-        </div>
-      </section>
+      <CtaFinal
+        titulo="Descubra onde a IA vende na sua loja."
+        texto="Você conta como a loja vende hoje. Nós apontamos onde a IA pode chegar mais perto da venda e dizemos com clareza se não fizer sentido."
+        seg="automotivo"
+      />
     </main>
   );
 }

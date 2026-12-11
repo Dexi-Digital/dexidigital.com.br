@@ -63,7 +63,7 @@ export function BlogGrid({ articles }: { articles: BlogCard[] }) {
               }`}
             >
               {c.name}
-              <span className={`ml-2 text-xs ${ativa ? 'opacity-80' : 'text-[var(--text-muted)]'}`}>
+              <span className={`ml-2 text-xs ${ativa ? '' : 'text-[var(--text-tertiary)]'}`}>
                 {c.count}
               </span>
             </button>
@@ -82,12 +82,12 @@ export function BlogGrid({ articles }: { articles: BlogCard[] }) {
                 <span className="px-3 py-1 text-xs font-semibold bg-[var(--color-primary-100)] dark:bg-[var(--color-primary-900)]/30 text-[var(--color-primary-900)] dark:text-[var(--color-primary-300)] rounded-full">
                   {article.category}
                 </span>
-                <span className="text-xs text-[var(--text-muted)]">{article.readTime}</span>
+                <span className="text-xs text-[var(--text-tertiary)]">{article.readTime}</span>
               </div>
               <h2 className="text-h5 mb-3">{article.title}</h2>
               <p className="text-body-sm text-[var(--text-secondary)] mb-4">{article.excerpt}</p>
               <div className="flex items-center justify-between">
-                <span className="text-xs text-[var(--text-muted)]">
+                <span className="text-xs text-[var(--text-tertiary)]">
                   {new Date(article.date).toLocaleDateString('pt-BR', {
                     day: 'numeric',
                     month: 'long',
@@ -110,7 +110,7 @@ export function BlogGrid({ articles }: { articles: BlogCard[] }) {
       </div>
 
       <div className="mt-10 flex flex-col items-center gap-3" aria-live="polite">
-        <p className="text-body-sm text-[var(--text-muted)]">
+        <p className="text-body-sm text-[var(--text-tertiary)]">
           {shown.length} de {filtered.length} {filtered.length === 1 ? 'artigo' : 'artigos'}
         </p>
         {restante > 0 && (

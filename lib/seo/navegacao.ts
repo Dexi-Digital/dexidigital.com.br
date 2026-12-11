@@ -10,6 +10,11 @@
  *
  * Âncora é o nome do tema (o título da página), nunca "clique aqui".
  *
+ * Dez/2026: o menu perdeu "Conteúdo" e o rodapé não linka mais /solucoes e
+ * /setores. As três índices passam a se linkar entre si no texto (ver
+ * app/solucoes/page.tsx, app/setores/page.tsx e app/guias/page.tsx), e
+ * /automotivo linka /setores.
+ *
  * Sem imports com alias: roda no Next e no `node --test`.
  */
 import { GUIAS } from './guias.ts';
@@ -35,7 +40,7 @@ export interface Hub {
 
 export const HUBS = {
   guias: { href: '/guias', nome: 'Guias', ancoraTodos: 'Todos os guias' },
-  setores: { href: '/setores', nome: 'Setores', ancoraTodos: 'Todos os setores automotivos' },
+  setores: { href: '/setores', nome: 'Setores', ancoraTodos: 'Todos os perfis de concessionária e de grupo' },
   solucoes: { href: '/solucoes', nome: 'Soluções', ancoraTodos: 'Todas as soluções e comparativos' },
 } as const satisfies Record<string, Hub>;
 
@@ -43,8 +48,8 @@ export type ChaveHub = keyof typeof HUBS;
 
 export const METODOLOGIA: LinkConteudo = {
   href: '/metodologia',
-  titulo: 'Metodologia: como o Fykos chega à operação',
-  resumo: 'As etapas do projeto: imersão, mapeamento dos fluxos, adaptação, ativação assistida e evolução contínua.',
+  titulo: 'Como a Dexi Digital decide e implementa IA',
+  resumo: 'As 5 etapas: decidir onde a IA vale, mapear os fluxos, adaptar, ativar com supervisão e evoluir.',
 };
 
 const guias = GUIAS.map((g) => ({ href: `/guias/${g.slug}`, titulo: g.title, resumo: g.resumo }));
@@ -63,13 +68,13 @@ export const SECOES_HUB: Record<ChaveHub, { titulo: string; intro?: string; iten
   guias: [{ titulo: 'Guias', itens: guias }],
   setores: [
     {
-      titulo: 'Fábricas e marcas',
+      titulo: 'Por perfil de marca',
       intro: 'Concessionárias agrupadas pelo perfil da marca que representam.',
       itens: fabricas,
     },
     {
-      titulo: 'Grupos automotivos',
-      intro: 'Grupos agrupados pelo porte e pelo jeito de operar várias marcas e unidades.',
+      titulo: 'Por perfil de grupo',
+      intro: 'Grupos automotivos agrupados pelo porte e pelo jeito de operar várias marcas e unidades.',
       itens: grupos,
     },
   ],
@@ -123,7 +128,7 @@ export const RELACIONADOS: Record<string, string[]> = {
   [LEADS]: [G('como-escolher-crm-automotivo'), ROBO, WHATSAPP],
   [ROBO]: [LEADS, CRM, G('ia-automotiva-brasil')],
   [CRM]: [ROBO, G('como-escolher-crm-automotivo'), LEADS],
-  [WHATSAPP]: [LEADS, ROBO],
+  [WHATSAPP]: [LEADS, ROBO, CRM],
   '/metodologia': [G('ia-automotiva-brasil'), G('transformacao-digital-concessionaria'), LEADS],
   ...rodizio(fabricas, 3),
   ...rodizio(grupos, 2),

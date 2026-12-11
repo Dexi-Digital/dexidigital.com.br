@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import { GLOSSARIO_TERMS, findGlossarioTerm, GLOSSARIO_CATEGORIES } from '@/lib/seo/glossario';
 import { FAQSchema } from '@/components/seo/FAQSchema';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
+import LinkEvento from '@/components/ui/LinkEvento';
+import CtaFinal from '@/components/secoes/CtaFinal';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -131,6 +133,18 @@ export default async function GlossarioTermPage({ params }: PageProps) {
         <div className="container">
           <div className="max-w-3xl mx-auto">
             <article dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+            {/* O verbete do produto aponta para a página dele. */}
+            {term.slug === 'fykos' && (
+              <p className="mt-8">
+                <LinkEvento
+                  href="/o-fykos"
+                  evento={{ tipo: 'fykos_click' }}
+                  className="text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] hover:underline"
+                >
+                  Conhecer o Fykos →
+                </LinkEvento>
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -183,6 +197,12 @@ export default async function GlossarioTermPage({ params }: PageProps) {
           </div>
         </section>
       )}
+
+      <CtaFinal
+        titulo="Descubra onde a IA vende na sua loja."
+        texto="Você conta como a loja vende hoje. Nós apontamos onde a IA pode chegar mais perto da venda e dizemos com clareza se não fizer sentido."
+        seg="automotivo"
+      />
     </main>
   );
 }

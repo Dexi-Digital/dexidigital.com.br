@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { GUIAS, findGuia } from '@/lib/seo';
 import { FAQSchema } from '@/components/seo/FAQSchema';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
-import TrackedCTA from '@/components/ui/TrackedCTA';
+import CtaFinal from '@/components/secoes/CtaFinal';
 import { ConteudosRelacionados } from '@/components/seo/ConteudosRelacionados';
 import { buildMeta } from '@/lib/seo/meta';
 
@@ -123,31 +123,11 @@ export default async function GuiaPage({ params }: PageProps) {
 
       <ConteudosRelacionados caminho={`/guias/${data.slug}`} />
 
-      {/* CTA Final */}
-      <section className="section-lg border-t border-[var(--border-subtle)]">
-        <div className="container">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-overline mb-2">CONVERSA DE ADERÊNCIA</p>
-            <h2 className="text-h2 mb-4">Quer aplicar isso na sua operação?</h2>
-            <p className="text-lead text-[var(--text-secondary)] mb-8">
-              Uma conversa para entender sua operação, os dados disponíveis e se existe uma
-              oportunidade concreta. Sem compromisso e sem pedir dados confidenciais de carteira nesta
-              etapa.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <TrackedCTA
-                type="aderencia"
-                location={`guias-${slug}-cta-final`}
-                variant="primary"
-                text="Solicitar conversa de aderência"
-              />
-              <Link href="/comparativo/dexi-vs-crm-tradicional" className="btn btn-secondary">
-                CRM e inteligência comercial
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CtaFinal
+        titulo="Descubra onde a IA vende na sua loja."
+        texto="Você conta como a loja vende hoje. Nós apontamos onde a IA pode chegar mais perto da venda e dizemos com clareza se não fizer sentido."
+        seg="automotivo"
+      />
     </main>
   );
 }

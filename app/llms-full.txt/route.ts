@@ -5,7 +5,7 @@ import { getPublishedDbPosts } from '@/lib/blog-db';
 export const dynamic = 'force-dynamic';
 
 /**
- * llms-full.txt — a versão longa do llms.txt.
+ * llms-full.txt: a versão longa do llms.txt.
  *
  * O llms.txt é o índice: diz o que existe e onde. Este arquivo entrega o
  * CONTEÚDO, para o modelo não precisar rastrear página a página (e, na
@@ -44,19 +44,33 @@ export async function GET() {
   const linhas: string[] = [
     '# Dexi Digital: conteúdo completo',
     '',
-    '> A Dexi Digital desenvolve tecnologia para decisões comerciais de alto valor: sistemas que transformam dados da operação em prioridades e ações comerciais. Criadora do Fykos, Agentic Revenue Platform com duas frentes: Agentic Commerce e Revenue OS.',
+    '> IA só vale se terminar em venda. A gente descobre onde, e implementa. A Dexi Digital decide com você onde a IA chega mais perto da venda na sua operação e implementa com as ferramentas que você já usa.',
     '',
-    '## Quem a Dexi atende',
+    '## O que a Dexi Digital faz',
     '',
-    'Operações de alto valor por oportunidade, em que a decisão comercial requer integração, continuidade e controle:',
+    'A Dexi Digital é uma empresa de Uberlândia, em Minas Gerais, de consultoria e implementação de IA. Começa pela decisão de onde a IA chega mais perto da venda na operação, implementa com as ferramentas que a empresa já usa e presta contas em resultado, não em mensagem enviada. Quem conduz é a Lorrayne Paraiso, co-fundadora e CTO.',
     '',
-    '- Grupos automotivos e concessionárias',
-    '- Clínicas de procedimento (soroterapia, injetáveis, estética avançada)',
-    '- Construtoras e incorporadoras (gestão de carteira para quem financia com recursos próprios: cobrança periódica com o boleto gerado no sistema da empresa e encaminhamento para renegociação humana)',
+    '## Quem a Dexi Digital atende',
     '',
-    '## Como a Dexi trabalha',
+    'A promessa vale para qualquer operação de venda. Há páginas próprias para três tipos de operação:',
     '',
-    'Identifica: conecta CRM, estoque, histórico e fontes operacionais autorizadas para reconhecer oportunidades com contexto. Orquestra: aplica regras de negócio para priorizar a próxima ação. Executa e acompanha: aciona fluxos e pessoas, registrando eventos, falhas e resultados. Não substitui o CRM: opera sobre ele.',
+    `- Concessionárias: do primeiro contato à visita na loja e à venda. ${base}/automotivo`,
+    `- Construtoras e incorporadoras: do lançamento à carteira em dia. ${base}/construtoras`,
+    `- Clínicas: da primeira conversa ao retorno do paciente. ${base}/clinicas`,
+    '',
+    'Atua em outro segmento? A mesma conversa de 30 minutos serve para decidir o seu caso.',
+    '',
+    '## Como a Dexi Digital trabalha',
+    '',
+    `A decisão vem antes da ferramenta: primeiro se decide onde a IA vale, depois se implementa sobre os sistemas que a empresa já usa, com supervisão humana e registro de cada etapa. O resultado é medido em venda, não em mensagem enviada. Etapas em ${base}/metodologia.`,
+    '',
+    'Depois de decidir onde a IA vale, a Dexi Digital implementa com o Fykos, com software sob medida ou organizando os dados da operação.',
+    '',
+    '## Fykos, produto da Dexi Digital',
+    '',
+    `O Fykos é um produto que a Dexi Digital desenvolveu e uma das ferramentas que ela implementa quando faz sentido. Ele observa os sistemas que a empresa já usa, identifica o que merece atenção, orienta a próxima ação e executa dentro de regras definidas, com supervisão humana. Cada etapa fica registrada. Não substitui o CRM: opera sobre ele. Página do produto: ${base}/o-fykos`,
+    '',
+    'Em construtoras e incorporadoras que financiam com recursos próprios, o fluxo em produção é a cobrança periódica dos compradores, com o código de barras tirado do sistema da própria empresa, e o encaminhamento para renegociação humana.',
     '',
     '## Temas centrais, por setor',
     '',
@@ -90,7 +104,7 @@ export async function GET() {
     '## Contato',
     '',
     `- Site: ${base}`,
-    `- Contato: ${base}/contato`,
+    `- Conversa de 30 minutos com a Lorrayne Paraiso, CTO da Dexi Digital, para descobrir onde a IA vende na sua empresa: ${base}/contato`,
     `- Cases com resultado documentado: ${base}/cases`,
     ''
   );

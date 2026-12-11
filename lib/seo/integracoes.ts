@@ -1,11 +1,15 @@
 /**
  * Páginas sobre canais e integrações.
  *
- * Out/2026: a Dexi não tem integração pronta com nenhum sistema de mercado.
+ * Out/2026: a Dexi Digital não tem integração pronta com nenhum sistema de mercado.
  * Integra quando o projeto de um cliente precisa (ver lib/regras-editoriais.ts).
  * As páginas de portais automotivos e de Google/Meta Ads afirmavam integrações
  * que não existem e saíram (410 em lib/paginas-removidas.ts). Fica o WhatsApp,
  * que é o canal em que o Fykos opera.
+ *
+ * Dez/2026 (reposicionamento): quem fala é a Dexi Digital, não o produto. O
+ * nome "Fykos" só aparece em `comoImplementamos`, que a página mostra na seção
+ * "Como implementamos".
  *
  * Página por sistema (/integracoes/syonet etc.) só quando a integração existir
  * de fato em um cliente.
@@ -14,14 +18,16 @@ export interface IntegracaoPage {
   slug: string;
   /** Uma linha para o card nas páginas índice (/guias, /setores, /solucoes). */
   resumo: string;
+  /** H1 da página e âncora dos cards. */
   title: string;
   metaTitle: string;
   metaDescription: string;
   keywords: string[];
   answerSnippet: string;
   sections: { heading: string; content: string }[];
+  /** Texto da seção "Como implementamos": o único lugar em que o Fykos é citado. */
+  comoImplementamos: string;
   faq: { question: string; answer: string }[];
-  ctaText: string;
 }
 
 export const INTEGRACOES: IntegracaoPage[] = [
@@ -31,7 +37,7 @@ export const INTEGRACOES: IntegracaoPage[] = [
     title: 'WhatsApp Business para concessionárias',
     metaTitle: 'WhatsApp Business para concessionárias',
     metaDescription:
-      'Para concessionárias: o lead do WhatsApp não esfria no celular do vendedor. O Fykos atende pelo WhatsApp Business com regras, contexto e registro.',
+      'O lead do WhatsApp não esfria no celular do vendedor: atendimento com regras, contexto e registro. Veja como a Dexi Digital implementa na concessionária.',
     keywords: [
       'WhatsApp Business concessionária',
       'atendimento WhatsApp concessionária',
@@ -40,7 +46,7 @@ export const INTEGRACOES: IntegracaoPage[] = [
       'WhatsApp Business com IA',
     ],
     answerSnippet:
-      'Na maioria das concessionárias, o WhatsApp vive no celular de cada vendedor: o histórico vai embora quando ele sai e ninguém sabe que lead ficou sem resposta. O Fykos atende pelo WhatsApp Business da Meta, qualifica com contexto, passa o contato ao vendedor e registra cada conversa e cada escalonamento. O objetivo é financeiro: o lead que custou caro não esfria no celular de ninguém.',
+      'Na maioria das concessionárias, o WhatsApp vive no celular de cada vendedor: o histórico vai embora quando ele sai e ninguém sabe que lead ficou sem resposta. A Dexi Digital implementa o atendimento pelo WhatsApp Business da Meta: a IA responde, qualifica com contexto, passa o contato ao vendedor e registra cada conversa e cada escalonamento. O objetivo é venda: o lead não esfria no celular de ninguém.',
     sections: [
       {
         heading: 'O WhatsApp no celular do vendedor',
@@ -50,12 +56,12 @@ export const INTEGRACOES: IntegracaoPage[] = [
       {
         heading: 'O que muda quando o WhatsApp entra na operação',
         content:
-          'O Fykos faz o atendimento receptivo: responde, qualifica com o contexto do que o cliente procura e passa o contato ao vendedor com a conversa inteira à vista. O que foge das regras definidas vai para uma pessoa. Cada evento, falha e motivo de escalonamento fica registrado, e a gestão passa a enxergar o que acontece com cada lead.',
+          'A IA faz o atendimento receptivo: responde, qualifica com o contexto do que o cliente procura e passa o contato ao vendedor com a conversa inteira à vista. O que foge das regras definidas vai para uma pessoa. Cada evento, falha e motivo de escalonamento fica registrado, e a gestão passa a enxergar o que acontece com cada lead.',
       },
       {
         heading: 'Retomar o contato certo na hora certa',
         content:
-          'Boa parte da receita está em quem já conversou e não comprou. Quando uma condição relevante muda, como a chegada de um veículo ou uma condição comercial nova, o Fykos retoma o contato com contexto, dentro das regras e dos consentimentos aplicáveis.',
+          'Quem já conversou e não comprou ainda pode comprar. Quando uma condição relevante muda, como a chegada de um veículo ou uma condição comercial nova, a IA retoma o contato com contexto, dentro das regras e dos consentimentos aplicáveis.',
       },
       {
         heading: 'Canal oficial e registro auditável',
@@ -63,6 +69,8 @@ export const INTEGRACOES: IntegracaoPage[] = [
           'O atendimento usa o WhatsApp Business da Meta, dentro das políticas da plataforma e da LGPD. As conversas ficam registradas e podem ser auditadas, o que dá à operação controle sobre o que foi dito em nome da empresa.',
       },
     ],
+    comoImplementamos:
+      'A Dexi Digital começa pela decisão de onde a IA chega mais perto da venda na sua loja. Quando essa frente é o WhatsApp, a implementação usa o Fykos, o produto que a Dexi Digital desenvolveu, no WhatsApp Business da concessionária. Quando o projeto pede, a Dexi Digital conecta os sistemas, como o CRM e o DMS. A prestação de contas é em visita e venda, não em mensagem enviada.',
     faq: [
       {
         question: 'O vendedor perde o contato com o cliente?',
@@ -72,14 +80,13 @@ export const INTEGRACOES: IntegracaoPage[] = [
       {
         question: 'Preciso trocar o CRM para usar?',
         answer:
-          'Não. O Fykos atua sobre os sistemas que a operação já usa. A Dexi tem capacidade de integrar o Fykos ao CRM ou ao DMS quando o projeto pede, e isso é avaliado caso a caso.',
+          'Não. A Dexi Digital implementa sobre os sistemas que a operação já usa. Quando o projeto pede, a Dexi Digital conecta o atendimento ao CRM ou ao DMS, e isso é avaliado caso a caso.',
       },
       {
         question: 'Faz sentido para qualquer concessionária?',
         answer:
-          'Depende do volume de contatos, dos dados disponíveis e da viabilidade de implementação. É o que a conversa de aderência avalia, antes de qualquer compromisso.',
+          'Depende do volume de contatos, dos dados disponíveis e da viabilidade de implementação. É o que a conversa de 30 minutos avalia, antes de qualquer compromisso.',
       },
     ],
-    ctaText: 'Avaliar aderência da minha operação',
   },
 ];

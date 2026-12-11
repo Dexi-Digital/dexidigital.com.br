@@ -1,14 +1,24 @@
 import { buildMeta } from '@/lib/seo/meta';
 import type { Metadata } from 'next';
-import type { ReactElement } from 'react';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getArticleBySlug, getAllArticles } from '@/lib/blog-data';
 import { getDbPostBySlug } from '@/lib/blog-db';
 import { semLegendaWordPress } from '@/lib/conteudo-legado';
+import {
+  hrefDoPost,
+  comNomeCompleto,
+  interpretarMarkdown,
+  segmentoDoPost,
+  semConviteAntigo,
+  type Bloco,
+  type Inline,
+} from '@/lib/blog-conteudo';
+import type { SegmentoCta } from '@/lib/cta';
 import { getArticleSchema } from '@/lib/structured-data';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
-import TrackedCTA from '@/components/ui/TrackedCTA';
+import CtaUnico from '@/components/ui/CtaUnico';
 
 interface BlogArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -21,21 +31,29 @@ export const dynamic = 'force-dynamic';
 
 function findArticle(slug: string) {
   const legacy = getArticleBySlug(slug);
-  if (legacy) return { ...legacy, content: semLegendaWordPress(legacy.content) };
+  if (legacy) {
+    return {
+      ...legacy,
+      content: semLegendaWordPress(legacy.content),
+      segmento: segmentoDoPost({ category: legacy.category }),
+    };
+  }
   const dbPost = getDbPostBySlug(slug);
   if (!dbPost || dbPost.status !== 'published') return undefined;
   return {
     slug: dbPost.slug,
-    title: dbPost.title,
-    excerpt: dbPost.excerpt,
+    title: comNomeCompleto(dbPost.title),
+    excerpt: comNomeCompleto(dbPost.excerpt),
     category: dbPost.category,
     readTime: dbPost.readTime,
     date: dbPost.publishedAt ?? new Date().toISOString(),
     dateModified: dbPost.updatedAt ?? undefined,
     author: dbPost.author,
-    metaDescription: dbPost.metaDescription,
+    metaDescription: comNomeCompleto(dbPost.metaDescription),
     focusKeyword: dbPost.focusKeyword,
     content: dbPost.content,
+    // Segmento do CTA do fim do post: pilar, vertical ou categoria (lib/blog-conteudo.ts).
+    segmento: segmentoDoPost(dbPost),
   };
 }
 
@@ -77,153 +95,9 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
     notFound();
   }
 
-  // Simple markdown-like rendering (headers, paragraphs, lists, bold, links)
-  const renderContent = (content: string) => {
-    const lines = content.split('\n');
-    const elements: ReactElement[] = [];
-    let currentList: string[] = [];
-    let currentTable: string[][] = [];
-    let inTable = false;
-
-    const flushList = () => {
-      if (currentList.length > 0) {
-        elements.push(
-          <ul key={`list-${elements.length}`} className="list-disc list-inside space-y-2 mb-6 text-[var(--text-secondary)]">
-            {currentList.map((item, i) => (
-              <li key={i}>{parseInline(item)}</li>
-            ))}
-          </ul>
-        );
-        currentList = [];
-      }
-    };
-
-    const flushTable = () => {
-      if (currentTable.length > 1) {
-        elements.push(
-          <div key={`table-${elements.length}`} className="overflow-x-auto mb-6">
-            <table className="min-w-full border border-[var(--border-subtle)] rounded-xl overflow-hidden">
-              <thead className="bg-[var(--bg-secondary)]">
-                <tr>
-                  {currentTable[0].map((cell, i) => (
-                    <th key={i} className="px-4 py-3 text-left text-sm font-semibold text-[var(--text-primary)] border-b border-[var(--border-subtle)]">
-                      {cell}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {currentTable.slice(2).map((row, i) => (
-                  <tr key={i} className={i % 2 === 0 ? 'bg-[var(--bg-primary)]' : 'bg-[var(--bg-secondary)]'}>
-                    {row.map((cell, j) => (
-                      <td key={j} className="px-4 py-3 text-sm text-[var(--text-secondary)] border-b border-[var(--border-subtle)]">
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        );
-        currentTable = [];
-        inTable = false;
-      }
-    };
-
-    const parseInline = (text: string) => {
-      // Handle bold, links, and code
-      const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|`[^`]+`)/g);
-      return parts.map((part, i) => {
-        if (part.startsWith('**') && part.endsWith('**')) {
-          return <strong key={i} className="font-semibold text-[var(--text-primary)]">{part.slice(2, -2)}</strong>;
-        }
-        if (part.startsWith('[') && part.includes('](')) {
-          const match = part.match(/\[([^\]]+)\]\(([^)]+)\)/);
-          if (match) {
-            return <Link key={i} href={match[2]} className="text-[var(--text-link)] hover:text-[var(--text-link-hover)] underline transition-base">{match[1]}</Link>;
-          }
-        }
-        if (part.startsWith('`') && part.endsWith('`')) {
-          return <code key={i} className="bg-[var(--bg-secondary)] px-1.5 py-0.5 rounded text-sm font-mono text-[var(--text-primary)]">{part.slice(1, -1)}</code>;
-        }
-        return part;
-      });
-    };
-
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].trim();
-
-      if (!line) {
-        flushList();
-        flushTable();
-        continue;
-      }
-
-      // Table row
-      if (line.startsWith('|') && line.endsWith('|')) {
-        flushList();
-        const cells = line.slice(1, -1).split('|').map(c => c.trim());
-        if (cells.every(c => /^[-:]+$/.test(c))) {
-          // Separator row, skip
-          continue;
-        }
-        currentTable.push(cells);
-        inTable = true;
-        continue;
-      } else if (inTable) {
-        flushTable();
-      }
-
-      // Headers
-      if (line.startsWith('## ')) {
-        flushList();
-        elements.push(<h2 key={i} className="text-h3 mt-10 mb-4">{line.slice(3)}</h2>);
-      } else if (line.startsWith('### ')) {
-        flushList();
-        elements.push(<h3 key={i} className="text-h4 mt-8 mb-3">{line.slice(4)}</h3>);
-      } else if (line.startsWith('#### ')) {
-        flushList();
-        elements.push(<h4 key={i} className="text-h5 mt-6 mb-2">{line.slice(5)}</h4>);
-      }
-      // Checkbox list
-      else if (line.startsWith('- [ ] ') || line.startsWith('- [x] ')) {
-        flushList();
-        const checked = line.startsWith('- [x] ');
-        const text = line.slice(6);
-        elements.push(
-          <div key={i} className="flex items-start gap-3 mb-2">
-            <input type="checkbox" checked={checked} readOnly className="mt-1 accent-[var(--color-primary-600)]" />
-            <span className="text-[var(--text-secondary)]">{parseInline(text)}</span>
-          </div>
-        );
-      }
-      // Regular list item
-      else if (line.startsWith('- ')) {
-        currentList.push(line.slice(2));
-      }
-      // Numbered list
-      else if (/^\d+\. /.test(line)) {
-        const text = line.replace(/^\d+\. /, '');
-        currentList.push(text);
-      }
-      // Horizontal rule
-      else if (line === '---') {
-        flushList();
-        elements.push(<hr key={i} className="my-8 border-[var(--border-subtle)]" />);
-      }
-      // Regular paragraph
-      else {
-        flushList();
-        elements.push(<p key={i} className="text-body-sm text-[var(--text-secondary)] mb-4">{parseInline(line)}</p>);
-      }
-    }
-
-    flushList();
-    flushTable();
-
-    return elements;
-  };
+  // O convite antigo do fim do texto ("conversa de aderência") sai na
+  // renderização: o bloco do CTA único, logo abaixo, é o chamado do post.
+  const blocos = interpretarMarkdown(semConviteAntigo(article.content));
 
   // Article structured data
   const articleSchema = getArticleSchema(article);
@@ -248,7 +122,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           <div className="max-w-3xl mx-auto">
             <div className="flex items-center gap-3 mb-4 animate-fade-in-up-subtle">
               <span className="px-3 py-1 text-xs font-semibold bg-[var(--color-primary-100)] dark:bg-[var(--color-primary-900)]/30 text-[var(--color-primary-900)] dark:text-[var(--color-primary-300)] rounded-full">{article.category}</span>
-              <span className="text-xs text-[var(--text-muted)]">{article.readTime} de leitura</span>
+              <span className="text-xs text-[var(--text-tertiary)]">{article.readTime} de leitura</span>
             </div>
             <h1 className="text-display-lg md:text-display-xl text-[var(--text-primary)] mb-4 animate-fade-in-up delay-75">{article.title}</h1>
             <div className="flex items-center gap-4 text-body-sm text-[var(--text-secondary)] animate-fade-in-up delay-100">
@@ -270,13 +144,30 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
       <section className="section bg-[var(--bg-surface)]">
         <div className="container">
           <article className="max-w-3xl mx-auto">
-            {renderContent(article.content)}
+            {blocos.map((bloco, i) => (
+              <BlocoDoPost key={i} bloco={bloco} seg={article.segmento} />
+            ))}
           </article>
+
+          {/* CTA único do post, no fim do texto */}
+          <aside
+            className="max-w-3xl mx-auto mt-12 card p-8 md:p-10 text-center"
+            aria-labelledby="cta-fim-post-titulo"
+          >
+            <h2 id="cta-fim-post-titulo" className="text-h3 mb-4 text-balance">
+              Quer saber onde a IA vende na sua operação?
+            </h2>
+            <p className="text-body text-[var(--text-secondary)] mb-8 max-w-2xl mx-auto">
+              Em 30 minutos, a Lorrayne Paraiso, CTO da Dexi Digital, mostra onde a IA chega mais
+              perto da venda, ou diz com clareza que ainda não é hora.
+            </p>
+            <CtaUnico local="blog-fim-post" seg={article.segmento} />
+          </aside>
 
           {/* Back to Blog */}
           <div className="max-w-3xl mx-auto mt-12 pt-8 border-t border-[var(--border-subtle)]">
             <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] transition-base">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
               Voltar para o Blog
@@ -284,28 +175,108 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           </div>
         </div>
       </section>
-
-      {/* CTA Section */}
-      <section className="section-lg section-gradient">
-        <div className="container">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-overline mb-2">CONVERSA DE ADERÊNCIA</p>
-            <h2 className="text-h3 mb-4">Quer saber se isso se aplica à sua operação?</h2>
-            <p className="text-lead mb-8">
-              Uma conversa para entender sua operação, os dados disponíveis e se existe uma
-              oportunidade concreta. Sem compromisso e sem pedir dados confidenciais de carteira nesta
-              etapa.
-            </p>
-            <TrackedCTA
-              type="aderencia"
-              location={`blog-${article.slug}-cta-final`}
-              variant="primary"
-              text="Solicitar conversa de aderência"
-            />
-          </div>
-        </div>
-      </section>
     </main>
   );
 }
 
+// ---------------------------------------------------------------------------
+// Corpo do post: blocos de lib/blog-conteudo.ts viram elementos. Todo texto
+// (parágrafo, item, subtítulo e célula de tabela) passa por <TextoDoPost>, que
+// é quem transforma negrito, link e código.
+// ---------------------------------------------------------------------------
+
+function TextoDoPost({ filhos, seg }: { filhos: Inline[]; seg: SegmentoCta }): ReactNode {
+  return filhos.map((filho, i) => {
+    switch (filho.tipo) {
+      case 'negrito':
+        return (
+          <strong key={i} className="font-semibold text-[var(--text-primary)]">
+            <TextoDoPost filhos={filho.filhos} seg={seg} />
+          </strong>
+        );
+      case 'link':
+        return (
+          <Link
+            key={i}
+            href={hrefDoPost(filho.href, seg)}
+            className="text-[var(--text-link)] hover:text-[var(--text-link-hover)] underline transition-base"
+          >
+            <TextoDoPost filhos={filho.filhos} seg={seg} />
+          </Link>
+        );
+      case 'codigo':
+        return (
+          <code key={i} className="bg-[var(--bg-secondary)] px-1.5 py-0.5 rounded text-sm font-mono text-[var(--text-primary)]">
+            {filho.texto}
+          </code>
+        );
+      default:
+        return filho.texto;
+    }
+  });
+}
+
+function BlocoDoPost({ bloco, seg }: { bloco: Bloco; seg: SegmentoCta }) {
+  switch (bloco.tipo) {
+    case 'titulo': {
+      const texto = <TextoDoPost filhos={bloco.filhos} seg={seg} />;
+      if (bloco.nivel === 2) return <h2 className="text-h3 mt-10 mb-4">{texto}</h2>;
+      if (bloco.nivel === 3) return <h3 className="text-h4 mt-8 mb-3">{texto}</h3>;
+      return <h4 className="text-h5 mt-6 mb-2">{texto}</h4>;
+    }
+    case 'lista':
+      return (
+        <ul className="list-disc list-inside space-y-2 mb-6 text-[var(--text-secondary)]">
+          {bloco.itens.map((item, i) => (
+            <li key={i}>
+              <TextoDoPost filhos={item} seg={seg} />
+            </li>
+          ))}
+        </ul>
+      );
+    case 'tarefa':
+      return (
+        <div className="flex items-start gap-3 mb-2">
+          <input type="checkbox" checked={bloco.marcada} readOnly className="mt-1 accent-[var(--color-primary-600)]" />
+          <span className="text-[var(--text-secondary)]">
+            <TextoDoPost filhos={bloco.filhos} seg={seg} />
+          </span>
+        </div>
+      );
+    case 'tabela':
+      return (
+        <div className="overflow-x-auto mb-6">
+          <table className="min-w-full border border-[var(--border-subtle)] rounded-xl overflow-hidden">
+            <thead className="bg-[var(--bg-secondary)]">
+              <tr>
+                {bloco.cabecalho.map((celula, i) => (
+                  <th key={i} className="px-4 py-3 text-left text-sm font-semibold text-[var(--text-primary)] border-b border-[var(--border-subtle)]">
+                    <TextoDoPost filhos={celula} seg={seg} />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {bloco.linhas.map((linha, i) => (
+                <tr key={i} className={i % 2 === 0 ? 'bg-[var(--bg-primary)]' : 'bg-[var(--bg-secondary)]'}>
+                  {linha.map((celula, j) => (
+                    <td key={j} className="px-4 py-3 text-sm text-[var(--text-secondary)] border-b border-[var(--border-subtle)]">
+                      <TextoDoPost filhos={celula} seg={seg} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    case 'regua':
+      return <hr className="my-8 border-[var(--border-subtle)]" />;
+    default:
+      return (
+        <p className="text-body-sm text-[var(--text-secondary)] mb-4">
+          <TextoDoPost filhos={bloco.filhos} seg={seg} />
+        </p>
+      );
+  }
+}

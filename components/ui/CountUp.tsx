@@ -29,7 +29,10 @@ export default function CountUp({
   className = '',
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const finalText = `${prefix}${to.toFixed(decimals)}${suffix}`;
+  // Número em pt-BR, com separador de milhar: 1230 aparece como "1.230".
+  const formatar = (n: number) =>
+    n.toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  const finalText = `${prefix}${formatar(to)}${suffix}`;
   const [display, setDisplay] = useState(finalText);
 
   useEffect(() => {
@@ -53,7 +56,7 @@ export default function CountUp({
         const p = Math.min((ts - start) / duration, 1);
         const eased = 1 - Math.pow(1 - p, 3);
         const val = to * eased;
-        setDisplay(`${prefix}${val.toFixed(decimals)}${suffix}`);
+        setDisplay(`${prefix}${formatar(p < 1 ? val : to)}${suffix}`);
         if (p < 1) raf = requestAnimationFrame(step);
       };
       raf = requestAnimationFrame(step);

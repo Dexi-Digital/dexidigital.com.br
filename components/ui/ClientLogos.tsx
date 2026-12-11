@@ -29,7 +29,20 @@ export const AUTOMOTIVE_CLIENTS: ClientLogo[] = [
   // Entrou em dez/2026 por decisão da Lorrayne, com o atendimento ainda por começar.
   { name: 'Euroville Zeekr', src: '/images/clients/euroville-zeekr.png' },
   { name: 'Attra Veículos', src: '/images/clients/attra.png' },
-  { name: 'Vamaq Motors', src: '/images/clients/vamaq.svg' },
+  // Vamaq Motors saiu da faixa em dez/2026: o handoff do reposicionamento pede
+  // a confirmação da Lorrayne antes de publicar. Para voltar, descomente.
+  // { name: 'Vamaq Motors', src: '/images/clients/vamaq.svg' },
+];
+
+/**
+ * Faixa de confiança do hero ("Já implementamos em:"): os três clientes que o
+ * handoff de dez/2026 lista como implementação feita. "Euroville" usa o logo
+ * da Euroville GWM, que é o que existe do grupo.
+ */
+export const CLIENTES_CONFIANCA: ClientLogo[] = [
+  { name: 'Audi Center Uberlândia', src: '/images/clients/audi-center-uberlandia.png', empilhado: true },
+  { name: 'Attra Veículos', src: '/images/clients/attra.png' },
+  { name: 'Euroville', src: '/images/clients/euroville-gwm.png' },
 ];
 
 /** Clientes de construtoras/incorporadoras (/construtoras); na página, sempre "alguns dos clientes" */
@@ -46,10 +59,13 @@ export default function ClientLogos({
   logos = AUTOMOTIVE_CLIENTS,
   className = '',
   align = 'center',
+  compacto = false,
 }: {
   logos?: ClientLogo[];
   className?: string;
   align?: 'center' | 'start';
+  /** Cartões menores, para a faixa de confiança do hero. */
+  compacto?: boolean;
 }) {
   const justify = align === 'start' ? 'md:justify-start justify-center' : 'justify-center';
   // A partir de seis logos a faixa não cabe numa linha e, solta, quebra em
@@ -65,8 +81,8 @@ export default function ClientLogos({
         <div
           key={logo.name}
           title={logo.name}
-          className={`flex items-center justify-center h-16 rounded-xl border border-[var(--border-subtle)] shadow-sm ${
-            emGrade ? 'px-4' : 'px-6'
+          className={`flex items-center justify-center rounded-xl border border-[var(--border-subtle)] shadow-sm ${
+            compacto ? 'h-12 px-4' : emGrade ? 'h-16 px-4' : 'h-16 px-6'
           } ${logo.fundoEscuro ? 'bg-[#111117]' : 'bg-white'}`}
         >
           {logo.src ? (
@@ -74,9 +90,15 @@ export default function ClientLogos({
             <img
               src={logo.src}
               alt={logo.name}
-              loading="lazy"
+              loading={compacto ? 'eager' : 'lazy'}
               className={`${
-                logo.empilhado ? 'max-h-[3.25rem]' : 'max-h-8'
+                compacto
+                  ? logo.empilhado
+                    ? 'max-h-10'
+                    : 'max-h-6'
+                  : logo.empilhado
+                    ? 'max-h-[3.25rem]'
+                    : 'max-h-8'
               } w-auto object-contain grayscale opacity-80 transition duration-300 hover:grayscale-0 hover:opacity-100`}
             />
           ) : (

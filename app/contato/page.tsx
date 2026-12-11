@@ -1,64 +1,65 @@
+import Image from 'next/image';
 import { buildMeta } from '@/lib/seo/meta';
 import ContactForm from '@/components/ContactForm';
+import HeroPagina from '@/components/secoes/HeroPagina';
+import { LORRAYNE } from '@/lib/pessoas';
+import { urlWhatsApp, WHATSAPP_EXIBICAO } from '@/lib/whatsapp';
 
 export const metadata = buildMeta({
-  title: 'Conversa de aderência',
+  title: 'Conversa de 30 minutos com a Lorrayne',
   description:
-    'Conversa de aderência: entendemos sua operação comercial, os sistemas em uso e o desafio mais relevante. Formulário curto, sem dados de carteira.',
+    'Conte como sua empresa vende. Em 30 minutos, a Lorrayne Paraiso, CTO da Dexi Digital, mostra onde a IA chega mais perto da venda ou diz se não é hora.',
   path: '/contato',
 });
 
-// Como funciona a conversa: o que a pessoa pode esperar, sem prometer relatório de ROI.
 const ETAPAS = [
   {
-    n: '01',
-    titulo: 'Entendemos o contexto',
-    texto: 'Segmento, tamanho da operação, sistemas em uso e o desafio mais relevante.',
+    titulo: 'Você conta como vende hoje',
+    texto: 'Canais, equipe, sistemas em uso e onde a venda trava.',
   },
   {
-    n: '02',
-    titulo: 'Avaliamos a aderência',
-    texto: 'Volume, dados disponíveis e viabilidade de implementação.',
+    titulo: 'A gente aponta onde a IA entra',
+    texto: 'E também o que não vale a pena automatizar.',
   },
   {
-    n: '03',
-    titulo: 'Indicamos o próximo passo',
-    texto: 'Se houver aderência, propomos uma análise mais detalhada. Se não houver, dizemos isso com clareza.',
+    titulo: 'Você decide o próximo passo',
+    texto: 'Se fizer sentido, propomos uma análise mais detalhada. Se não, dizemos isso com clareza.',
   },
 ];
+
+const linkTexto = 'font-medium text-[var(--text-link)] hover:underline';
 
 export default function ContactPage() {
   return (
     <main className="min-h-screen">
-      {/* Hero Section */}
-      <section className="section-hero-premium py-24 md:py-32 border-b border-[var(--border-subtle)]">
-        <div className="container">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-overline mb-4 animate-fade-in-up-subtle">Conversa de aderência</p>
-            <h1 className="text-display-xl md:text-display-2xl text-[var(--text-primary)] mb-6 animate-fade-in-up delay-75">
-              Vamos avaliar se existe uma oportunidade concreta na sua operação.
-            </h1>
-            <p className="text-lead max-w-2xl mx-auto animate-fade-in-up delay-100">
-              Uma conversa para entender sua operação comercial, os sistemas em uso e o desafio mais
-              relevante. Sem compromisso e sem pedir dados confidenciais de carteira nesta etapa.
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* Hero sem botão: o formulário já está na tela */}
+      <HeroPagina
+        comBotao={false}
+        eyebrow="Conversa de 30 minutos"
+        titulo="Descubra onde a IA vende na sua empresa."
+        subtitulo="Uma conversa de 30 minutos com a Lorrayne Paraiso, CTO da Dexi Digital. Você conta como vende hoje; a gente mostra onde a IA chega mais perto da venda, ou diz com clareza que ainda não é hora."
+      />
 
-      {/* Contact Form Section */}
       <section className="section bg-[var(--bg-surface)]">
         <div className="container">
           <div className="max-w-5xl mx-auto">
-            <div className="grid lg:grid-cols-5 gap-12">
-              {/* Contact Info */}
-              <div className="lg:col-span-2">
-                <h2 className="text-h3 mb-6">Como funciona a conversa</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
+              {/* Formulário primeiro no celular */}
+              <div className="min-w-0 lg:col-span-3 lg:order-2">
+                <div className="card p-6 md:p-8">
+                  <h2 className="text-h4 mb-6">Marque a conversa</h2>
+                  <ContactForm />
+                </div>
+              </div>
 
+              <div className="min-w-0 lg:col-span-2 lg:order-1">
+                <h2 className="text-h3 mb-6">Como funciona a conversa</h2>
                 <ol className="space-y-6">
-                  {ETAPAS.map((etapa) => (
-                    <li key={etapa.n} className="flex gap-4">
-                      <span className="text-number text-[var(--color-primary-500)] shrink-0">{etapa.n}</span>
+                  {ETAPAS.map((etapa, i) => (
+                    <li key={etapa.titulo} className="flex gap-4">
+                      <span className="text-number text-[var(--color-primary-500)] shrink-0" aria-hidden="true">
+                        {i + 1}
+                      </span>
                       <div>
                         <h3 className="text-h5 mb-1">{etapa.titulo}</h3>
                         <p className="text-body-sm text-[var(--text-secondary)]">{etapa.texto}</p>
@@ -67,41 +68,38 @@ export default function ContactPage() {
                   ))}
                 </ol>
 
-                <div className="mt-8 space-y-4">
-                  <div className="p-5 bg-[var(--bg-secondary)] rounded-xl border border-[var(--border-subtle)]">
-                    <p className="text-body-sm text-[var(--text-secondary)]">
-                      <strong className="text-[var(--text-primary)]">Prefere WhatsApp?</strong><br />
-                      <a
-                        href="https://api.whatsapp.com/send?phone=5511991847629&text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Dexi%20Digital."
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-[var(--text-primary)] hover:underline font-medium transition-base"
-                      >
-                        <svg className="w-4 h-4 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                        </svg>
-                        (11) 99184-7629
-                      </a>
-                    </p>
+                {/* Quem conduz */}
+                <div className="mt-10 flex items-center gap-4">
+                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border border-[var(--border-subtle)]">
+                    <Image
+                      src={LORRAYNE.foto}
+                      alt={LORRAYNE.fotoAlt}
+                      fill
+                      sizes="80px"
+                      className="object-cover object-[50%_12%]"
+                    />
                   </div>
-
-                  <div className="p-5 bg-[var(--bg-secondary)] rounded-xl border border-[var(--border-subtle)]">
-                    <p className="text-body-sm text-[var(--text-secondary)]">
-                      <strong className="text-[var(--text-primary)]">Prefere email direto?</strong><br />
-                      <a href="mailto:contato@dexidigital.com.br" className="text-[var(--text-link)] hover:text-[var(--text-link-hover)] transition-base">
-                        contato@dexidigital.com.br
-                      </a>
-                    </p>
-                  </div>
+                  <p className="text-body-sm text-[var(--text-secondary)]">
+                    <strong className="text-[var(--text-primary)]">Lorrayne Paraiso</strong>, co-fundadora e CTO da
+                    Dexi Digital. 10 anos em tecnologia.
+                  </p>
                 </div>
-              </div>
 
-              {/* Contact Form */}
-              <div className="lg:col-span-3">
-                <div className="card p-8">
-                  <h3 className="text-h4 mb-6">Solicitar conversa de aderência</h3>
-                  <ContactForm />
-                </div>
+                {/* Outras formas de falar: links de texto, sem botão */}
+                <ul className="mt-8 space-y-2 text-body-sm text-[var(--text-secondary)]">
+                  <li>
+                    Prefere WhatsApp?{' '}
+                    <a href={urlWhatsApp('geral')} target="_blank" rel="noopener noreferrer" className={linkTexto}>
+                      {WHATSAPP_EXIBICAO}
+                    </a>
+                  </li>
+                  <li>
+                    Prefere e-mail?{' '}
+                    <a href="mailto:contato@dexidigital.com.br" className={linkTexto}>
+                      contato@dexidigital.com.br
+                    </a>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -110,4 +108,3 @@ export default function ContactPage() {
     </main>
   );
 }
-

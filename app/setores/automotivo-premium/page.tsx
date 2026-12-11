@@ -1,34 +1,41 @@
 import { buildMeta } from '@/lib/seo/meta';
 import Link from 'next/link';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
-import TrackedCTA from '@/components/ui/TrackedCTA';
+import CtaUnico, { MicrotextoCta } from '@/components/ui/CtaUnico';
+import LinkEvento from '@/components/ui/LinkEvento';
+import CtaFinal from '@/components/secoes/CtaFinal';
 
 // Out/2026: o texto anterior foi escrito por IA ("perfil psicológico",
 // "Neurolinguística Aplicada", "uma década de engenharia", "integramos
 // nativamente", cases sem atribuição). Reescrito só com o que
 // lib/regras-editoriais.ts afirma sobre o Fykos.
+//
+// Dez/2026 (reposicionamento): H1, título e meta falam da Dexi Digital e da
+// venda, sem "Fykos". É um perfil de grupo: o CTA sai com "no meu grupo".
 
 export const metadata = buildMeta({
-  title: 'IA para Grupos Automotivos Premium',
+  title: 'IA para grupos automotivos premium',
   description:
-    'Grupos automotivos premium: cada lead custou caro e precisa virar venda. O Fykos transforma dados da operação em prioridades e ações comerciais.',
+    'Grupos premium: a Dexi Digital decide onde a IA leva o cliente de alto ticket à venda, implementa com os sistemas do grupo e presta contas em resultado.',
   path: '/setores/automotivo-premium',
 });
+
+const LINK_TEXTO = 'text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] hover:underline';
 
 const challenges = [
   {
     problem: 'O interesse esfria antes de o consultor assumir a conversa.',
     solution: 'O Fykos atende quem chega, qualifica a intenção de compra e passa ao consultor com o contexto da conversa, no momento em que ela pede uma pessoa.',
-    result: 'Menos lead de alto ticket perdido por demora.',
+    result: 'Menos cliente de alto ticket perdido por demora.',
   },
   {
     problem: 'A base de quem já comprou ou já pediu proposta fica parada.',
     solution: 'Quando uma condição relevante muda, como um modelo que chegou ao estoque ou uma condição comercial nova, o Fykos identifica para quem isso importa e retoma a conversa dentro das regras definidas.',
-    result: 'Oportunidades da base de volta à pauta quando há motivo concreto.',
+    result: 'Clientes da base de volta à pauta quando há motivo concreto.',
   },
   {
     problem: 'Showroom, CRM, estoque e WhatsApp não conversam entre si.',
-    solution: 'O Fykos atua sobre os sistemas que a operação já usa, sem trocar o CRM. A Dexi integra as fontes que o projeto precisa e a operação autoriza.',
+    solution: 'O Fykos atua sobre os sistemas que a operação já usa, sem trocar o CRM. Quando o projeto pede, a Dexi Digital conecta as fontes que a operação autoriza.',
     result: 'Os sinais que importam deixam de passar despercebidos.',
   },
   {
@@ -47,16 +54,16 @@ const fluxo = [
 
 const motivos = [
   {
-    titulo: 'Valor financeiro primeiro',
-    texto: 'O ponto de partida é a receita que escapa: o lead que custou caro e esfriou, a proposta sem retorno, o cliente da base que ninguém procurou quando o carro certo chegou.',
+    titulo: 'Decisão antes da ferramenta',
+    texto: 'O ponto de partida é a venda que escapa: o contato que esfriou sem resposta, a proposta sem retorno, o cliente que ninguém procurou quando o carro certo chegou. A Dexi Digital decide com o grupo qual dessas frentes chega mais perto da venda.',
   },
   {
     titulo: 'Sobre o que o grupo já usa',
-    texto: 'O Fykos não exige trocar o CRM. A Dexi tem capacidade de integrá-lo ao CRM, ao DMS ou ao ERP da operação quando o projeto pede.',
+    texto: 'A implementação roda sobre os sistemas que o grupo já tem. Quando o projeto pede, a Dexi Digital conecta o Fykos ao CRM, ao DMS ou ao ERP da operação.',
   },
   {
     titulo: 'Execução com regras e supervisão',
-    texto: 'A inteligência interpreta o contexto; regras e validações controlam a execução. O que foge das regras vai para uma pessoa.',
+    texto: 'A IA interpreta o contexto; regras e validações controlam a execução. O que foge das regras vai para uma pessoa.',
   },
   {
     titulo: 'Trilha de cada oportunidade',
@@ -77,36 +84,34 @@ export default function AutomotivoPremiumPage() {
       <section className="section-hero-premium py-24 md:py-32 border-b border-[var(--border-subtle)]">
         <div className="container">
           <div className="max-w-4xl mx-auto text-center">
-            <p className="text-overline mb-4 animate-fade-in-up-subtle">Setor Automotivo Premium</p>
+            <p className="mb-6">
+              <Link href="/automotivo" className={LINK_TEXTO}>
+                ← Ver todas as páginas para concessionárias
+              </Link>
+            </p>
+            <p className="text-overline mb-4 animate-fade-in-up-subtle">Para grupos automotivos premium</p>
             <h1 className="text-display-xl md:text-display-2xl text-[var(--text-primary)] mb-6 animate-fade-in-up delay-75">
-              Cada lead custou caro para chegar. Ele precisa virar{' '}
-              <span className="text-display-gradient">venda</span>
+              Grupos premium: IA só vale se o cliente de alto ticket chega à{' '}
+              <span className="text-display-gradient">venda.</span>
             </h1>
-            <p className="text-h3 mb-4 text-[var(--text-primary)] animate-fade-in-up delay-75">
-              Inteligência e execução comercial com o Fykos
-            </p>
             <p className="text-lead max-w-2xl mx-auto mb-10 animate-fade-in-up delay-100">
-              O Fykos transforma dados da operação em prioridades e ações comerciais, do primeiro contato ao fechamento, para que as oportunidades que já estão na base do grupo virem receita e previsibilidade de venda. Feito para operações premium, multiunidade e de alto ticket.
+              A Dexi Digital trabalha com o grupo para decidir onde a IA chega mais perto da venda, do primeiro contato ao fechamento. Implementa com os sistemas que o grupo já usa e presta contas em resultado. Para operações premium, com várias unidades e alto ticket.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up delay-150">
-              <TrackedCTA
-                type="aderencia"
-                location="automotivo-premium-hero"
-                variant="primary"
-                text="Avaliar aderência da minha operação"
-              />
+            <div className="animate-fade-in-up delay-150">
+              <CtaUnico local="hero" seg="automotivo" variante="grupo" />
+              <MicrotextoCta className="mt-4 text-[var(--text-tertiary)]" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Challenges & Solutions */}
+      {/* Desafios e como atua */}
       <section className="section-lg bg-[var(--bg-surface)]">
         <div className="container">
           <div className="max-w-6xl mx-auto">
             <div className="section-header">
-              <h2 className="text-h2">Onde a receita escapa</h2>
-              <p className="text-lead">Problemas comuns de grupos automotivos e como o Fykos atua</p>
+              <h2 className="text-h2">Onde a venda escapa</h2>
+              <p className="text-lead">Desafios comuns de grupos automotivos premium e como a IA atua em cada um.</p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
@@ -117,7 +122,7 @@ export default function AutomotivoPremiumPage() {
                     <p className="text-body-sm font-medium text-[var(--text-primary)]">{item.problem}</p>
                   </div>
                   <div className="mb-4">
-                    <span className="px-3 py-1 text-xs font-semibold bg-[var(--color-primary-100)] dark:bg-[var(--color-primary-900)]/30 text-[var(--color-primary-900)] dark:text-[var(--color-primary-300)] rounded-full mb-3 inline-block">Como o Fykos atua</span>
+                    <span className="px-3 py-1 text-xs font-semibold bg-[var(--color-primary-100)] dark:bg-[var(--color-primary-900)]/30 text-[var(--color-primary-900)] dark:text-[var(--color-primary-300)] rounded-full mb-3 inline-block">Como atua</span>
                     <p className="text-body-sm text-[var(--text-secondary)]">{item.solution}</p>
                   </div>
                   <div className="pt-4 border-t border-[var(--border-subtle)]">
@@ -136,7 +141,9 @@ export default function AutomotivoPremiumPage() {
           <div className="max-w-5xl mx-auto">
             <div className="section-header">
               <h2 className="text-h2">Da oportunidade identificada à ação executada</h2>
-              <p className="text-lead">Como o Fykos trabalha sobre os dados da operação, com controle em cada etapa.</p>
+              <p className="text-lead">
+                A implementação usa o Fykos, o produto que a Dexi Digital desenvolveu. Ele trabalha sobre os dados da operação, com controle em cada etapa.
+              </p>
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -148,16 +155,21 @@ export default function AutomotivoPremiumPage() {
                 </div>
               ))}
             </div>
+            <p className="mt-8 text-center">
+              <LinkEvento href="/o-fykos" evento={{ tipo: 'fykos_click' }} className={LINK_TEXTO}>
+                Conhecer o Fykos →
+              </LinkEvento>
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Why Dexi for Automotive */}
+      {/* Como a Dexi Digital trabalha */}
       <section className="section-lg bg-[var(--bg-surface)]">
         <div className="container">
           <div className="max-w-4xl mx-auto">
             <div className="section-header">
-              <h2 className="text-h2">Por que a Dexi na operação comercial automotiva?</h2>
+              <h2 className="text-h2">Como a Dexi Digital trabalha</h2>
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
@@ -168,37 +180,21 @@ export default function AutomotivoPremiumPage() {
                 </div>
               ))}
             </div>
+            <p className="mt-8 text-center">
+              <Link href="/setores" className={LINK_TEXTO}>
+                Ver os outros perfis de concessionária e de grupo →
+              </Link>
+            </p>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="section-cta-premium text-white">
-        <div className="container">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-xs font-bold tracking-[0.15em] uppercase text-white mb-4">
-              CONVERSA DE ADERÊNCIA
-            </p>
-            <h2 className="text-display-lg text-white mb-5">
-              Faz sentido para a sua operação?
-            </h2>
-            <p className="text-lg text-white/70 mb-10">
-              Uma conversa para entender sua operação, os dados disponíveis e se existe uma oportunidade concreta. Sem compromisso e sem pedir dados confidenciais de carteira nesta etapa.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <TrackedCTA
-                type="aderencia"
-                location="automotivo-premium-cta-final"
-                variant="white"
-                text="Solicitar conversa de aderência"
-              />
-              <Link href="/o-fykos" className="btn border-2 border-white/30 text-white hover:border-white/60 hover:bg-white/10">
-                Conhecer o Fykos →
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CtaFinal
+        titulo="Descubra onde a IA vende no seu grupo."
+        texto="Você conta como o grupo vende hoje. Nós apontamos onde a IA pode chegar mais perto da venda e dizemos com clareza se não fizer sentido."
+        seg="automotivo"
+        variante="grupo"
+      />
     </main>
   );
 }

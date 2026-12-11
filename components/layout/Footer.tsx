@@ -1,155 +1,136 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import LinkEvento from '@/components/ui/LinkEvento';
+import { urlWhatsApp, WHATSAPP_EXIBICAO } from '@/lib/whatsapp';
+
+const LINKEDIN_EMPRESA = 'https://linkedin.com/company/dexi-digital';
+
+// Rodapé do reposicionamento de dez/2026. Guias, glossário e FAQ só existem
+// aqui (saíram do menu), então estes links também evitam página órfã.
+const colunas = [
+  {
+    titulo: 'Para quem',
+    links: [
+      { name: 'Concessionárias', href: '/automotivo' },
+      { name: 'Construtoras e incorporadoras', href: '/construtoras' },
+      { name: 'Clínicas', href: '/clinicas' },
+    ],
+  },
+  {
+    titulo: 'Conteúdo',
+    links: [
+      { name: 'Cases', href: '/cases' },
+      { name: 'Blog', href: '/blog' },
+      { name: 'Guias', href: '/guias' },
+      { name: 'Glossário', href: '/glossario-ia-automotiva' },
+      { name: 'Perguntas frequentes', href: '/faq' },
+    ],
+  },
+  {
+    titulo: 'Empresa',
+    links: [
+      { name: 'Sobre', href: '/sobre' },
+      { name: 'Como trabalhamos', href: '/metodologia' },
+      { name: 'Fykos', href: '/o-fykos', fykos: true },
+      { name: 'Contato', href: '/contato' },
+    ],
+  },
+];
+
+const legal = [
+  { name: 'Política de Privacidade', href: '/politica-de-privacidade-fykos' },
+  { name: 'Termos de Uso', href: '/termos-de-uso-fykos' },
+];
+
+const linkRodape = 'text-sm text-white/70 hover:text-white transition-base';
+const tituloColuna = 'text-sm font-bold text-white/90 mb-5 tracking-wider uppercase';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const navigation = {
-    // Páginas índice e de apoio: no rodapé de todas as páginas para nenhuma
-    // ficar órfã (Ahrefs, out/2026).
-    content: [
-      { name: 'Soluções', href: '/solucoes' },
-      { name: 'Setores automotivos', href: '/setores' },
-      { name: 'Guias', href: '/guias' },
-      { name: 'Metodologia', href: '/metodologia' },
-      { name: 'Glossário de IA automotiva', href: '/glossario-ia-automotiva' },
-    ],
-    services: [
-      { name: 'Engenharia de Dados & Ativos de Inteligência', href: '/servicos/inteligencia-de-dados' },
-      { name: 'Desenvolvimento de Sistemas de Missão Crítica', href: '/servicos/software-sob-medida' },
-      { name: 'Fykos: inteligência e execução comercial', href: '/o-fykos' },
-      { name: 'WebOS: sites, blogs e landing pages', href: '/produtos/webos' },
-    ],
-    company: [
-      { name: 'Sobre', href: '/sobre' },
-      { name: 'Cases', href: '/cases' },
-      { name: 'Blog', href: '/blog' },
-      { name: 'Notícias', href: '/noticias' },
-      { name: 'Perguntas frequentes', href: '/faq' },
-      { name: 'Contato', href: '/contato' },
-    ],
-    legal: [
-      { name: 'Política de Privacidade', href: '/politica-de-privacidade-fykos' },
-      { name: 'Termos de Uso', href: '/termos-de-uso-fykos' },
-    ],
-  };
-
   return (
     <footer className="dark bg-[#050608] text-white relative overflow-hidden">
-      {/* Subtle gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[rgba(33,150,243,0.03)] pointer-events-none" />
 
       <div className="container py-14 lg:py-20 relative">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] gap-10 lg:gap-12">
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <Link href="/" className="inline-block mb-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-400)] rounded-lg transition-base">
-              <Image
-                src="/images/brand/logo.svg"
-                alt="Dexi Digital"
-                width={120}
-                height={40}
-                className="h-8 w-auto brightness-0 invert"
-              />
-            </Link>
-            <p className="text-sm text-white/60 leading-relaxed mb-4">
-              A Dexi desenvolve sistemas que transformam dados da operação em prioridades e ações comerciais. Criou o Fykos, produto de inteligência e execução comercial.
-            </p>
-            <p className="text-sm text-white/60">
-              Integração, regras, supervisão e rastreabilidade.
-            </p>
-            {/* Contato fica com a marca: com a coluna Conteúdo, 5 colunas não cabiam no container de 70%. */}
-            <ul className="space-y-3 mt-6">
+        {/* Marca */}
+        <div className="max-w-xl mb-12">
+          <Link href="/" className="inline-block mb-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-400)] rounded-lg transition-base">
+            <Image
+              src="/images/brand/logo.svg"
+              alt="Dexi Digital"
+              width={120}
+              height={40}
+              className="h-8 w-auto brightness-0 invert"
+            />
+          </Link>
+          <p className="text-lg font-semibold text-white tracking-tight mb-2">
+            Dexi Digital · IA só vale se terminar em venda.
+          </p>
+          <p className="text-sm text-white/70 leading-relaxed">
+            A Dexi Digital decide com você onde a IA chega mais perto da venda na sua operação e implementa.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+          {colunas.map((coluna) => (
+            <div key={coluna.titulo}>
+              <h3 className={tituloColuna}>{coluna.titulo}</h3>
+              <ul className="space-y-3">
+                {coluna.links.map((item) => (
+                  <li key={item.href}>
+                    {'fykos' in item ? (
+                      <LinkEvento href={item.href} evento={{ tipo: 'fykos_click' }} className={linkRodape}>
+                        {item.name}
+                      </LinkEvento>
+                    ) : (
+                      <Link href={item.href} className={linkRodape}>
+                        {item.name}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          <div>
+            <h3 className={tituloColuna}>Fale com a gente</h3>
+            <ul className="space-y-3">
               <li>
-                <a
-                  href="mailto:contato@dexidigital.com.br"
-                  className="text-sm text-white/60 hover:text-white transition-base break-all"
-                >
+                <a href="mailto:contato@dexidigital.com.br" className={`${linkRodape} break-all`}>
                   contato@dexidigital.com.br
                 </a>
               </li>
               <li>
-                <Link
-                  href="/contato?cta=footer"
-                  className="inline-flex items-center text-sm font-semibold text-[var(--color-primary-400)] hover:text-[var(--color-primary-300)] transition-base group"
-                >
-                  Avaliar aderência
-                  <span className="ml-1 group-hover:translate-x-0.5 transition-transform">→</span>
-                </Link>
+                <a href={urlWhatsApp('geral')} target="_blank" rel="noopener noreferrer" className={linkRodape}>
+                  WhatsApp {WHATSAPP_EXIBICAO}
+                </a>
               </li>
-            </ul>
-          </div>
-
-          {/* Conteúdo */}
-          <div>
-            <h3 className="text-sm font-bold text-white/90 mb-5 tracking-wider uppercase">Conteúdo</h3>
-            <ul className="space-y-3">
-              {navigation.content.map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="text-sm text-white/60 hover:text-white transition-base">
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h3 className="text-sm font-bold text-white/90 mb-5 tracking-wider uppercase">Serviços</h3>
-            <ul className="space-y-3">
-              {navigation.services.map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="text-sm text-white/60 hover:text-white transition-base">
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h3 className="text-sm font-bold text-white/90 mb-5 tracking-wider uppercase">Empresa</h3>
-            <ul className="space-y-3">
-              {navigation.company.map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="text-sm text-white/60 hover:text-white transition-base">
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <a href={LINKEDIN_EMPRESA} target="_blank" rel="noopener noreferrer" className={linkRodape}>
+                  LinkedIn da Dexi Digital
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
-        {/* Positioning Microcopy */}
-        <div className="mt-14 pt-10 border-t border-white/10">
-          <div className="text-center mb-10">
-            <p className="text-lg md:text-xl font-semibold text-white tracking-tight mb-2">
-              Tecnologia para decisões comerciais de alto valor.
-            </p>
-            <p className="text-sm text-white/60">
-              Dados da operação transformados em prioridades e ações comerciais.
-            </p>
-          </div>
-
-          {/* Bottom bar */}
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-6 border-t border-white/5">
-            <p className="text-xs text-white/60">
-              © {currentYear} Dexi Digital. Tecnologia para decisões comerciais de alto valor.
-            </p>
-            <div className="flex gap-6">
-              {navigation.legal.map((item) => (
-                <Link key={item.name} href={item.href} className="text-xs text-white/60 hover:text-white transition-base">
-                  {item.name}
-                </Link>
-              ))}
-            </div>
+        {/* Bloco legal. O CNPJ entra aqui depois da confirmação da Lorrayne. */}
+        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-white/70 text-center md:text-left">
+            Dexi Digital · Uberlândia, MG
+            <span className="mx-2" aria-hidden="true">·</span>© {currentYear} Dexi Digital.
+          </p>
+          <div className="flex gap-6">
+            {legal.map((item) => (
+              <Link key={item.name} href={item.href} className="text-xs text-white/70 hover:text-white transition-base">
+                {item.name}
+              </Link>
+            ))}
           </div>
         </div>
       </div>
     </footer>
   );
 }
-

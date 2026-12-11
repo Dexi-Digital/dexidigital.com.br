@@ -14,6 +14,8 @@ export type TrackingEventCategory =
   | 'section_view'
   | 'calculator_use'
   | 'whatsapp_click'
+  | 'door_click'
+  | 'fykos_click'
   | 'page_engagement';
 
 export interface TrackingEvent {
@@ -51,7 +53,7 @@ export function trackEvent(event: TrackingEvent): void {
 
   // Console log para debug em desenvolvimento
   if (process.env.NODE_ENV === 'development') {
-    console.log('[Dexi Tracking]', event);
+    console.log('[Dexi Digital Tracking]', event);
   }
 }
 
@@ -81,7 +83,7 @@ export function trackOpenAIConversion(
   }
 
   if (process.env.NODE_ENV === 'development') {
-    console.log('[Dexi Tracking][OpenAI Ads]', eventName, data, eventId);
+    console.log('[Dexi Digital Tracking][OpenAI Ads]', eventName, data, eventId);
   }
 }
 
@@ -89,14 +91,20 @@ export function trackOpenAIConversion(
 // EVENTOS DE CTA (Calls to Action)
 // ============================================
 
-export function trackCTAClick(ctaName: string, location: string, variant?: string): void {
+/**
+ * Clique no CTA único. No GA o evento se chama `cta_click`:
+ * `cta_location` é o local do botão (o mesmo valor de `?cta=`), `cta_variant`
+ * é o segmento (o mesmo de `?seg=`) e `cta_label` é o texto do botão.
+ */
+export function trackCTAClick(ctaName: string, location: string, variant?: string, label?: string): void {
   trackEvent({
     category: 'cta_click',
-    action: 'click',
+    action: 'cta_click',
     label: ctaName,
     custom_data: {
       cta_location: location,
-      cta_variant: variant || 'default',
+      cta_variant: variant || 'geral',
+      ...(label ? { cta_label: label } : {}),
     },
   });
 }
@@ -104,11 +112,31 @@ export function trackCTAClick(ctaName: string, location: string, variant?: strin
 export function trackWhatsAppClick(location: string, message?: string): void {
   trackEvent({
     category: 'whatsapp_click',
-    action: 'click',
+    action: 'whatsapp_click',
     label: location,
     custom_data: {
-      message_type: message || 'diagnostic',
+      message_type: message || 'cta_unico',
     },
+  });
+}
+
+/** Clique numa das três portas de entrada da home. */
+export function trackDoorClick(segmento: string): void {
+  trackEvent({
+    category: 'door_click',
+    action: 'door_click',
+    label: segmento,
+    custom_data: { segmento },
+  });
+}
+
+/** Clique em qualquer link para o Fykos. `origem` é a página em que o link está. */
+export function trackFykosClick(origem: string): void {
+  trackEvent({
+    category: 'fykos_click',
+    action: 'fykos_click',
+    label: origem,
+    custom_data: { origem },
   });
 }
 
@@ -177,16 +205,17 @@ export function trackCalculatorUse(step: string, values?: Record<string, number>
 export function trackScrollDepth(depth: number, pagePath: string): void {
   trackEvent({
     category: 'scroll_depth',
-    action: `scroll_${depth}`,
+    action: 'scroll_depth',
     label: pagePath,
     value: depth,
+    custom_data: { percent_scrolled: depth },
   });
 }
 
 export function trackSectionView(sectionName: string, pagePath: string): void {
   trackEvent({
     category: 'section_view',
-    action: 'view',
+    action: 'section_view',
     label: sectionName,
     custom_data: {
       page_path: pagePath,

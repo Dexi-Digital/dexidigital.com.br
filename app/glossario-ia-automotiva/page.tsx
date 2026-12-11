@@ -2,6 +2,7 @@ import { buildMeta } from '@/lib/seo/meta';
 import Link from 'next/link';
 import { GLOSSARIO_TERMS, GLOSSARIO_CATEGORIES } from '@/lib/seo/glossario';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
+import CtaFinal from '@/components/secoes/CtaFinal';
 
 export const metadata = buildMeta({
   title: 'Glossário IA Automotiva | Termos e Conceitos',
@@ -73,6 +74,12 @@ export default function GlossarioPage() {
           </div>
         </div>
       </section>
+
+      <CtaFinal
+        titulo="Descubra onde a IA vende na sua loja."
+        texto="Você conta como a loja vende hoje. Nós apontamos onde a IA pode chegar mais perto da venda e dizemos com clareza se não fizer sentido."
+        seg="automotivo"
+      />
     </main>
   );
 }

@@ -7,6 +7,9 @@
  * existem (perfil psicológico, RAG, fluxo de caixa preditivo) e comparação com
  * CRM citado por nome. Os textos abaixo usam só o que lib/regras-editoriais.ts
  * afirma sobre o Fykos e tratam o mercado sem número.
+ *
+ * Dez/2026 (reposicionamento): título, meta e corpo ficam. Mudou só o convite:
+ * "conversa de 30 minutos" no texto e o CTA único no fim da página.
  */
 export interface GuiaPage {
   slug: string;
@@ -19,7 +22,6 @@ export interface GuiaPage {
   answerSnippet: string;
   sections: { heading: string; content: string }[];
   faq: { question: string; answer: string }[];
-  ctaText: string;
 }
 
 export const GUIAS: GuiaPage[] = [
@@ -38,7 +40,7 @@ export const GUIAS: GuiaPage[] = [
       'tecnologia automotiva dealer',
     ],
     answerSnippet:
-      'Transformação digital em concessionária não é ter um site bonito nem trocar de sistema. É fazer os dados que a operação já tem virarem decisão comercial: responder o lead que custou caro, priorizar o que merece atenção agora e acompanhar o resultado de cada ação.',
+      'Transformação digital em concessionária não é ter um site bonito nem trocar de sistema. É fazer os dados que a operação já tem virarem decisão comercial: responder o lead a tempo, priorizar o que merece atenção agora e acompanhar o resultado de cada ação.',
     sections: [
       {
         heading: 'Por que agora',
@@ -63,22 +65,21 @@ export const GUIAS: GuiaPage[] = [
       {
         heading: 'Como avaliar o investimento',
         content:
-          'A conta certa compara o custo da tecnologia com a receita que hoje escapa: leads pagos sem resposta, clientes da carteira que ninguém retomou, oportunidades que dependem de alguém lembrar. Se essa perda é maior que o investimento, o projeto faz sentido. A conversa de aderência existe para levantar esses números com os dados da própria operação.',
+          'A conta certa compara o custo da tecnologia com a receita que hoje escapa: leads pagos sem resposta, clientes da carteira que ninguém retomou, oportunidades que dependem de alguém lembrar. Se essa perda é maior que o investimento, o projeto faz sentido. A conversa de 30 minutos existe para começar essa conta com os dados da própria operação.',
       },
     ],
     faq: [
       {
         question: 'Quanto tempo leva a transformação digital de uma concessionária?',
         answer:
-          'Depende de volume, dados disponíveis e viabilidade de implementação. Começar por um ponto de perda de receita permite medir o efeito antes de ampliar; o prazo de cada etapa é definido na conversa de aderência.',
+          'Depende de volume, dados disponíveis e viabilidade de implementação. Começar por um ponto de perda de receita permite medir o efeito antes de ampliar; o prazo de cada etapa é definido depois da conversa de 30 minutos, com a operação na mesa.',
       },
       {
         question: 'Preciso trocar todos os meus sistemas?',
         answer:
-          'Não. A abordagem da Dexi é agregar inteligência sobre os sistemas que a operação já usa, sem exigir a troca do CRM. Quando o projeto pede, a Dexi integra o Fykos ao CRM, ao DMS ou ao ERP da operação.',
+          'Não. A abordagem da Dexi Digital é implementar a IA sobre os sistemas que a operação já usa, sem exigir a troca do CRM. Quando o projeto pede, a Dexi Digital conecta os sistemas, como o CRM, o DMS ou o ERP da operação.',
       },
     ],
-    ctaText: 'Avaliar aderência da minha operação',
   },
   {
     slug: 'ia-automotiva-brasil',
@@ -95,7 +96,7 @@ export const GUIAS: GuiaPage[] = [
       'futuro concessionária IA',
     ],
     answerSnippet:
-      'No varejo automotivo, cada oportunidade vale muito e os sinais que importam ficam espalhados entre CRM, estoque e conversas. A IA aplicada à venda junta esses sinais, identifica o que merece atenção agora e executa a próxima ação dentro de regras definidas. A Dexi atua nessa frente com o Fykos.',
+      'No varejo automotivo, cada oportunidade vale muito e os sinais que importam ficam espalhados entre CRM, estoque e conversas. A IA aplicada à venda junta esses sinais, identifica o que merece atenção agora e executa a próxima ação dentro de regras definidas. A Dexi Digital atua nessa frente com o Fykos.',
     sections: [
       {
         heading: 'O que mudou no comprador',
@@ -115,22 +116,21 @@ export const GUIAS: GuiaPage[] = [
       {
         heading: 'O papel da Dexi Digital',
         content:
-          'A Dexi desenvolve sistemas que transformam dados da operação em prioridades e ações comerciais. O Fykos, produto da Dexi, detecta sinais, prioriza oportunidades, executa a próxima ação e verifica o resultado, atuando sobre os sistemas que a operação já usa, sem exigir a troca do CRM.',
+          'A Dexi Digital desenvolve sistemas que transformam dados da operação em prioridades e ações comerciais. O Fykos, produto da Dexi Digital, detecta sinais, prioriza oportunidades, executa a próxima ação e verifica o resultado, atuando sobre os sistemas que a operação já usa, sem exigir a troca do CRM.',
       },
     ],
     faq: [
       {
         question: 'A IA funciona para concessionárias de veículos populares?',
         answer:
-          'Depende do valor por oportunidade, do volume e dos dados disponíveis. O Fykos foi pensado para operações em que cada oportunidade vale muito; a conversa de aderência avalia se faz sentido financeiro para a sua.',
+          'Depende do valor por oportunidade, do volume e dos dados disponíveis. O Fykos foi pensado para operações em que cada oportunidade vale muito; a conversa de 30 minutos avalia se faz sentido financeiro para a sua.',
       },
       {
-        question: 'A Dexi atende apenas marcas premium?',
+        question: 'A Dexi Digital atende apenas marcas premium?',
         answer:
-          'Não. O foco são operações em que cada oportunidade tem alto valor e a decisão comercial depende de dados em mais de um sistema. A aplicação depende de volume, dados disponíveis e viabilidade de implementação.',
+          'Não. O foco são operações em que cada oportunidade vale muito e a decisão comercial depende de dados em mais de um sistema. A aplicação depende de volume, dados disponíveis e viabilidade de implementação.',
       },
     ],
-    ctaText: 'Avaliar aderência da minha operação',
   },
   {
     slug: 'como-escolher-crm-automotivo',
@@ -146,12 +146,12 @@ export const GUIAS: GuiaPage[] = [
       'CRM concessionária avaliação',
     ],
     answerSnippet:
-      'Escolha o CRM automotivo pelo processo comercial que ele precisa sustentar, pela adesão do time e pela qualidade dos dados que ele guarda. A Dexi não vende CRM: o Fykos atua sobre o CRM que a operação escolher. Por isso este guia trata do que o CRM precisa fazer bem e do que nenhum CRM faz sozinho.',
+      'Escolha o CRM automotivo pelo processo comercial que ele precisa sustentar, pela adesão do time e pela qualidade dos dados que ele guarda. A Dexi Digital não vende CRM: o Fykos atua sobre o CRM que a operação escolher. Por isso este guia trata do que o CRM precisa fazer bem e do que nenhum CRM faz sozinho.',
     sections: [
       {
         heading: 'Critérios que importam',
         content:
-          'Aderência ao processo: o CRM precisa refletir como a loja vende, do lead à entrega. Adesão do time: sistema que o vendedor não usa não registra nada. Qualidade do registro: histórico completo de cada cliente, sem duplicidade. Relatórios que a gestão usa de fato. Troca de dados com os outros sistemas da operação, para o CRM não virar uma ilha.',
+          'Encaixe no processo: o CRM precisa refletir como a loja vende, do lead à entrega. Adesão do time: sistema que o vendedor não usa não registra nada. Qualidade do registro: histórico completo de cada cliente, sem duplicidade. Relatórios que a gestão usa de fato. Troca de dados com os outros sistemas da operação, para o CRM não virar uma ilha.',
       },
       {
         heading: 'Perguntas para fazer ao fornecedor',
@@ -166,7 +166,7 @@ export const GUIAS: GuiaPage[] = [
       {
         heading: 'Onde o Fykos entra',
         content:
-          'O Fykos detecta sinais, prioriza oportunidades, executa a próxima ação dentro de regras definidas e registra resultados, falhas e motivos de escalonamento. Atua sobre o CRM que a operação já usa ou vai escolher; quando o projeto pede, a Dexi integra o Fykos ao CRM, ao DMS ou ao ERP.',
+          'O Fykos detecta sinais, prioriza oportunidades, executa a próxima ação dentro de regras definidas e registra resultados, falhas e motivos de escalonamento. Atua sobre o CRM que a operação já usa ou vai escolher; quando o projeto pede, a Dexi Digital conecta o Fykos ao CRM, ao DMS ou ao ERP.',
       },
     ],
     faq: [
@@ -181,6 +181,5 @@ export const GUIAS: GuiaPage[] = [
           'Pode servir, se o processo comercial da loja couber nele e o time usar. O ponto de atenção é o custo de adaptar: etapas, campos e relatórios do varejo automotivo precisam existir de forma natural, ou o registro fica incompleto.',
       },
     ],
-    ctaText: 'Avaliar aderência com a Dexi Digital',
   },
 ];

@@ -1,11 +1,11 @@
 import { buildMeta } from '@/lib/seo/meta';
 import Link from 'next/link';
-import TrackedCTA from '@/components/ui/TrackedCTA';
+import CtaFinal from '@/components/secoes/CtaFinal';
 
 export const metadata = buildMeta({
-  title: 'Inteligência de Dados',
+  title: 'Dados organizados para decidir',
   description:
-    'Engenharia de dados para decisões comerciais: os dados da operação organizados para que oportunidades virem prioridades e ações, com governança e LGPD.',
+    'A Dexi Digital organiza os dados da sua operação para a decisão sair do dado, com pipelines, painéis e governança, em conformidade com a LGPD.',
   path: '/servicos/inteligencia-de-dados',
 });
 
@@ -23,15 +23,14 @@ export default function DataIntelligencePage() {
               <svg className="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
-              Voltar para Serviços
+              O que a Dexi Digital implementa
             </Link>
             <p className="text-overline mb-4 animate-fade-in-up-subtle">Serviço</p>
             <h1 className="text-display-xl md:text-display-2xl text-[var(--text-primary)] mb-6 animate-fade-in-up delay-75">
-              Inteligência de <span className="text-display-gradient">Dados</span>
+              Dados organizados <span className="text-display-gradient">para decidir</span>
             </h1>
             <p className="text-lead max-w-2xl animate-fade-in-up delay-100">
-              Organizamos os dados da operação para que a decisão comercial saia de dado,
-              não de achismo. Pipelines, modelagem e governança.
+              Organizamos os dados da sua operação para a decisão sair do dado, não do achismo.
             </p>
           </div>
         </div>
@@ -101,31 +100,11 @@ export default function DataIntelligencePage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="section-cta-premium text-white">
-        <div className="container">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-xs font-bold tracking-[0.15em] uppercase text-white mb-4">
-              CONVERSA DE ADERÊNCIA
-            </p>
-            <h2 className="text-display-lg text-white mb-5">
-              Transforme seus dados em vantagem competitiva
-            </h2>
-            <p className="text-lg text-white/70 mb-10">
-              Uma conversa para entender sua operação, os dados disponíveis e se existe uma
-              oportunidade concreta. Sem compromisso e sem pedir dados confidenciais de carteira
-              nesta etapa.
-            </p>
-            <TrackedCTA
-              type="aderencia"
-              location="inteligencia-de-dados-cta-final"
-              variant="white"
-              text="Solicitar conversa de aderência"
-            />
-          </div>
-        </div>
-      </section>
+      <CtaFinal
+        titulo="Descubra onde a IA vende na sua empresa."
+        texto="Você conta como vende hoje e quais dados já tem. Nós apontamos onde a IA pode chegar mais perto da venda e dizemos com clareza se não fizer sentido."
+        seg="geral"
+      />
     </main>
   );
 }
-

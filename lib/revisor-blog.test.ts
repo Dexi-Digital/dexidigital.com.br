@@ -5,6 +5,7 @@ import {
   decidir,
   interpretarRevisao,
   linksExternos,
+  montarPromptRevisor,
   problemasDeEstrutura,
   revisarPost,
   type FonteAberta,
@@ -35,6 +36,28 @@ test('"emissão de boleto", "carteira de ativos" e "ROI garantido" também são 
   assert.deepEqual(regras, ['recurso_inexistente', 'recurso_inexistente', 'promessa']);
 });
 
+test('"conversa de aderência", "Dexi" sozinho e link de contato no post são problemas corrigíveis', () => {
+  const fim = 'Agende uma [conversa de aderência](https://dexidigital.com.br/contato?cta=blog) com a Dexi.';
+  const problemas = checagensFixas(post(`${CORPO}\n\n${fim}`));
+  assert.deepEqual(problemas.map((p) => p.regra), ['nome_e_convite', 'nome_e_convite', 'nome_e_convite']);
+  assert.ok(problemas.every((p) => !p.grave));
+  assert.match(problemas[0].motivo, /conversa de 30 minutos/);
+  assert.match(problemas[1].motivo, /"Dexi Digital"/);
+});
+
+test('"Dexi Digital", "aderência" como vocabulário e link para o pilar não são problema', () => {
+  const corpo = `${CORPO}\n\nO paciente com maior aderência ao protocolo volta. Veja [o pilar](/recompra-clinica).\n\nEquipe Dexi Digital`;
+  assert.deepEqual(checagensFixas(post(corpo)), []);
+});
+
+test('o revisor e o redator recebem o convite novo, sem "aderência" como instrução', async () => {
+  const { CTA, POSICIONAMENTO } = await import('./regras-editoriais.ts');
+  assert.match(CTA, /conversa de 30 minutos com a Lorrayne Paraiso, CTO da Dexi Digital/);
+  assert.match(CTA, /NÃO escreva parágrafo de convite/);
+  assert.doesNotMatch(POSICIONAMENTO, /decisões comerciais de alto valor|produto da Dexi:/);
+  assert.match(montarPromptRevisor(post(), []), /COMO O POST DEVE TERMINAR: O post termina no próprio assunto/);
+});
+
 test('sobra de instrução no título é problema corrigível', () => {
   const problemas = checagensFixas(post(CORPO, 'Título de artigo de blog: O lead que sumiu'));
   assert.equal(problemas[0].regra, 'sobra_de_prompt');
@@ -50,7 +73,7 @@ test('texto em inglês é grave e reprova', () => {
 
 test('links externos: ignora o próprio site, tira pontuação final e não repete', () => {
   const conteudo = `Segundo [a Fenabrave](https://www.fenabrave.org.br/anuario.pdf), em 2025, X. Veja [o pilar](/crm-imobiliario)
-e [a Dexi](https://dexidigital.com.br/contato?cta=blog). Fonte: https://www.ibge.gov.br/pesquisa. De novo https://www.fenabrave.org.br/anuario.pdf.`;
+e [a Dexi Digital](https://dexidigital.com.br/contato). Fonte: https://www.ibge.gov.br/pesquisa. De novo https://www.fenabrave.org.br/anuario.pdf.`;
   assert.deepEqual(linksExternos(conteudo), ['https://www.fenabrave.org.br/anuario.pdf', 'https://www.ibge.gov.br/pesquisa']);
 });
 

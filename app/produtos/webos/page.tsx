@@ -1,14 +1,16 @@
 import { buildMeta } from '@/lib/seo/meta';
-import Link from 'next/link';
 import FAQItem from '@/components/ui/FAQItem';
-import TrackedCTA from '@/components/ui/TrackedCTA';
-import { WHATSAPP_DIAGNOSTIC_URL } from '@/lib/whatsapp';
+import CtaUnico, { MicrotextoCta } from '@/components/ui/CtaUnico';
+import CtaFinal from '@/components/secoes/CtaFinal';
 
 export const metadata = buildMeta({
-  title: 'WebOS | Sites, Blogs e Landing Pages',
+  title: 'WebOS: sites, blogs e landing pages',
   description:
-    'WebOS, o sistema da Dexi para sites institucionais, blogs e landing pages: design, CMS editável, SEO técnico e estrutura pronta para crescer.',
+    'WebOS, o sistema da Dexi Digital para sites institucionais, blogs e landing pages: design, CMS editável, SEO técnico e estrutura pronta para crescer.',
   path: '/produtos/webos',
+  // Fora do índice e do sitemap desde o reposicionamento: a página segue no ar
+  // para quem chega por link direto.
+  noindex: true,
   keywords: ['sites institucionais', 'blogs corporativos', 'landing pages', 'CMS', 'SEO técnico', 'presença digital', 'Dexi Digital'],
 });
 
@@ -126,7 +128,7 @@ const faqs = [
   },
   {
     question: 'O WebOS inclui blog?',
-    answer: 'Sim. O produto já considera a importância do blog como ativo de conteúdo, autoridade e SEO.',
+    answer: 'Sim. O produto já considera a importância do blog para conteúdo, autoridade e SEO.',
   },
   {
     question: 'O WebOS já nasce preparado para SEO?',
@@ -141,8 +143,8 @@ const faqs = [
     answer: 'Não. Ele é ideal para institucional, blog, páginas de serviço, páginas de campanha e outras extensões da presença digital.',
   },
   {
-    question: 'A Dexi também faz a manutenção e evolução?',
-    answer: 'Sim. O WebOS pode ser o ponto de partida para uma evolução contínua da sua operação digital com a Dexi.',
+    question: 'A Dexi Digital também faz a manutenção e evolução?',
+    answer: 'Sim. O WebOS pode ser o ponto de partida para uma evolução contínua da sua operação digital com a Dexi Digital.',
   },
   {
     question: 'Como o WebOS se relaciona com o Fykos?',
@@ -157,7 +159,7 @@ export default function WebOSPage() {
       <section className="section-hero-premium py-24 md:py-32 border-b border-[var(--border-subtle)]">
         <div className="container">
           <div className="max-w-4xl mx-auto text-center">
-            <p className="text-overline mb-4 animate-fade-in-up-subtle">Produto Dexi</p>
+            <p className="text-overline mb-4 animate-fade-in-up-subtle">Produto da Dexi Digital</p>
             <h1 className="text-display-xl md:text-display-2xl text-[var(--text-primary)] mb-6 animate-fade-in-up delay-75">
               WebOS: a base web para lançar, crescer e{' '}
               <span className="text-display-gradient">evoluir sua presença digital</span>
@@ -165,17 +167,9 @@ export default function WebOSPage() {
             <p className="text-lead max-w-3xl mx-auto mb-8 animate-fade-in-up delay-100">
               Sites institucionais, blogs e landing pages com design de alto padrão, estrutura editável e tecnologia pronta para acompanhar o crescimento do seu negócio.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up delay-150">
-              <TrackedCTA
-                type="aderencia"
-                location="webos-hero"
-                variant="primary"
-                text="Avaliar aderência da minha operação"
-                className="btn-lg"
-              />
-              <Link href="/contato" className="btn btn-outline btn-lg">
-                Falar com a Dexi
-              </Link>
+            <div className="flex flex-col items-center animate-fade-in-up delay-150">
+              <CtaUnico local="hero" seg="geral" />
+              <MicrotextoCta className="mt-4 text-[var(--text-secondary)]" />
             </div>
             <p className="text-body-sm text-[var(--text-tertiary)] mt-6 animate-fade-in-up delay-200">
               Lançamento mais rápido, CMS simples e base pronta para novas páginas, conteúdo e campanhas.
@@ -193,7 +187,7 @@ export default function WebOSPage() {
             </div>
             <div className="prose prose-lg max-w-none">
               <p className="text-lead text-[var(--text-secondary)] mb-6">
-                O WebOS é o sistema da Dexi para construir e evoluir a presença digital da sua empresa com mais velocidade, consistência e capacidade de expansão.
+                O WebOS é o sistema da Dexi Digital para construir e evoluir a presença digital da sua empresa com mais velocidade, consistência e capacidade de expansão.
               </p>
               <p className="text-body-lg text-[var(--text-secondary)] mb-6">
                 Em vez de tratar o site como uma peça isolada, o WebOS organiza sua operação web como uma base viva: institucional, blog, páginas de campanha, conteúdo e experiência digital trabalhando juntos.
@@ -346,12 +340,12 @@ export default function WebOSPage() {
         </div>
       </section>
 
-      {/* Como a Dexi entrega */}
+      {/* Como a Dexi Digital entrega */}
       <section className="section-lg section-gradient">
         <div className="container">
           <div className="max-w-4xl mx-auto">
             <div className="section-header text-center mb-12">
-              <h2 className="text-h2 mb-4">Como a Dexi entrega</h2>
+              <h2 className="text-h2 mb-4">Como a Dexi Digital entrega</h2>
               <p className="text-lead text-[var(--text-secondary)]">Processo enxuto, com entregas claras em cada etapa</p>
             </div>
             <div className="space-y-6">
@@ -375,28 +369,6 @@ export default function WebOSPage() {
         </div>
       </section>
 
-      {/* CTA Final */}
-      <section className="section-cta-premium text-white">
-        <div className="container">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-display-lg text-white mb-5">
-              Sua empresa não precisa de só mais um site. Precisa de uma base web pronta para crescer.
-            </h2>
-            <p className="text-lg text-white/70 mb-10">
-              Com o WebOS, a Dexi entrega um projeto mais rápido, mais bem resolvido e mais preparado para acompanhar marketing, conteúdo e expansão digital.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href={WHATSAPP_DIAGNOSTIC_URL} target="_blank" rel="noopener noreferrer" className="btn bg-white text-[var(--color-primary-700)] hover:bg-white/90">
-                Quero apresentar meu projeto
-              </a>
-              <Link href="/contato" className="btn border-2 border-white/30 text-white hover:border-white/60 hover:bg-white/10">
-                Falar com um especialista
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="section bg-[var(--bg-surface)]">
         <div className="container">
@@ -412,7 +384,12 @@ export default function WebOSPage() {
           </div>
         </div>
       </section>
+
+      <CtaFinal
+        titulo="Descubra onde a IA vende na sua empresa."
+        texto="Você conta como vende hoje. Nós apontamos onde a IA pode chegar mais perto da venda e dizemos com clareza se não fizer sentido."
+        seg="geral"
+      />
     </main>
   );
 }
-

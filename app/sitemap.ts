@@ -8,8 +8,7 @@ import { GLOSSARIO_TERMS } from '@/lib/seo/glossario';
 import { INTEGRACOES } from '@/lib/seo/integracoes';
 import { getAllArticles } from '@/lib/blog-data';
 import { getPublishedDbPosts } from '@/lib/blog-db';
-import { getRecentNews } from '@/lib/news-db';
-import { PILLARS } from '@/lib/pillars';
+import { PILLARS, temaForaDoIndice } from '@/lib/pillars';
 import { ultimaEdicao, maisRecente } from '@/lib/datas-paginas';
 
 export const dynamic = 'force-dynamic';
@@ -98,7 +97,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url(`/integracoes/${i.slug}`, ['app/integracoes', 'lib/seo/integracoes.ts'], 'monthly', 0.75),
   );
 
-  const produtos = [url('/produtos/webos', ['app/produtos/webos'], 'monthly', 0.9)];
+  // /produtos/webos e /noticias estão com noindex desde o reposicionamento de
+  // dez/2026: continuam no ar, fora do sitemap.
 
   const institucionais = [
     url('/sobre', ['app/sobre'], 'monthly', 0.6),
@@ -108,12 +108,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Pilares listam os posts do próprio cluster: o post mais novo também conta.
-  // Pilar sem post está com noindex (só tem o "volte em breve") e fica de fora.
+  // Fica de fora o pilar com noindex: o que não tem post (só o "volte em breve")
+  // e as páginas finas de lib/pillars.ts enquanto tiverem menos de 3 artigos.
   const pilares = PILLARS.map((pilar) => ({
     pilar,
     doPilar: posts.filter((p) => p.pillarLink === `/${pilar.slug}`),
   }))
-    .filter(({ doPilar }) => doPilar.length > 0)
+    .filter(({ pilar, doPilar }) => !temaForaDoIndice(pilar, doPilar.length))
     .map(({ pilar, doPilar }) =>
       url(
         `/${pilar.slug}`,
@@ -140,10 +141,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  const noticias = [
-    url('/noticias', ['app/noticias'], 'daily', 0.6, getRecentNews()[0]?.publishedAt),
-  ];
-
   return [
     ...principais,
     ...indices,
@@ -156,10 +153,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...guias,
     ...glossario,
     ...integracoes,
-    ...produtos,
     ...institucionais,
     ...pilares,
     ...blog,
-    ...noticias,
   ];
 }

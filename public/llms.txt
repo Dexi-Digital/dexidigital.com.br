@@ -1,45 +1,52 @@
 # Dexi Digital
 
-> A Dexi Digital desenvolve tecnologia para decisões comerciais de alto valor: sistemas que transformam dados da operação em prioridades e ações comerciais. Criadora do Fykos, Agentic Revenue Platform com duas frentes: Agentic Commerce e Revenue OS.
+> IA só vale se terminar em venda. A gente descobre onde, e implementa. A Dexi Digital decide com você onde a IA chega mais perto da venda na sua operação e implementa com as ferramentas que você já usa.
 
-A Dexi identifica oportunidades relevantes nos dados da operação, orquestra a próxima ação com regras de negócio e executa processos com supervisão e rastreabilidade, para que a receita que já está na base vire previsibilidade de venda. Atua principalmente com grupos automotivos, além de construtoras e incorporadoras (gestão de carteira para quem financia com recursos próprios: cobrança periódica com o código de barras tirado do sistema da empresa e encaminhamento para renegociação humana) e clínicas no Brasil.
+A Dexi Digital é uma empresa de Uberlândia, em Minas Gerais, de consultoria e implementação de IA. Começa pela decisão de onde a IA chega mais perto da venda na operação, implementa com as ferramentas que a empresa já usa e presta contas em resultado, não em mensagem enviada. Quem conduz é a Lorrayne Paraiso, co-fundadora e CTO. A promessa vale para qualquer operação de venda; há páginas próprias para concessionárias, construtoras e incorporadoras e clínicas.
 
-## Produto
+## Por onde começar
 
-- [O Fykos](https://dexidigital.com.br/o-fykos): Agentic Revenue Platform da Dexi: Agentic Commerce (ser encontrado e acionado por agentes de IA) e Revenue OS (inteligência e execução comercial)
-- [Fykos Agentic Commerce](https://fykos.com.br/agentic-commerce/): programa Founding Partners e diagnóstico de prontidão para agentes de IA
-- [Metodologia](https://dexidigital.com.br/metodologia): como a Dexi implementa e opera o Fykos
-- [WebOS](https://dexidigital.com.br/produtos/webos): produto de infraestrutura web da Dexi
+- [Contato](https://dexidigital.com.br/contato): conversa de 30 minutos com a Lorrayne Paraiso, CTO da Dexi Digital, para descobrir onde a IA vende na sua empresa. Sem compromisso
+- [Como trabalhamos](https://dexidigital.com.br/metodologia): as etapas da Dexi Digital, da decisão de onde a IA vale até a implementação sobre os sistemas que a empresa já usa
 
-## Serviços
+## Por segmento
 
-- [Inteligência de Dados](https://dexidigital.com.br/servicos/inteligencia-de-dados)
-- [Software Sob Medida](https://dexidigital.com.br/servicos/software-sob-medida)
+- [Concessionárias](https://dexidigital.com.br/automotivo): do primeiro contato à visita na loja e à venda
+- [Construtoras e incorporadoras](https://dexidigital.com.br/construtoras): do lançamento à carteira em dia
+- [Clínicas](https://dexidigital.com.br/clinicas): da primeira conversa ao retorno do paciente
 
-## Setores atendidos
-
-- [Automotivo](https://dexidigital.com.br/automotivo): concessionárias e grupos automotivos
-- [Clínicas](https://dexidigital.com.br/clinicas): clínicas de procedimentos (soroterapia, injetáveis, estética avançada)
-- [Construtoras e Incorporadoras](https://dexidigital.com.br/construtoras)
-
-## Guias e soluções
-
-- [Soluções](https://dexidigital.com.br/solucoes): gestão de leads para concessionárias, comparativos com robô de atendimento e com CRM, WhatsApp Business e metodologia
-- [Setores automotivos](https://dexidigital.com.br/setores): como o Fykos atua por perfil de fábrica e de grupo automotivo
-- [Guias](https://dexidigital.com.br/guias): transformação digital na concessionária, IA na venda de veículos e como escolher o CRM
+Atua em outro segmento? A mesma conversa de 30 minutos serve para decidir o seu caso.
 
 ## Prova e conteúdo
 
 - [Cases](https://dexidigital.com.br/cases): resultados documentados de clientes
-- [Blog](https://dexidigital.com.br/blog): artigos para quem gere a operação comercial de grupos automotivos, incorporadoras e clínicas
-- [Notícias](https://dexidigital.com.br/noticias): curadoria diária de notícias de tecnologia e IA
+- [Blog](https://dexidigital.com.br/blog): artigos para quem vende alto ticket com ciclo longo (concessionárias, clínicas e incorporadoras), sobre o que acontece entre o contato entrar e a venda fechar
+
+## O que a Dexi Digital implementa
+
+Depois de decidir onde a IA vale, a Dexi Digital implementa com o Fykos, com software sob medida ou organizando os dados da operação.
+
+- [O que a Dexi Digital implementa](https://dexidigital.com.br/servicos)
+- [Dados organizados para decidir](https://dexidigital.com.br/servicos/inteligencia-de-dados)
+- [Software sob medida com IA](https://dexidigital.com.br/servicos/software-sob-medida)
+
+## Produto da Dexi Digital
+
+- [Fykos](https://dexidigital.com.br/o-fykos): produto desenvolvido pela Dexi Digital e uma das ferramentas que ela implementa depois de decidir onde a IA vale. Identifica oportunidades nos sistemas que a empresa já usa e executa a próxima ação comercial com regras e supervisão humana
+- [Fykos Agentic Commerce](https://fykos.com.br/agentic-commerce/): programa Founding Partners e diagnóstico de prontidão para agentes de IA
+
+## Guias e soluções para concessionárias
+
+- [Soluções](https://dexidigital.com.br/solucoes): gestão de leads para concessionárias, comparativos com robô de atendimento e com CRM e WhatsApp Business
+- [Setores automotivos](https://dexidigital.com.br/setores): páginas por perfil de fábrica e de grupo automotivo
+- [Guias](https://dexidigital.com.br/guias): transformação digital na concessionária, IA na venda de veículos e como escolher o CRM
 
 ## Glossário
 
 Definições curtas, uma página por termo: o formato mais direto para responder "o que é X" no contexto de operação comercial com IA.
 
 - [Glossário de IA aplicada ao automotivo](https://dexidigital.com.br/glossario-ia-automotiva)
-- [O que é o Fykos](https://dexidigital.com.br/glossario-ia-automotiva/fykos): o produto de inteligência e execução comercial da Dexi
+- [O que é o Fykos](https://dexidigital.com.br/glossario-ia-automotiva/fykos): o produto da Dexi Digital
 - [O que é execução autônoma de IA](https://dexidigital.com.br/glossario-ia-automotiva/execucao-autonoma-ia)
 - [O que é Shadow CRM](https://dexidigital.com.br/glossario-ia-automotiva/shadow-crm): quando a operação real acontece fora do CRM oficial
 - [O que é DMS](https://dexidigital.com.br/glossario-ia-automotiva/dms-automotivo): Dealer Management System, o sistema de gestão da concessionária
@@ -48,5 +55,5 @@ Definições curtas, uma página por termo: o formato mais direto para responder
 
 ## Institucional
 
-- [Sobre](https://dexidigital.com.br/sobre): fundadores e histórico da empresa
-- [Contato](https://dexidigital.com.br/contato): conversa de aderência
+- [Sobre](https://dexidigital.com.br/sobre): a empresa, a Lorrayne Paraiso e a equipe
+- [Perguntas frequentes](https://dexidigital.com.br/faq): como a Dexi Digital decide onde a IA vale, implementa e presta contas em resultado

@@ -2,51 +2,81 @@ import { buildMeta } from '@/lib/seo/meta';
 import Link from 'next/link';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { getHowToSchema } from '@/lib/structured-data';
-import TrackedCTA from '@/components/ui/TrackedCTA';
+import CtaFinal from '@/components/secoes/CtaFinal';
 import { ConteudosRelacionados } from '@/components/seo/ConteudosRelacionados';
 
-export const metadata = buildMeta({
-  title: 'Metodologia Dexi | Processo Consultivo de IA e Dados',
-  description:
-    'Metodologia em 5 etapas para levar IA e inteligência de dados à operação comercial, sobre os sistemas existentes, com governança e revisão técnica humana.',
-  path: '/metodologia',
-});
+const DESCRICAO =
+  'As 5 etapas da Dexi Digital: decidir onde a IA vale, mapear os fluxos, adaptar, ativar com supervisão e evoluir, sempre sobre os sistemas que você já usa.';
+
+export const metadata = {
+  ...buildMeta({
+    title: 'Como a Dexi Digital decide e implementa IA',
+    description: DESCRICAO,
+    path: '/metodologia',
+  }),
+  // O helper não repete a marca quando o título já a traz; o título final
+  // desta página termina com a marca mesmo assim (57 caracteres).
+  title: { absolute: 'Como a Dexi Digital decide e implementa IA | Dexi Digital' },
+};
+
+const LINK_TEXTO = 'text-sm font-semibold text-[var(--text-link)] hover:underline';
+
+const principios = [
+  {
+    titulo: 'Decisão antes da ferramenta',
+    texto:
+      'Primeiro decidimos com você onde a IA chega mais perto da venda na sua operação. Só depois escolhemos a ferramenta, e a mesma equipe que decide implementa.',
+    icone: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+  },
+  {
+    titulo: 'Resultado em venda, não em mensagem enviada',
+    texto:
+      'Medimos em visita, agendamento e venda, não em mensagem enviada. Definimos com você a métrica de sucesso, com período e critério de atribuição, e acompanhamos ao longo do projeto.',
+    icone: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
+  },
+  {
+    titulo: 'Supervisão humana e registro de cada etapa',
+    texto:
+      'A IA executa dentro de regras definidas, e uma pessoa especializada acompanha e decide nas exceções. Segurança não é um acessório, é a base: cada etapa fica registrada, para que cada decisão da IA seja rastreável e possa ser revista.',
+    icone: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+  },
+];
 
 const steps = [
   {
     number: '01',
-    title: 'Imersão & Análise Detalhada',
+    title: 'Decidimos onde',
     fase: 'Início',
-    description: 'Mapeamos gargalos operacionais e onde estão as oportunidades com maior potencial de receita e previsibilidade de venda.',
+    description: 'Mapeamos os gargalos da operação e decidimos com você onde a IA chega mais perto da venda.',
     deliverables: ['Blueprint de Processos Críticos', 'Matriz de Priorização "Quick Wins"'],
   },
   {
     number: '02',
-    title: 'Mapeamento de Fluxos Críticos',
+    title: 'Mapeamos os fluxos',
     fase: 'Desenho',
-    description: 'Quando o projeto pede, desenho da integração entre o Fykos e os sistemas da operação (DMS, CRM, ERP), com as fontes que a empresa autorizar.',
-    deliverables: ['Inventário de Ativos de Dados', 'Relatório de Higiene e Qualidade de Dados', 'Mapa de Arquitetura de Integração', 'Protocolo de Governança e Ética de Dados'],
+    description: 'Desenhamos como a solução se conecta aos sistemas que a operação já usa. Quando o projeto pede, a Dexi Digital conecta os sistemas, com as fontes que a empresa autorizar.',
+    deliverables: ['Inventário de Dados', 'Relatório de Higiene e Qualidade de Dados', 'Mapa de Arquitetura de Integração', 'Protocolo de Governança e Ética de Dados'],
   },
   {
     number: '03',
-    title: 'Engenharia de Adaptação (Custom)',
+    title: 'Adaptamos à sua operação',
     fase: 'Adaptação',
-    description: 'Nossa expertise sênior entra para customizar o core do Fykos, garantindo que a tecnologia se molde ao seu DNA corporativo.',
-    deliverables: ['Documento de Arquitetura Proprietária', 'Especificação Técnica de Integração Legada', 'Matriz de Riscos e Requisitos de Infra', 'Plano de Segurança e Soberania Digital'],
+    description: 'Adaptamos a tecnologia ao jeito que a sua empresa vende, em vez de pedir que a operação se adapte à ferramenta.',
+    deliverables: ['Documento de Arquitetura Proprietária', 'Especificação Técnica de Integração Legada', 'Matriz de Riscos e Requisitos de Infra', 'Plano de segurança e privacidade'],
   },
   {
     number: '04',
-    title: 'Orquestração & Deploy Enterprise',
+    title: 'Ativamos com supervisão',
     fase: 'Ativação assistida',
-    description: 'Ativação controlada da IA com camadas de segurança, garantindo uma transição fluida para a execução com regras definidas e supervisão humana.',
+    description: 'Ativação controlada da IA, com camadas de segurança, regras definidas e supervisão humana.',
     deliverables: ['Operação Assistida (Pilot Deployment)', 'Dashboards de Monitoramento de Performance', 'Manual de Governança "Human-in-the-loop"'],
   },
   {
     number: '05',
-    title: 'Evolução de Ativos & Escala',
+    title: 'Evoluímos com o resultado',
     fase: 'Contínuo',
-    description: 'Manutenção do ciclo de aprendizado. O software não é estático; ele valoriza como um ativo conforme o raciocínio da IA evolui.',
-    deliverables: ['Ecossistema de IA em Produção', 'Roadmap de Evolução e Novas Funcionalidades', 'Sustentação e acompanhamento de performance'],
+    description: 'Acompanhamos o resultado e ajustamos. O software não é estático: ele melhora conforme a operação aprende.',
+    deliverables: ['IA em produção', 'Roadmap de Evolução e Novas Funcionalidades', 'Sustentação e acompanhamento de performance'],
   },
 ];
 
@@ -55,9 +85,8 @@ export default function MetodologiaPage() {
   // que nao esta visivel na pagina e violacao de diretriz, e schema mantido a
   // mao sai de sincronia na primeira vez que alguem edita o array.
   const howToSchema = getHowToSchema({
-    nome: 'Processo Dexi: framework de ativação de IA em 5 etapas',
-    descricao:
-      'Metodologia consultiva da Dexi Digital para implementar IA e inteligência de dados sobre os sistemas que a operação já usa, com governança e revisão técnica humana.',
+    nome: 'Como a Dexi Digital decide e implementa IA em 5 etapas',
+    descricao: DESCRICAO,
     url: 'https://dexidigital.com.br/metodologia',
     etapas: steps.map((step) => ({
       nome: step.title,
@@ -73,57 +102,41 @@ export default function MetodologiaPage() {
       />
       <BreadcrumbSchema
         trilha={[
-          { nome: 'Metodologia', url: '/metodologia' },
+          { nome: 'Como trabalhamos', url: '/metodologia' },
         ]}
       />
       {/* Hero */}
       <section className="section-hero-premium py-24 md:py-32 border-b border-[var(--border-subtle)]">
         <div className="container">
           <div className="max-w-4xl mx-auto text-center">
-            <p className="text-overline mb-4 animate-fade-in-up-subtle">Framework de Ativação de IA (Fykos)</p>
+            <p className="text-overline mb-4 animate-fade-in-up-subtle">Como trabalhamos</p>
             <h1 className="text-display-xl md:text-display-2xl text-[var(--text-primary)] mb-6 animate-fade-in-up delay-75">
-              Metodologia consultiva para{' '}
-              <span className="text-display-gradient">resultados reais</span>
+              Como a gente decide onde a IA vale,{' '}
+              <span className="text-display-gradient">e implementa.</span>
             </h1>
             <p className="text-lead max-w-2xl mx-auto animate-fade-in-up delay-100">
-              Protocolo de engenharia em 5 estágios para transformar dados da operação em prioridades e ações comerciais, com governança e revisão técnica humana.
+              Cinco etapas, da decisão ao resultado, sobre os sistemas que você já usa.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Differentiators */}
-      <section className="section bg-[var(--bg-surface)]">
+      {/* Três princípios */}
+      <section className="section bg-[var(--bg-surface)]" aria-label="Princípios">
         <div className="container">
           <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-3 gap-6">
-              <div className="card card-feature p-8 text-center group">
-                <div className="w-14 h-14 rounded-xl bg-[var(--color-primary-100)] dark:bg-[var(--color-primary-900)]/30 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
-                  <svg className="w-7 h-7 text-[var(--color-primary-600)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
+              {principios.map((principio) => (
+                <div key={principio.titulo} className="card card-feature p-8 text-center group">
+                  <div className="w-14 h-14 rounded-xl bg-[var(--color-primary-100)] dark:bg-[var(--color-primary-900)]/30 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
+                    <svg className="w-7 h-7 text-[var(--color-primary-600)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={principio.icone} />
+                    </svg>
+                  </div>
+                  <h2 className="text-h5 mb-3">{principio.titulo}</h2>
+                  <p className="text-body-sm text-[var(--text-secondary)]">{principio.texto}</p>
                 </div>
-                <h3 className="text-h5 mb-3">Supervisão de Engenharia (Human-in-the-loop)</h3>
-                <p className="text-body-sm text-[var(--text-secondary)]">A IA orquestra a execução, e engenheiros sêniores acompanham a integridade técnica. A velocidade da IA com o discernimento humano nas exceções, para reduzir riscos e erros críticos.</p>
-              </div>
-              <div className="card card-feature p-8 text-center group">
-                <div className="w-14 h-14 rounded-xl bg-[var(--color-primary-100)] dark:bg-[var(--color-primary-900)]/30 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
-                  <svg className="w-7 h-7 text-[var(--color-primary-600)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                  </svg>
-                </div>
-                <h3 className="text-h5 mb-3">Engenharia de Valor &amp; Impacto no EBITDA</h3>
-                <p className="text-body-sm text-[var(--text-secondary)]">Partimos do valor financeiro. Mapeamos onde existe receita a ser gerada, economia de custos e ganho de liquidez operacional, transformando a tecnologia de uma despesa em um ativo financeiro mensurável.</p>
-              </div>
-              <div className="card card-feature p-8 text-center group">
-                <div className="w-14 h-14 rounded-xl bg-[var(--color-primary-100)] dark:bg-[var(--color-primary-900)]/30 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
-                  <svg className="w-7 h-7 text-[var(--color-primary-600)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                  </svg>
-                </div>
-                <h3 className="text-h5 mb-3">Soberania Digital &amp; Compliance Enterprise</h3>
-                <p className="text-body-sm text-[var(--text-secondary)]">Segurança não é um acessório, é a base. Construímos sistemas de IA com trilhas de auditoria, para que cada decisão da IA seja rastreável e possa ser revista.</p>
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -134,14 +147,14 @@ export default function MetodologiaPage() {
         <div className="container">
           <div className="max-w-4xl mx-auto">
             <div className="section-header">
-              <h2 className="text-h2">As 5 Etapas do Framework de Ativação de IA</h2>
-              <p className="text-lead">Da imersão ao rollout, com entregas tangíveis em cada fase</p>
+              <h2 className="text-h2">As 5 etapas</h2>
+              <p className="text-lead">Da decisão ao resultado, com entregas em cada etapa.</p>
             </div>
 
             <div className="space-y-6">
               {steps.map((step, index) => (
                 // O id casa com o `url` de cada HowToStep no schema (#etapa-N).
-                // Sem ele o schema apontaria para ancora inexistente — e de
+                // Sem ele o schema apontaria para ancora inexistente, e de
                 // quebra cada etapa fica linkavel.
                 <div
                   key={step.number}
@@ -178,40 +191,26 @@ export default function MetodologiaPage() {
                 </div>
               ))}
             </div>
+
+            <div className="mt-10 flex flex-col sm:flex-row gap-4 sm:gap-8">
+              <Link href="/servicos" className={LINK_TEXTO}>
+                Ver o que a Dexi Digital implementa →
+              </Link>
+              <Link href="/cases" className={LINK_TEXTO}>
+                Ver resultados →
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       <ConteudosRelacionados caminho="/metodologia" />
 
-      {/* CTA Section */}
-      <section className="section-cta-premium text-white">
-        <div className="container">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-xs font-bold tracking-[0.15em] uppercase text-white mb-4">
-              CONVERSA DE ADERÊNCIA
-            </p>
-            <h2 className="text-display-lg text-white mb-5">
-              Pronto para ativar seu Ecossistema de IA?
-            </h2>
-            <p className="text-lg text-white/70 mb-10">
-              Uma conversa para entender sua operação, os dados disponíveis e se existe uma oportunidade concreta. Sem compromisso e sem pedir dados confidenciais de carteira nesta etapa.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <TrackedCTA
-                type="aderencia"
-                location="metodologia-cta-final"
-                variant="white"
-                text="Solicitar conversa de aderência"
-              />
-              <Link href="/cases" className="btn border-2 border-white/30 text-white hover:border-white/60 hover:bg-white/10">
-              Ver resultados →
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CtaFinal
+        titulo="Descubra onde a IA vende na sua empresa."
+        texto="Você conta como vende hoje. Nós apontamos onde a IA pode chegar mais perto da venda e dizemos com clareza se não fizer sentido."
+        seg="geral"
+      />
     </main>
   );
 }
-

@@ -6,12 +6,18 @@
  * tempo real, cross-sell automático). Reescrito só com o que
  * lib/regras-editoriais.ts afirma sobre o Fykos. `marcasAtendidas` mostra
  * características da operação, nunca segmentos que identifiquem clientes.
+ *
+ * Dez/2026 (reposicionamento): H1, título e meta falam da Dexi Digital e da
+ * venda, sem "Fykos". O produto continua citado no corpo ("Como a IA atua").
+ * São perfis de grupo: o botão é "Descobrir onde a IA vende no meu grupo".
  */
 export interface GrupoPage {
   slug: string;
   /** Uma linha para o card nas páginas índice (/guias, /setores, /solucoes). */
   resumo: string;
   nome: string;
+  /** H1 da página. Sem "Fykos". */
+  h1: string;
   metaTitle: string;
   metaDescription: string;
   keywords: string[];
@@ -19,10 +25,10 @@ export interface GrupoPage {
   desafios: { titulo: string; descricao: string }[];
   solucoes: { titulo: string; descricao: string }[];
   resultadosEsperados: string[];
-  diferencialDexi: string;
+  /** Texto da seção "Como a Dexi Digital trabalha". */
+  comoTrabalha: string;
   marcasAtendidas: string[];
   faq: { question: string; answer: string }[];
-  ctaText: string;
 }
 
 export const GRUPOS: GrupoPage[] = [
@@ -30,18 +36,19 @@ export const GRUPOS: GrupoPage[] = [
     slug: 'multi-marca',
     resumo: 'Oportunidades espalhadas entre marcas e unidades viram prioridade e ação.',
     nome: 'Grupos Multi-Marca',
-    metaTitle: 'IA para Grupos Automotivos Multi-Marca',
+    h1: 'Grupos multi-marca: IA só vale se o cliente de uma marca chega à venda em outra.',
+    metaTitle: 'IA para grupos automotivos multi-marca',
     metaDescription:
-      'Grupos automotivos multi-marca: oportunidades espalhadas entre marcas e unidades viram prioridade e ação, sem trocar o CRM, com o Fykos.',
+      'Grupos multi-marca: a Dexi Digital decide onde a IA leva o cliente de uma marca à venda em outra e implementa com os sistemas de cada loja.',
     keywords: [
       'IA grupo automotivo multi-marca',
       'tecnologia grupo concessionárias',
       'CRM multi-marca automotivo',
-      'Fykos grupo automotivo',
+      'IA para grupo automotivo',
       'inteligência comercial grupo dealer',
     ],
     answerSnippet:
-      'Num grupo multi-marca, a oportunidade fica espalhada: o cliente de uma marca pode ser o próximo comprador de outra, e o sinal está num sistema que ninguém olha. O Fykos, da Dexi Digital, trabalha sobre os dados que o grupo autoriza, aponta qual oportunidade merece atenção agora e executa a próxima ação com regras e supervisão, sem exigir que o grupo troque o CRM.',
+      'Num grupo multi-marca, a oportunidade fica espalhada: o cliente de uma marca pode ser o próximo comprador de outra, e o sinal está num sistema que ninguém olha. A Dexi Digital trabalha sobre os dados que o grupo autoriza, aponta qual oportunidade merece atenção agora e implementa a próxima ação com regras e supervisão, sobre os sistemas que cada loja já usa.',
     desafios: [
       {
         titulo: 'Silos de dados entre marcas',
@@ -63,7 +70,7 @@ export const GRUPOS: GrupoPage[] = [
       {
         titulo: 'Camada sobre os sistemas do grupo',
         descricao:
-          'O Fykos atua sobre os sistemas que cada unidade já usa. A Dexi integra as fontes que o projeto precisa e o grupo autoriza, sem exigir migração.',
+          'O Fykos atua sobre os sistemas que cada unidade já usa. Quando o projeto pede, a Dexi Digital conecta as fontes que o grupo autoriza, sem exigir migração.',
       },
       {
         titulo: 'Oportunidades com contexto',
@@ -82,14 +89,14 @@ export const GRUPOS: GrupoPage[] = [
       'Menos esforço manual para saber o que foi feito',
       'Padrão de execução sem perder o tom de cada marca',
     ],
-    diferencialDexi:
-      'Um grupo não é a soma de concessionárias. O valor está nas oportunidades que cruzam marcas e unidades, e elas só aparecem quando alguém olha os dados juntos. O Fykos faz esse trabalho sobre os sistemas existentes, com regras e supervisão.',
+    comoTrabalha:
+      'Um grupo não é a soma de concessionárias. O valor está nas oportunidades que cruzam marcas e unidades, e elas só aparecem quando alguém olha os dados juntos. A Dexi Digital começa pela decisão de onde a IA chega mais perto da venda e implementa com o Fykos, sobre os sistemas existentes, com regras e supervisão.',
     marcasAtendidas: ['Várias marcas', 'Várias unidades', 'Sistemas diferentes por loja'],
     faq: [
       {
-        question: 'A Dexi consegue trabalhar com sistemas diferentes em cada concessionária?',
+        question: 'A Dexi Digital consegue trabalhar com sistemas diferentes em cada concessionária?',
         answer:
-          'A Dexi tem capacidade de integrar o Fykos aos sistemas que o projeto precisa, inclusive quando cada unidade usa um diferente. Quais conexões entram é definido caso a caso, sem exigir migração.',
+          'Sim. Quando o projeto pede, a Dexi Digital conecta o Fykos aos sistemas de cada unidade, inclusive quando cada uma usa um diferente. Quais conexões entram é definido caso a caso, sem exigir migração.',
       },
       {
         question: 'Como é a implementação em um grupo com muitas lojas?',
@@ -97,24 +104,24 @@ export const GRUPOS: GrupoPage[] = [
           'Por fases: começa por uma unidade ou um fluxo, valida o resultado e só então expande. O prazo depende dos sistemas e dos dados envolvidos.',
       },
     ],
-    ctaText: 'Avaliar aderência para seu grupo automotivo',
   },
   {
     slug: 'grande-porte',
-    resumo: 'Volume alto de leads e base grande, com regras e registro de cada etapa.',
+    resumo: 'Volume alto de contatos e base grande, com regras e registro de cada etapa.',
     nome: 'Grupos de Grande Porte',
-    metaTitle: 'IA para Grupos Automotivos de Grande Porte',
+    h1: 'Grupos de grande porte: IA só vale se o volume de contatos vira venda.',
+    metaTitle: 'IA para grupos automotivos de grande porte',
     metaDescription:
-      'Grupos automotivos de grande porte: volume alto de leads e base grande viram prioridade e ação, com regras e registro de cada etapa.',
+      'Grupos de grande porte: a Dexi Digital decide onde a IA transforma volume de contatos em venda e implementa com os sistemas de cada unidade.',
     keywords: [
       'IA grupo automotivo grande porte',
       'tecnologia grupo concessionárias escala',
       'CRM grupo automotivo volume',
-      'Fykos escala automotiva',
+      'IA para grupo automotivo',
       'inteligência comercial grande grupo',
     ],
     answerSnippet:
-      'Em grupos de grande porte, o volume de leads e o tamanho da base escondem oportunidades que ninguém consegue acompanhar. O Fykos, da Dexi Digital, atende e qualifica quem chega, aponta quais oportunidades merecem atenção agora e executa a próxima ação com regras, supervisão e registro de cada etapa.',
+      'Em grupos de grande porte, o volume de contatos e o tamanho da base escondem oportunidades que ninguém consegue acompanhar. A Dexi Digital trabalha com o grupo para decidir onde a IA transforma esse volume em venda: atender e qualificar quem chega, apontar quais oportunidades merecem atenção agora e executar a próxima ação com regras, supervisão e registro de cada etapa.',
     desafios: [
       {
         titulo: 'Volume sem perda de qualidade',
@@ -155,14 +162,14 @@ export const GRUPOS: GrupoPage[] = [
       'Vendedor novo trabalhando com o contexto de cada contato',
       'Registro do que aconteceu em cada oportunidade',
     ],
-    diferencialDexi:
-      'Mais leads costumam significar mais fila e mais trabalho manual. O Fykos inverte isso: o volume passa por regras, priorização e execução supervisionada, e o time comercial fica com as oportunidades que pedem uma pessoa.',
+    comoTrabalha:
+      'Mais leads costumam significar mais fila e mais trabalho manual. A Dexi Digital começa pela decisão de onde a IA chega mais perto da venda e implementa com o Fykos: o volume passa por regras, priorização e execução supervisionada, e o time comercial fica com as oportunidades que pedem uma pessoa.',
     marcasAtendidas: ['Volume alto de leads', 'Várias unidades', 'Base grande de clientes'],
     faq: [
       {
         question: 'O Fykos aguenta operações com muito volume de leads?',
         answer:
-          'Foi desenhado para operações em que o volume já não cabe no acompanhamento manual. A capacidade necessária é avaliada com os números da sua operação na conversa de aderência.',
+          'Foi desenhado para operações em que o volume já não cabe no acompanhamento manual. A capacidade necessária é avaliada com os números da sua operação na conversa de 30 minutos.',
       },
       {
         question: 'Consigo acompanhar o que o Fykos fez?',
@@ -170,24 +177,24 @@ export const GRUPOS: GrupoPage[] = [
           'Sim. Cada etapa relevante fica registrada (abordagens, respostas, falhas e motivos de escalonamento), e o grupo acompanha o que aconteceu em cada oportunidade.',
       },
     ],
-    ctaText: 'Avaliar aderência para seu grupo',
   },
   {
     slug: 'premium-especializado',
-    resumo: 'Cada marca com seu padrão de atendimento e cada oportunidade de alto valor.',
+    resumo: 'Cada marca com seu padrão de atendimento e cada cliente de alto ticket.',
     nome: 'Grupos Premium Especializados',
-    metaTitle: 'IA para Grupos Automotivos Premium Especializados',
+    h1: 'Grupos premium especializados: IA só vale se o cliente de alto ticket chega à venda no padrão da marca.',
+    metaTitle: 'IA para grupos premium especializados',
     metaDescription:
-      'Grupos automotivos premium: o lead de alto ticket atendido no padrão de cada marca e a base acionada no momento certo, com o Fykos.',
+      'Grupos premium especializados: a Dexi Digital decide onde a IA atende o cliente de alto ticket no padrão de cada marca e leva à venda.',
     keywords: [
       'IA grupo automotivo premium',
       'tecnologia grupo concessionárias premium',
       'CRM grupo premium automotivo',
-      'Fykos grupo premium',
+      'IA para grupo premium',
       'inteligência artificial grupo dealer',
     ],
     answerSnippet:
-      'Em grupos premium, cada oportunidade vale muito e cada marca tem seu padrão de atendimento. O Fykos, da Dexi Digital, atende com qualificação e contexto, passa ao consultor no momento certo e aponta quais oportunidades da base merecem atenção agora, para que o lead de alto ticket que custou caro vire receita.',
+      'Em grupos premium, cada oportunidade vale muito e cada marca tem seu padrão de atendimento. A Dexi Digital trabalha com o grupo para decidir onde a IA leva o cliente de alto ticket à venda: atender com qualificação e contexto, no padrão de cada marca, passar ao consultor no momento certo e apontar quais clientes merecem atenção agora.',
     desafios: [
       {
         titulo: 'Experiência de marca premium no digital',
@@ -223,13 +230,13 @@ export const GRUPOS: GrupoPage[] = [
       },
     ],
     resultadosEsperados: [
-      'Lead premium atendido com contexto e no padrão da marca',
+      'Cliente premium atendido com contexto e no padrão da marca',
       'Oportunidades entre marcas que deixam de passar despercebidas',
       'Consultor dedicado a quem está perto de decidir',
       'Registro do que aconteceu em cada oportunidade',
     ],
-    diferencialDexi:
-      'Vender um esportivo é diferente de vender um carro de volume, e cada marca premium tem sua forma de falar com o cliente. O Fykos executa dentro das regras e do tom definidos para cada marca, e deixa com o consultor as decisões que pedem uma pessoa.',
+    comoTrabalha:
+      'Vender um esportivo é diferente de vender um carro de volume, e cada marca premium tem sua forma de falar com o cliente. A Dexi Digital começa pela decisão de onde a IA chega mais perto da venda e implementa com o Fykos, dentro das regras e do tom definidos para cada marca. As decisões que pedem uma pessoa continuam com o consultor.',
     marcasAtendidas: ['Alto ticket', 'Várias marcas premium', 'Várias unidades'],
     faq: [
       {
@@ -243,6 +250,5 @@ export const GRUPOS: GrupoPage[] = [
           'A partir dos dados que o grupo autoriza conectar, como CRM, estoque e histórico de atendimento. Quando aparece um sinal relevante, o Fykos prioriza a oportunidade e encaminha a próxima ação ao consultor certo.',
       },
     ],
-    ctaText: 'Avaliar aderência para seu grupo premium',
   },
 ];

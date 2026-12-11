@@ -1,27 +1,23 @@
 'use client';
 
-import { useState } from 'react';
-import { trackFormSubmit } from '@/lib/tracking';
-import { SEGMENTOS, TAMANHOS_OPERACAO, DESAFIOS } from '@/lib/lead-aderencia';
+import { useRef, useState } from 'react';
+import Link from 'next/link';
+import { trackFormStart, trackFormSubmit } from '@/lib/tracking';
+import { rotuloCta, ehSegmentoCta } from '@/lib/cta';
+import { digitosWhatsApp, mascaraWhatsApp, MENSAGEM_MAX } from '@/lib/lead-conversa';
 
-const CAMPOS_INICIAIS = {
-  nome: '',
-  cargo: '',
-  empresa: '',
-  email: '',
-  whatsapp: '',
-  segmento: '',
-  tamanhoOperacao: '',
-  desafio: '',
-  crm: '',
-};
+const CAMPOS_INICIAIS = { nome: '', empresa: '', whatsapp: '', mensagem: '', website: '' };
 
 const CHAVES_UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 
 const ERRO_PADRAO =
   'Não foi possível enviar agora. Tente novamente ou escreva para contato@dexidigital.com.br';
+const ERRO_WHATSAPP = 'Informe um WhatsApp com DDD, como (34) 99999-0000.';
 
-// De onde a pessoa veio: CTA clicado (?cta=), página e UTMs presentes na URL.
+const NOME_DO_FORMULARIO = 'contact_form';
+
+// De onde a pessoa veio: botão clicado (?cta=), segmento da página (?seg=),
+// endereço atual e UTMs presentes na URL.
 function rastreioDaPagina() {
   const params = new URLSearchParams(window.location.search);
   const utm: Record<string, string> = {};
@@ -29,51 +25,79 @@ function rastreioDaPagina() {
     const valor = params.get(chave);
     if (valor) utm[chave] = valor;
   }
-  return { cta: params.get('cta') ?? 'direto', pagina: window.location.href, utm };
+  const seg = params.get('seg');
+  return {
+    cta: params.get('cta') ?? 'direto',
+    segmento: ehSegmentoCta(seg) ? seg : 'geral',
+    pagina: window.location.href,
+    utm,
+  };
 }
 
 export default function ContactForm() {
   const [formData, setFormData] = useState(CAMPOS_INICIAIS);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [erroWhatsApp, setErroWhatsApp] = useState('');
+  const iniciou = useRef(false);
+  const campoWhatsApp = useRef<HTMLInputElement | null>(null);
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const aoFocar = () => {
+    if (iniciou.current) return;
+    iniciou.current = true;
+    trackFormStart(NOME_DO_FORMULARIO);
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    if (name === 'whatsapp') {
+      setFormData({ ...formData, whatsapp: mascaraWhatsApp(value) });
+      if (erroWhatsApp) setErroWhatsApp('');
+      return;
+    }
+    setFormData({ ...formData, [name]: value });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus('loading');
     setErrorMessage('');
 
+    // WhatsApp inválido: o erro aparece junto ao campo e nada do que foi digitado some.
+    if (!digitosWhatsApp(formData.whatsapp)) {
+      setErroWhatsApp(ERRO_WHATSAPP);
+      setStatus('idle');
+      campoWhatsApp.current?.focus();
+      return;
+    }
+
+    setStatus('loading');
     const eventId = crypto.randomUUID();
 
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...formData, origem: 'dexi', ...rastreioDaPagina(), eventId }),
       });
 
       if (!response.ok) {
         const corpo = await response.json().catch(() => null);
-        throw new Error(typeof corpo?.error === 'string' ? corpo.error : ERRO_PADRAO);
+        if (response.status === 400 && corpo?.campo === 'whatsapp') {
+          setErroWhatsApp(typeof corpo.error === 'string' ? corpo.error : ERRO_WHATSAPP);
+          setStatus('idle');
+          campoWhatsApp.current?.focus();
+          return;
+        }
+        throw new Error(response.status === 400 && typeof corpo?.error === 'string' ? corpo.error : ERRO_PADRAO);
       }
 
       setStatus('success');
-      trackFormSubmit('contact_form', true, eventId);
+      trackFormSubmit(NOME_DO_FORMULARIO, true, eventId);
       setFormData(CAMPOS_INICIAIS);
     } catch (error) {
       setStatus('error');
       setErrorMessage(error instanceof Error && error.message ? error.message : ERRO_PADRAO);
-      trackFormSubmit('contact_form', false);
+      trackFormSubmit(NOME_DO_FORMULARIO, false);
     }
   };
 
@@ -85,178 +109,108 @@ export default function ContactForm() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="text-h3 mb-2">Solicitação recebida</h3>
-        <p className="text-body-sm text-[var(--text-secondary)] mb-6">
-          Vamos analisar as informações e entrar em contato para agendar a conversa de aderência.
+        <p className="text-h4 mb-2">Recebido.</p>
+        <p className="text-body-sm text-[var(--text-secondary)]">
+          A Lorrayne vai falar com você pelo WhatsApp para combinar o horário da conversa de 30 minutos.
         </p>
-        <button onClick={() => setStatus('idle')} className="btn btn-ghost">
-          Enviar outra solicitação
-        </button>
       </div>
     );
   }
 
-  const inputClasses = "w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-500)] focus:border-transparent transition-base";
-  const labelClasses = "block text-sm font-medium text-[var(--text-primary)] mb-1.5";
-  const obrigatorio = <span className="text-[var(--color-error-500)]">*</span>;
-  const opcional = <span className="font-normal text-[var(--text-tertiary)]">(opcional)</span>;
+  const inputClasses =
+    'w-full px-4 py-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-primary)] text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-500)] focus:border-transparent transition-base';
+  const labelClasses = 'block text-sm font-medium text-[var(--text-primary)] mb-1.5';
+  const opcional = <span className="font-normal text-[var(--text-secondary)]">(opcional)</span>;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="nome" className={labelClasses}>
-            Nome {obrigatorio}
-          </label>
-          <input
-            type="text"
-            id="nome"
-            name="nome"
-            required
-            autoComplete="name"
-            value={formData.nome}
-            onChange={handleChange}
-            className={inputClasses}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="cargo" className={labelClasses}>
-            Cargo {obrigatorio}
-          </label>
-          <input
-            type="text"
-            id="cargo"
-            name="cargo"
-            required
-            autoComplete="organization-title"
-            value={formData.cargo}
-            onChange={handleChange}
-            className={inputClasses}
-            placeholder="Ex.: Diretor comercial"
-          />
-        </div>
+    <form onSubmit={handleSubmit} onFocus={aoFocar} className="space-y-5" noValidate={false}>
+      <div>
+        <label htmlFor="nome" className={labelClasses}>
+          Nome
+        </label>
+        <input
+          type="text"
+          id="nome"
+          name="nome"
+          required
+          maxLength={100}
+          autoComplete="name"
+          value={formData.nome}
+          onChange={handleChange}
+          className={inputClasses}
+        />
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="empresa" className={labelClasses}>
-            Empresa {obrigatorio}
-          </label>
-          <input
-            type="text"
-            id="empresa"
-            name="empresa"
-            required
-            autoComplete="organization"
-            value={formData.empresa}
-            onChange={handleChange}
-            className={inputClasses}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="email" className={labelClasses}>
-            E-mail corporativo {obrigatorio}
-          </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            required
-            autoComplete="email"
-            value={formData.email}
-            onChange={handleChange}
-            className={inputClasses}
-          />
-        </div>
+      <div>
+        <label htmlFor="empresa" className={labelClasses}>
+          Empresa
+        </label>
+        <input
+          type="text"
+          id="empresa"
+          name="empresa"
+          required
+          maxLength={200}
+          autoComplete="organization"
+          value={formData.empresa}
+          onChange={handleChange}
+          className={inputClasses}
+        />
       </div>
 
       <div>
         <label htmlFor="whatsapp" className={labelClasses}>
-          WhatsApp {opcional}
+          WhatsApp
         </label>
         <input
+          ref={campoWhatsApp}
           type="tel"
+          inputMode="tel"
           id="whatsapp"
           name="whatsapp"
+          required
           autoComplete="tel"
           value={formData.whatsapp}
           onChange={handleChange}
           className={inputClasses}
           placeholder="(00) 00000-0000"
+          aria-invalid={erroWhatsApp ? true : undefined}
+          aria-describedby={erroWhatsApp ? 'whatsapp-erro' : undefined}
+        />
+        {erroWhatsApp && (
+          <p id="whatsapp-erro" role="alert" className="mt-1.5 text-sm text-[var(--color-error-600)]">
+            {erroWhatsApp}
+          </p>
+        )}
+      </div>
+
+      <div>
+        <label htmlFor="mensagem" className={labelClasses}>
+          Em uma frase, como você vende hoje? {opcional}
+        </label>
+        <textarea
+          id="mensagem"
+          name="mensagem"
+          rows={3}
+          maxLength={MENSAGEM_MAX}
+          value={formData.mensagem}
+          onChange={handleChange}
+          className={inputClasses}
+          placeholder="Ex.: vendemos carros seminovos pelo WhatsApp e pela loja."
         />
       </div>
 
-      <div>
-        <label htmlFor="segmento" className={labelClasses}>
-          Segmento {obrigatorio}
-        </label>
-        <select
-          id="segmento"
-          name="segmento"
-          required
-          value={formData.segmento}
-          onChange={handleChange}
-          className={inputClasses}
-        >
-          <option value="">Selecione</option>
-          {SEGMENTOS.map((o) => (
-            <option key={o.value} value={o.value}>{o.label}</option>
-          ))}
-        </select>
-      </div>
-
-      <div>
-        <label htmlFor="tamanhoOperacao" className={labelClasses}>
-          Tamanho da operação {obrigatorio}
-        </label>
-        <select
-          id="tamanhoOperacao"
-          name="tamanhoOperacao"
-          required
-          value={formData.tamanhoOperacao}
-          onChange={handleChange}
-          className={inputClasses}
-        >
-          <option value="">Volume aproximado de oportunidades</option>
-          {TAMANHOS_OPERACAO.map((o) => (
-            <option key={o.value} value={o.value}>{o.label}</option>
-          ))}
-        </select>
-      </div>
-
-      <div>
-        <label htmlFor="desafio" className={labelClasses}>
-          Desafio mais relevante {obrigatorio}
-        </label>
-        <select
-          id="desafio"
-          name="desafio"
-          required
-          value={formData.desafio}
-          onChange={handleChange}
-          className={inputClasses}
-        >
-          <option value="">Selecione</option>
-          {DESAFIOS.map((o) => (
-            <option key={o.value} value={o.value}>{o.label}</option>
-          ))}
-        </select>
-      </div>
-
-      <div>
-        <label htmlFor="crm" className={labelClasses}>
-          CRM atual {opcional}
-        </label>
+      {/* Campo-isca contra robôs: fora da tela, do teclado e do leitor de tela. */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Não preencha este campo</label>
         <input
           type="text"
-          id="crm"
-          name="crm"
-          value={formData.crm}
+          id="website"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={formData.website}
           onChange={handleChange}
-          className={inputClasses}
-          placeholder="Ex.: Syonet, Salesforce, RD Station"
         />
       </div>
 
@@ -266,26 +220,16 @@ export default function ContactForm() {
         </div>
       )}
 
-      <button
-        type="submit"
-        disabled={status === 'loading'}
-        className="btn btn-primary w-full justify-center py-4"
-      >
-        {status === 'loading' ? (
-          <>
-            <svg className="animate-spin -ml-1 mr-2 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
-              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-            </svg>
-            Enviando...
-          </>
-        ) : (
-          'Solicitar conversa de aderência'
-        )}
+      <button type="submit" disabled={status === 'loading'} className="btn btn-lg btn-money w-full justify-center text-center whitespace-normal leading-snug">
+        {status === 'loading' ? 'Enviando...' : rotuloCta('geral')}
       </button>
 
-      <p className="text-xs text-[var(--text-tertiary)] text-center">
-        Nesta etapa não pedimos dados confidenciais de carteira.
+      <p className="text-xs text-[var(--text-secondary)] text-center">
+        Ao enviar, você concorda com a{' '}
+        <Link href="/politica-de-privacidade-fykos" className="underline hover:text-[var(--text-primary)]">
+          Política de Privacidade
+        </Link>
+        . Não pedimos dados confidenciais nesta etapa.
       </p>
     </form>
   );

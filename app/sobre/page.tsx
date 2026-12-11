@@ -1,210 +1,139 @@
+import Image from 'next/image';
 import { buildMeta } from '@/lib/seo/meta';
-import Link from 'next/link';
-import TrackedCTA from '@/components/ui/TrackedCTA';
+import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
+import HeroPagina from '@/components/secoes/HeroPagina';
+import CtaFinal from '@/components/secoes/CtaFinal';
+import { LORRAYNE } from '@/lib/pessoas';
 
 export const metadata = buildMeta({
-  title: 'Quem somos | Tecnologia para decisões comerciais',
+  title: 'Sobre a empresa e a Lorrayne Paraiso',
   description:
-    'A Dexi Digital transforma dados da operação em prioridades e ações comerciais. Uma década de engenharia de software crítico por trás do Fykos.',
+    'A Dexi Digital, de Uberlândia (MG), decide com você onde a IA chega mais perto da venda e implementa. Conheça a Lorrayne Paraiso, CTO, e a equipe.',
   path: '/sobre',
 });
 
-const founders = [
+const ETIQUETAS = ['Arquitetura de software', 'Dados', 'Gestão de projetos'];
+
+const COMO_PENSAMOS = [
   {
-    name: 'Sócio Fundador',
-    role: 'Co-fundador & CEO',
-    bio: 'Especialista em Machine Learning e Data Engineering com experiência em empresas de tecnologia de ponta. Responsável pela arquitetura técnica e governança de IA em todos os projetos da Dexi.',
-    expertise: ['Machine Learning', 'Data Engineering', 'Cloud Architecture', 'Governança de IA'],
-    linkedin: 'https://linkedin.com/company/dexi-digital',
+    titulo: 'Decisão antes da ferramenta.',
+    texto: 'Começamos por entender onde a IA chega mais perto da venda. Só depois escolhemos o que implementar.',
   },
   {
-    name: 'Lorrayne Paraiso',
-    role: 'Co-fundadora & CTO',
-    bio: 'Engenheira de Software com mais de uma década de experiência na vanguarda de sistemas críticos e arquiteturas de alta complexidade. Como líder tecnológica da Dexi Digital, é a arquiteta principal do Fykos, orquestrando a transição de grandes corporações para a era da IA que executa com foco em escala, segurança e conformidade enterprise.',
-    expertise: ['Arquitetura de Software', 'Inteligência de Dados', 'Gestão de Projetos', 'Transformação Digital'],
-    linkedin: 'https://linkedin.com/in/lorrayneparaiso',
+    titulo: 'Resultado, não mensagem enviada.',
+    texto: 'Medimos visita, agendamento e venda. Quando a IA não vale a pena, dizemos isso com clareza.',
+  },
+  {
+    titulo: 'IA com a sua equipe no controle.',
+    texto: 'Regras definidas, registro de cada etapa e uma pessoa para tratar as exceções.',
   },
 ];
 
+// O card do sócio (co-fundador e CEO) volta quando houver nome completo, foto
+// e LinkedIn pessoal. O CNPJ entra em "Onde estamos" depois da confirmação da
+// Lorrayne. Os dois pontos estão no handoff de dez/2026.
 export default function AboutPage() {
   return (
-    <main className="min-h-screen">
-      {/* Hero Section */}
-      <section className="section-hero-premium py-24 md:py-32 border-b border-[var(--border-subtle)]">
+    <main className="min-h-screen bg-[var(--bg-primary)]">
+      <BreadcrumbSchema trilha={[{ nome: 'Sobre', url: '/sobre' }]} />
+
+      {/* 1) Hero */}
+      <HeroPagina
+        comBotao={false}
+        eyebrow="Sobre a Dexi Digital"
+        titulo="Quem decide onde a IA entra na sua operação."
+        subtitulo="A Dexi Digital é uma empresa de Uberlândia, em Minas Gerais. A gente decide com você onde a IA chega mais perto da venda e implementa."
+      />
+
+      {/* 2) Lorrayne Paraiso */}
+      <section id="lorrayne" className="section bg-[var(--bg-primary)]" aria-labelledby="lorrayne-titulo">
         <div className="container">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-overline mb-4 animate-fade-in-up-subtle">A Dexi Digital</p>
-            <h1 className="text-display-xl md:text-display-2xl text-[var(--text-primary)] mb-6 animate-fade-in-up delay-75">
-              Tecnologia para decisões comerciais de alto valor
-            </h1>
-            <p className="text-lead max-w-2xl mx-auto animate-fade-in-up delay-100">
-              A Dexi Digital transforma dados da operação em prioridades e ações comerciais, para que as oportunidades que já estão na sua base virem receita e previsibilidade de venda. Uma década de engenharia de software crítico deu origem ao Fykos, nosso produto de inteligência e execução comercial.
-            </p>
+          <div className="max-w-5xl mx-auto grid md:grid-cols-[minmax(0,360px)_1fr] gap-10 md:gap-14 items-center">
+            <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-[var(--border-subtle)] aspect-[4/5] relative">
+              <Image
+                src={LORRAYNE.foto}
+                alt={LORRAYNE.fotoAlt}
+                fill
+                sizes="(max-width: 768px) 90vw, 360px"
+                className="object-cover object-[50%_18%]"
+                priority
+              />
+            </div>
+            <div>
+              <h2 id="lorrayne-titulo" className="text-h2 mb-1">
+                {LORRAYNE.nome}
+              </h2>
+              <p className="text-body font-semibold text-[#1565C0] dark:text-[var(--color-primary-300)] mb-5">
+                Co-fundadora e CTO
+              </p>
+              <p className="text-body text-[var(--text-secondary)] mb-6">
+                Lorrayne tem 10 anos em tecnologia. Na Dexi Digital, é ela quem conduz a conversa inicial com
+                cada empresa: decide com o dono do negócio onde a IA chega mais perto da venda e responde pela
+                implementação. Hoje atuamos em concessionárias, como Audi Center Uberlândia, Attra Veículos e
+                Euroville.
+              </p>
+              <ul className="flex flex-wrap gap-2 mb-6">
+                {ETIQUETAS.map((etiqueta) => (
+                  <li
+                    key={etiqueta}
+                    className="px-3 py-1 text-xs font-semibold rounded-full bg-[#BBDEFB] text-[#0D47A1] dark:bg-[var(--color-primary-900)]/30 dark:text-[var(--color-primary-300)]"
+                  >
+                    {etiqueta}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={LORRAYNE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-[var(--text-link)] hover:underline"
+              >
+                LinkedIn
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* DNA Section */}
-      <section className="section bg-[var(--bg-surface)]">
-        <div className="container">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-h2 mb-8">
-              Nosso DNA
-            </h2>
-            <p className="text-lg text-[var(--text-secondary)] mb-6 leading-relaxed">
-              A obsessão pelo resultado líquido: A Dexi Digital nasceu em 2014 com um propósito claro: converter tecnologia complexa em vantagem competitiva real. Construímos nossa reputação no setor automotivo premium e em grandes corporações brasileiras, onde a falha não é uma opção e o ROI é a única métrica que importa.
-            </p>
-            <p className="text-lg text-[var(--text-secondary)] mb-6 leading-relaxed">
-              <strong className="text-[var(--text-primary)]">Inteligência com Governança Humana.</strong> Para nós, a IA não é um acessório, é um motor de execução. O Fykos é o ápice de uma década de engenharia crítica. Acreditamos na autonomia da operação de IA, mas nunca abrimos mão da soberania humana. Cada solução é validada por arquitetos experientes, garantindo segurança e conformidade enterprise.
-            </p>
-            <p className="text-lg text-[var(--text-secondary)] leading-relaxed">
-              <strong>Engenharia de Ativos, não de Horas.</strong> Não somos uma fábrica de software; somos uma Product-Led Engineering House. Nosso foco é construir ativos tecnológicos que destravam o EBITDA escondido nas operações. Entendemos de negócio tanto quanto de algoritmos.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Founders Section */}
-      <section className="section-lg section-gradient">
+      {/* 4) Como pensamos */}
+      <section
+        id="como-pensamos"
+        className="section bg-[var(--bg-surface)] border-y border-[var(--border-subtle)]"
+        aria-labelledby="como-pensamos-titulo"
+      >
         <div className="container">
           <div className="max-w-5xl mx-auto">
-            <div className="section-header">
-              <h2 className="text-h2">A Engenharia de Elite por trás do Fykos</h2>
-              <p className="text-lead">Liderança sênior com DNA de execução em ecossistemas de alta complexidade.</p>
-              <p className="text-body-sm text-[var(--text-secondary)] mt-2">Unimos décadas de experiência em arquitetura de software crítico com o pioneirismo em sistemas de IA. Nosso time é composto por especialistas que desenharam e sustentaram infraestruturas para grandes grupos empresariais, agora focados em transformar dados da operação em decisões comerciais de alto valor.</p>
+            <div className="section-header text-center">
+              <h2 id="como-pensamos-titulo" className="text-h2">
+                Como pensamos
+              </h2>
             </div>
-
-            <div className="grid md:grid-cols-2 gap-8">
-              {founders.map((founder, index) => (
-                <div key={index} className="card card-interactive p-8">
-                  <div className="mb-5">
-                    <h3 className="text-h4">{founder.name}</h3>
-                    <p className="text-[var(--color-primary-600)] font-semibold">{founder.role}</p>
-                  </div>
-                  <p className="text-body-sm text-[var(--text-secondary)] mb-5">{founder.bio}</p>
-                  <div className="mb-5">
-                    <p className="text-xs font-semibold text-[var(--text-primary)] mb-2 uppercase tracking-wide">Especialidades:</p>
-                    <div className="flex flex-wrap gap-2">
-                      {founder.expertise.map((skill) => (
-                        <span key={skill} className="px-2.5 py-1 text-xs font-medium bg-[var(--color-primary-100)] dark:bg-[var(--color-primary-900)]/30 text-[var(--color-primary-700)] dark:text-[var(--color-primary-300)] rounded-md">{skill}</span>
-                      ))}
-                    </div>
-                  </div>
-                  <a
-                    href={founder.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium text-[var(--color-primary-600)] hover:text-[var(--color-primary-700)] transition-base"
-                  >
-                    Ver LinkedIn →
-                  </a>
-                </div>
+            <ul className="grid md:grid-cols-3 gap-6">
+              {COMO_PENSAMOS.map((item) => (
+                <li key={item.titulo} className="card p-6 md:p-8 text-left">
+                  <h3 className="text-h5 mb-2">{item.titulo}</h3>
+                  <p className="text-body-sm text-[var(--text-secondary)]">{item.texto}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Values Section */}
-      <section className="section bg-[var(--bg-surface)]">
+      {/* 5) Onde estamos */}
+      <section id="onde-estamos" className="section bg-[var(--bg-primary)]" aria-labelledby="onde-estamos-titulo">
         <div className="container">
-          <div className="max-w-4xl mx-auto">
-            <div className="section-header">
-              <h2 className="text-h2">Nossos valores</h2>
-            </div>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="card card-interactive p-6">
-                <h3 className="text-h5 mb-3">
-                  Engenharia de Precisão
-                </h3>
-                <p className="text-body-sm text-[var(--text-secondary)]">
-                  Rejeitamos o "débito técnico". Construímos infraestruturas de IA soberanas, com arquitetura sólida e auditável, desenhadas para suportar a escala de operações críticas.
-                </p>
-              </div>
-              <div className="card card-interactive p-6">
-                <h3 className="text-h5 mb-3">
-                  Governança &amp; Previsibilidade
-                </h3>
-                <p className="text-body-sm text-[var(--text-secondary)]">
-                  Operamos com integridade estratégica. Entregamos visibilidade total sobre a execução da IA, garantindo que cada decisão da IA seja transparente, ética e segura.
-                </p>
-              </div>
-              <div className="card card-interactive p-6">
-                <h3 className="text-h5 mb-3">
-                  Obsessão pelo Impacto no EBITDA
-                </h3>
-                <p className="text-body-sm text-[var(--text-secondary)]">
-                  Tecnologia é custo; execução é lucro. Medimos nosso sucesso pelo ROI direto, ganho de liquidez operacional e blindagem de riscos do seu negócio.
-                </p>
-              </div>
-              <div className="card card-interactive p-6">
-                <h3 className="text-h5 mb-3">
-                  Evolução &amp; Co-criação
-                </h3>
-                <p className="text-body-sm text-[var(--text-secondary)]">
-                  Não entregamos apenas código, construímos ativos. Evoluímos o raciocínio da nossa IA continuamente para que sua empresa lidere a vanguarda do mercado, ano após ano.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Experience Section */}
-      <section className="section-lg section-glow">
-        <div className="container">
-          <div className="max-w-4xl mx-auto">
-            <div className="section-header">
-              <h2 className="text-h2">Experiência comprovada</h2>
-            </div>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="card p-8 text-center">
-                <div className="text-number-lg text-display-gradient mb-2">10+</div>
-                <div className="text-sm font-semibold text-[var(--text-primary)] mb-2">Anos em software crítico e arquiteturas complexas.</div>
-                <p className="text-body-sm text-[var(--text-secondary)]">
-                  Especialistas em infraestrutura escalável e engenharia de sistemas de missão crítica.
-                </p>
-              </div>
-              <div className="card p-8 text-center">
-                <div className="text-number-lg text-display-gradient mb-2">Fykos</div>
-                <div className="text-sm font-semibold text-[var(--text-primary)] mb-2">Em operação em grupos automotivos.</div>
-                <p className="text-body-sm text-[var(--text-secondary)]">
-                  Inteligência e execução comercial sobre as fontes que a operação já usa, com cada etapa relevante registrada.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="section-cta-premium text-white">
-        <div className="container">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-xs font-bold tracking-[0.15em] uppercase text-white mb-4">
-              CONVERSA DE ADERÊNCIA
-            </p>
-            <h2 className="text-display-lg text-white mb-5">
-              Pronto para liderar a Era da IA que Executa?
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 id="onde-estamos-titulo" className="text-h3 mb-3">
+              Onde estamos
             </h2>
-            <p className="text-lg text-white/70 mb-10">
-              Uma conversa para entender sua operação, os dados disponíveis e se existe uma oportunidade concreta. Sem compromisso e sem pedir dados confidenciais de carteira nesta etapa.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <TrackedCTA
-                type="aderencia"
-                location="sobre-cta-final"
-                variant="white"
-                text="Solicitar conversa de aderência"
-              />
-              <Link href="/metodologia" className="btn border-2 border-white/30 text-white hover:border-white/60 hover:bg-white/10">
-                Conhecer o Fykos
-              </Link>
-            </div>
+            <p className="text-body text-[var(--text-secondary)]">Dexi Digital · Uberlândia, MG</p>
           </div>
         </div>
       </section>
+
+      {/* 6) CTA final */}
+      <CtaFinal titulo="Descubra onde a IA vende na sua empresa." seg="geral" />
     </main>
   );
 }
-

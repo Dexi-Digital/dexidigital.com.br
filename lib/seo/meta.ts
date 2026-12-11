@@ -13,7 +13,7 @@
  * - descrição com no máximo 155 caracteres, cortada do mesmo jeito.
  * - og:url sai do mesmo valor do canonical, sempre absoluto.
  * - og:image padrão 1200x630 quando a página não tem imagem própria.
- * - sem travessão em título e descrição (regra da Dexi).
+ * - sem travessão em título e descrição (regra da Dexi Digital).
  *
  * Sem imports com alias: roda no Next e no `node --test`.
  */
@@ -30,7 +30,7 @@ export const IMAGEM_PADRAO = {
   url: '/og-image-home.jpg',
   width: 1200,
   height: 630,
-  alt: 'Dexi Digital: tecnologia para decisões comerciais de alto valor',
+  alt: 'Dexi Digital',
 };
 
 export interface ImagemOg {

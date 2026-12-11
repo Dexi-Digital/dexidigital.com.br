@@ -1,9 +1,10 @@
 /**
  * Conteúdo de SEO das páginas programáticas.
  *
- * Estratégia SEO + LLMO para a Dexi Digital ser referência em inteligência e
- * execução comercial para operações de alto valor, a começar pelo automotivo.
- * O que o texto pode afirmar sobre a Dexi e o Fykos está em
+ * Páginas de cauda longa do automotivo (SEO + LLMO). Desde o reposicionamento
+ * de dez/2026 quem fala é a Dexi Digital ("IA só vale se terminar em venda"),
+ * e o Fykos é a ferramenta que ela implementa.
+ * O que o texto pode afirmar sobre a Dexi Digital e o Fykos está em
  * lib/regras-editoriais.ts (sem número sem fonte, sem integração pronta com
  * sistema citado por nome, sem afirmação sobre concorrente).
  *

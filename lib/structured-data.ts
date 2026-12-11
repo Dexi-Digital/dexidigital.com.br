@@ -5,7 +5,6 @@ export const organizationSchema = {
   '@type': 'Organization',
   '@id': 'https://dexidigital.com.br/#organization',
   name: 'Dexi Digital',
-  alternateName: 'Dexi',
   url: 'https://dexidigital.com.br',
   logo: {
     '@type': 'ImageObject',
@@ -15,8 +14,8 @@ export const organizationSchema = {
   },
   image: 'https://dexidigital.com.br/og-image-home.jpg',
   description:
-    'A Dexi Digital desenvolve tecnologia para decisões comerciais de alto valor: sistemas que transformam dados da operação em prioridades e ações comerciais, integrando as fontes existentes, com regras, supervisão e rastreabilidade, sem exigir a troca do CRM. Criou o Fykos, produto de inteligência e execução comercial. Atende grupos automotivos e outras operações em que cada oportunidade tem valor alto.',
-  foundingDate: '2014',
+    'A Dexi Digital decide com você onde a IA chega mais perto da venda na sua operação e implementa com as ferramentas que você já usa.',
+  // foundingDate saiu até a Lorrayne confirmar o ano (handoff de dez/2026).
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Uberlândia',
@@ -34,16 +33,13 @@ export const organizationSchema = {
     name: 'Brazil',
   },
   knowsAbout: [
-    'Inteligência comercial',
-    'Execução comercial',
-    'Priorização de oportunidades',
+    'IA para vendas',
+    'Decisão de onde aplicar IA na operação comercial',
+    'Implementação de IA sobre os sistemas existentes',
     'Fykos',
     'IA sobre CRM existente',
-    'Vazamento de receita no funil comercial',
-    'Reativação de base morta de leads',
     'Tempo de resposta ao lead',
     'Inteligência de Dados',
-    'IA para Vendas',
     'Software Sob Medida para Empresas',
     'Grupos Automotivos',
     'Concessionárias',
@@ -52,7 +48,7 @@ export const organizationSchema = {
     'Integração com DMS e CRM',
     'Governança de IA',
   ],
-  slogan: 'Tecnologia para decisões comerciais de alto valor.',
+  slogan: 'IA só vale se terminar em venda.',
   sameAs: [
     'https://www.instagram.com/dexi.digital/',
     'https://www.linkedin.com/company/dexi-digital',
@@ -67,7 +63,7 @@ export const localBusinessSchema = {
   '@id': 'https://dexidigital.com.br/#localbusiness',
   name: 'Dexi Digital',
   description:
-    'Tecnologia para decisões comerciais de alto valor: integração de dados da operação, priorização de oportunidades e execução comercial com rastreabilidade.',
+    'A Dexi Digital decide com você onde a IA chega mais perto da venda na sua operação, implementa com as ferramentas que você já usa e presta contas em resultado.',
   url: 'https://dexidigital.com.br',
   telephone: '+55-11-99184-7629',
   email: 'contato@dexidigital.com.br',
@@ -101,16 +97,16 @@ export const localBusinessSchema = {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Conversa de aderência',
+          name: 'Conversa de 30 minutos',
           description:
-            'Avaliação da aderência da operação comercial: volume, dados disponíveis e viabilidade de implementação.',
+            'Você conta como vende hoje e a Dexi Digital aponta onde a IA chega mais perto da venda, ou diz com clareza que ainda não é hora.',
         },
       },
       ...[
-        'Fykos: inteligência e execução comercial',
-        'Engenharia de Dados & Ativos de Inteligência',
-        'Desenvolvimento de Sistemas de Missão Crítica',
-        'Inteligência comercial para grupos automotivos',
+        'Decisão de onde a IA entra na operação',
+        'Implementação de IA com as ferramentas que a empresa já usa',
+        'Software sob medida com IA',
+        'Dados organizados para decidir',
       ].map((name) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name },
@@ -120,7 +116,7 @@ export const localBusinessSchema = {
 };
 
 /**
- * O Fykos como produto da Dexi. Fica só em /o-fykos, não no layout: o teste
+ * O Fykos como produto da Dexi Digital. Fica só em /o-fykos, não no layout: o teste
  * de resultados avançados do Google pede preço ou avaliação em
  * SoftwareApplication e acusa erro sem eles, e o Fykos não tem preço público.
  * Assim a home, os posts, o comparativo e o glossário seguem sem erro.
@@ -146,7 +142,7 @@ export const websiteSchema = {
   '@id': 'https://dexidigital.com.br/#website',
   url: 'https://dexidigital.com.br',
   name: 'Dexi Digital',
-  description: 'Tecnologia para decisões comerciais de alto valor',
+  description: 'IA só vale se terminar em venda.',
   publisher: {
     '@id': 'https://dexidigital.com.br/#organization',
   },
@@ -158,7 +154,7 @@ export const servicesSchema = [
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': 'https://dexidigital.com.br/servicos/inteligencia-de-dados',
-    name: 'Engenharia de Dados & Ativos de Inteligência',
+    name: 'Dados organizados para decidir',
     description:
       'Organizamos os dados da operação para que a decisão comercial saia de dado, não de achismo. É a base que dá contexto ao Fykos para priorizar e agir.',
     provider: {
@@ -208,7 +204,7 @@ export const servicesSchema = [
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': 'https://dexidigital.com.br/servicos/software-sob-medida',
-    name: 'Desenvolvimento de Sistemas de Missão Crítica',
+    name: 'Software sob medida com IA',
     description:
       'Nossa expertise de 10 anos em engenharia para criar soluções proprietárias que resolvem o que o mercado não resolve. Construímos a "última milha" da integração tecnológica, garantindo que a inovação se conecte perfeitamente aos sistemas legados e processos core da sua empresa.',
     provider: {
@@ -258,13 +254,13 @@ export const servicesSchema = [
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': 'https://dexidigital.com.br/o-fykos#servico',
-    name: 'Fykos: inteligência e execução comercial',
+    name: 'Fykos',
     description:
-      'O Fykos é o produto de inteligência e execução comercial da Dexi: identifica oportunidades nos dados da operação, orienta a próxima ação e executa processos dentro de regras definidas, para que a receita que já está na base vire previsibilidade de venda.',
+      'O Fykos é o produto que a Dexi Digital desenvolveu: identifica oportunidades nos sistemas que a empresa já usa e executa a próxima ação com regras definidas e supervisão humana.',
     provider: {
       '@id': 'https://dexidigital.com.br/#organization',
     },
-    serviceType: 'Enterprise AI Solutions',
+    serviceType: 'Consultoria e implementação de IA',
     areaServed: {
       '@type': 'Country',
       name: 'Brazil',

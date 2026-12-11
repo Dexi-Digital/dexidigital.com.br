@@ -1,15 +1,26 @@
 /**
- * WhatsApp configuration for Dexi Digital
+ * WhatsApp da Dexi Digital.
+ *
+ * Desde o reposicionamento de dez/2026 existe uma mensagem pré-preenchida só,
+ * a do CTA único (lib/cta.ts). As chaves antigas continuam exportadas porque
+ * são importadas em vários lugares, mas todas apontam para a mesma mensagem.
  */
+import { mensagemWhatsApp, type SegmentoCta } from './cta.ts';
 
 export const WHATSAPP_PHONE = '5511991847629';
+export const WHATSAPP_EXIBICAO = '(11) 99184-7629';
 
 export const WHATSAPP_MESSAGES = {
-  default: 'Olá! Gostaria de saber mais sobre os serviços da Dexi Digital.',
-  diagnostic: 'Olá! Gostaria de conversar sobre a aderência da minha operação.',
-  automotivo: 'Olá! Gostaria de conversar sobre a aderência da operação do meu grupo automotivo.',
-  contact: 'Olá! Vim pelo site da Dexi Digital e gostaria de conversar.',
+  default: mensagemWhatsApp('geral'),
+  diagnostic: mensagemWhatsApp('geral'),
+  automotivo: mensagemWhatsApp('automotivo'),
+  contact: mensagemWhatsApp('geral'),
 } as const;
+
+/** URL do WhatsApp com a mensagem do CTA único para o segmento. */
+export function urlWhatsApp(seg: SegmentoCta = 'geral'): string {
+  return `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(mensagemWhatsApp(seg))}`;
+}
 
 /**
  * Generate WhatsApp URL with pre-filled message
@@ -19,14 +30,7 @@ export function getWhatsAppUrl(message: keyof typeof WHATSAPP_MESSAGES | string 
   return `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(text)}`;
 }
 
-/**
- * WhatsApp URL for the conversa de aderência (most common use case).
- * O nome do export é legado (era o "diagnóstico"); mantido porque é importado em vários lugares.
- */
+/** Nome legado (era o "diagnóstico"); mantido porque é importado em vários lugares. */
 export const WHATSAPP_DIAGNOSTIC_URL = getWhatsAppUrl('diagnostic');
 
-/**
- * WhatsApp URL for automotive sector
- */
 export const WHATSAPP_AUTOMOTIVO_URL = getWhatsAppUrl('automotivo');
-

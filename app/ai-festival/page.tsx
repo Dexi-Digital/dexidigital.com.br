@@ -96,7 +96,7 @@ export default function AiFestivalPage() {
         </div>
       </section>
 
-      {/* A Dexi */}
+      {/* A Dexi Digital */}
       <section className="section bg-[var(--bg-surface)]" aria-labelledby="dexi">
         <div className="container">
           <div className="max-w-3xl mx-auto">
@@ -114,7 +114,7 @@ export default function AiFestivalPage() {
               grupos automotivos.
             </p>
             <Link href="/sobre" className={linkTexto}>
-              Mais sobre a Dexi →
+              Mais sobre a Dexi Digital →
             </Link>
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function AiFestivalPage() {
               </h2>
               <p className="text-[var(--text-link)] font-semibold mb-5">Co-fundadora e CTO da Dexi Digital</p>
               <p className="text-[var(--text-secondary)] leading-relaxed mb-4">
-                Engenheira de software com mais de uma década em sistemas críticos. Na Dexi, é a arquiteta principal do
+                Engenheira de software com mais de uma década em sistemas críticos. Na Dexi Digital, é a arquiteta principal do
                 Fykos.
               </p>
               <p className="text-[var(--text-secondary)] leading-relaxed mb-5">
@@ -205,7 +205,7 @@ export default function AiFestivalPage() {
                 Sair de um evento animado com IA é uma coisa. Colocar IA no trabalho de todo dia é outra.
               </p>
               <p className="text-lg text-[var(--text-secondary)] leading-relaxed">
-                Por isso a Dexi também oferece uma consultoria mais próxima: acompanhamos você e o seu time no
+                Por isso a Dexi Digital também oferece uma consultoria mais próxima: acompanhamos você e o seu time no
                 desenvolvimento de habilidades em Claude e em outras ferramentas de IA, aplicadas ao trabalho real da
                 empresa.
               </p>

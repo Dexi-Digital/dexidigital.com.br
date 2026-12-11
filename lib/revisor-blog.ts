@@ -1,7 +1,7 @@
 /**
  * Revisor editorial do blog: o agente que decide se um post vai ao ar.
  *
- * A Dexi não tem ninguém para revisar post a post, então o revisor é a última
+ * A Dexi Digital não tem ninguém para revisar post a post, então o revisor é a última
  * barreira antes da publicação. Ele junta três coisas:
  *
  * 1. Checagens fixas, sem IA: sobra de instrução do modelo, texto em inglês e
@@ -27,7 +27,15 @@ import type { ValidatorReport } from './content-validator.ts';
  * pontos cegos; o segundo é reserva para quando o primeiro estiver sobrecarregado.
  */
 export const MODELOS_REVISOR = modelosDoAmbiente('GEMINI_MODELOS_REVISOR') ?? ['gemini-3.8-flash', 'gemini-3.5-flash'];
-/** Sobe quando as regras mudam: scripts/revisar-blog.mjs refaz o que foi revisado com versão antiga. */
+/**
+ * Sobe quando as regras mudam: scripts/revisar-blog.mjs refaz o que foi revisado com versão antiga.
+ *
+ * As regras de nome e convite de dez/2026 ("Dexi Digital", conversa de 30
+ * minutos, post sem convite no fim) NÃO subiram a versão, de propósito: subir
+ * faria o cron reescrever os posts que já estão no ar, e o reposicionamento
+ * manda não reescrever. Nos posts antigos o convite sai na renderização
+ * (lib/blog-conteudo.ts). As regras novas valem para post novo.
+ */
 export const VERSAO_REGRAS = 1;
 
 export type Veredito = 'aprovado' | 'corrigir' | 'reprovado';
@@ -89,7 +97,7 @@ const TERMOS_PROIBIDOS: { padrao: RegExp; regra: string; motivo: string }[] = [
   {
     padrao: /\broi garantido\b|\bresultados? garantidos?\b|\bgarantimos\b/i,
     regra: 'promessa',
-    motivo: 'A Dexi não promete resultado.',
+    motivo: 'A Dexi Digital não promete resultado.',
   },
   {
     padrao: /zero alucina|nenhuma oportunidade perdida|\bzero risco\b/i,
@@ -99,7 +107,23 @@ const TERMOS_PROIBIDOS: { padrao: RegExp; regra: string; motivo: string }[] = [
   {
     padrao: /diagn[oó]stico (gratuito|em 24|em at[eé] 24)/i,
     regra: 'promessa',
-    motivo: 'O convite é para uma conversa de aderência, não para diagnóstico com prazo.',
+    motivo: 'O convite é para uma conversa de 30 minutos, não para diagnóstico com prazo.',
+  },
+  // Reposicionamento de dez/2026: o nome do convite e o da empresa.
+  {
+    padrao: /\b(conversa|avalia[çc][ãa]o|an[áa]lise)\s+(\S+\s+)?de\s+ader[êe]ncia/i,
+    regra: 'nome_e_convite',
+    motivo: 'O convite do site é a conversa de 30 minutos; "aderência" saiu, e a página do post já mostra o convite depois do texto.',
+  },
+  {
+    padrao: /\bDexi\b(?!\s+Digital)/,
+    regra: 'nome_e_convite',
+    motivo: 'O nome da empresa é sempre "Dexi Digital", nunca "Dexi" sozinho.',
+  },
+  {
+    padrao: /\]\(\s*(?:https?:\/\/(?:www\.)?dexidigital\.com\.br)?\/contato\b[^)]*\)/i,
+    regra: 'nome_e_convite',
+    motivo: 'O post não leva link para a página de contato: a página do post já mostra o convite único depois do texto.',
   },
 ];
 
@@ -143,7 +167,8 @@ export function checagensFixas(post: PostParaRevisar): Problema[] {
       regra,
       trecho: frase(texto, achado),
       motivo,
-      correcao: 'Corte a afirmação ou reescreva sem ela.',
+      correcao:
+        regra === 'nome_e_convite' ? 'Reescreva o trecho como o motivo indica.' : 'Corte a afirmação ou reescreva sem ela.',
     });
   }
 
@@ -222,7 +247,7 @@ export function montarPromptRevisor(post: PostParaRevisar, fontes: FonteAberta[]
 
   return `Você é o revisor editorial do blog da Dexi Digital. Nenhum humano revisa depois de você: o que você aprovar vai ao ar com o nome da empresa. Seja rigoroso. Na dúvida, aponte o problema.
 
-QUEM É A DEXI: ${POSICIONAMENTO}
+QUEM É A DEXI DIGITAL: ${POSICIONAMENTO}
 
 O QUE O FYKOS FAZ EM PRODUÇÃO (é a única verdade permitida sobre o produto; o resto é invenção):
 ${fatosEmLista()}

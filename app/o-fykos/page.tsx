@@ -1,18 +1,23 @@
 import { buildMeta } from '@/lib/seo/meta';
-import TrackedCTA from '@/components/ui/TrackedCTA';
+import Link from 'next/link';
+import CtaUnico, { MicrotextoCta } from '@/components/ui/CtaUnico';
+import CtaFinal from '@/components/secoes/CtaFinal';
+import LinkEvento from '@/components/ui/LinkEvento';
 import { getFykosSchema } from '@/lib/structured-data';
+import { LORRAYNE } from '@/lib/pessoas';
 
 const DESCRICAO =
-  'O Fykos, plataforma da Dexi, tem duas frentes: Agentic Commerce, para ser encontrado e acionado por agentes de IA, e Revenue OS, para identificar oportunidades e executar a próxima ação comercial com controle.';
+  'O Fykos identifica oportunidades nos sistemas que a empresa já usa e executa a próxima ação comercial com regras e supervisão humana. Da Dexi Digital.';
+
+const LINK_TEXTO = 'text-sm font-semibold text-[var(--text-link)] hover:underline';
 
 export const metadata = buildMeta({
-  title: 'O Fykos: Agentic Revenue Platform',
+  title: 'Fykos: do sinal à ação com supervisão',
   description: DESCRICAO,
   path: '/o-fykos',
   keywords: [
     'Fykos',
     'Agentic Commerce',
-    'Agentic Revenue Platform',
     'Revenue OS',
     'inteligência comercial',
     'execução comercial',
@@ -61,7 +66,7 @@ const CAMADAS = [
     n: '01',
     titulo: 'Conectores: integra, não substitui',
     corpo:
-      'Quando o projeto pede, a Dexi conecta o Fykos aos sistemas que a operação já usa (CRM, estoque e demais fontes autorizadas) por API ou webhook, cada conexão com sua autenticação. Não exige troca de ferramenta nem migração de base.',
+      'Quando o projeto pede, a Dexi Digital conecta o Fykos aos sistemas que a operação já usa (CRM, estoque e demais fontes autorizadas) por API ou webhook, cada conexão com sua autenticação. Não exige troca de ferramenta nem migração de base.',
   },
   {
     n: '02',
@@ -85,7 +90,7 @@ const CAMADAS = [
 
 export default function OFykosPage() {
   return (
-    <main className="min-h-screen bg-[var(--bg-primary)] pb-24 md:pb-0 relative">
+    <main className="min-h-screen bg-[var(--bg-primary)] relative">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getFykosSchema(DESCRICAO)) }}
@@ -100,46 +105,42 @@ export default function OFykosPage() {
         <div className="hero-img-scrim" aria-hidden="true" />
         <div className="container relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-overline mb-4 animate-fade-in-up-subtle">
-              FYKOS | INTELIGÊNCIA E EXECUÇÃO COMERCIAL
+            <p className="text-body-sm text-[var(--text-secondary)] mb-6 animate-fade-in-up-subtle">
+              O Fykos é uma das ferramentas que a Dexi Digital implementa depois de decidir onde a
+              IA vale.{' '}
+              <Link href="/metodologia" className="font-semibold text-[var(--text-link)] hover:underline">
+                Como trabalhamos →
+              </Link>
             </p>
 
             <h1 className="text-display-xl md:text-display-2xl text-[var(--text-primary)] mb-6 animate-fade-in-up delay-75">
-              Da oportunidade identificada à ação executada.{' '}
-              <span className="text-result">Com controle.</span>
+              Fykos: do sinal à ação,{' '}
+              <span className="text-result">com regras e supervisão humana.</span>
             </h1>
 
             <p className="text-lead text-[var(--text-secondary)] mb-10 max-w-2xl mx-auto animate-fade-in-up delay-150">
-              O Fykos atua sobre sistemas comerciais existentes. Observa dados e eventos, identifica
-              situações que exigem atenção, orienta a próxima ação e executa processos dentro de
-              regras definidas. Cada etapa relevante pode ser acompanhada e auditada.
+              O Fykos é o produto que a Dexi Digital desenvolveu. Ele observa os sistemas que a
+              empresa já usa, identifica o que merece atenção, orienta a próxima ação e executa
+              dentro de regras definidas. Cada etapa fica registrada.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-4 animate-fade-in-up delay-200">
-              <TrackedCTA
-                type="aderencia"
-                location="o-fykos-hero"
-                variant="money"
-                text="Entender a aplicação na minha operação"
-              />
-              <TrackedCTA
-                type="custom"
-                location="o-fykos-hero"
-                variant="secondary"
-                text="Como funciona"
-                href="#como-funciona"
-              />
+            <div className="flex flex-col items-center animate-fade-in-up delay-200">
+              <CtaUnico local="hero" seg="geral" />
+              <MicrotextoCta className="mt-4 text-[var(--text-secondary)]" />
+              <a href="#como-funciona" className={`${LINK_TEXTO} mt-6`}>
+                Como funciona →
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Duas frentes do Fykos (Agentic Revenue Platform) */}
+      {/* Dois módulos do Fykos */}
       <section id="duas-frentes" className="section bg-[var(--bg-primary)] border-b border-[var(--border-subtle)]">
         <div className="container">
           <div className="max-w-5xl mx-auto">
             <div className="section-header text-center">
-              <p className="text-overline mb-2">AGENTIC REVENUE PLATFORM</p>
+              <p className="text-overline mb-2">DOIS MÓDULOS</p>
               <h2 className="text-h2">Da recomendação da IA à venda fechada</h2>
             </div>
 
@@ -153,13 +154,13 @@ export default function OFykosPage() {
                   prontidão.
                 </p>
                 <div className="mt-auto">
-                  <TrackedCTA
-                    type="custom"
-                    location="o-fykos-agentic"
-                    variant="secondary"
-                    text="Conhecer o Agentic Commerce →"
+                  <LinkEvento
                     href="https://fykos.com.br/agentic-commerce/?utm_source=dexidigital&utm_medium=site&utm_content=dexi-o-fykos"
-                  />
+                    evento={{ tipo: 'fykos_click' }}
+                    className={LINK_TEXTO}
+                  >
+                    Conhecer o Agentic Commerce →
+                  </LinkEvento>
                 </div>
               </div>
 
@@ -171,13 +172,9 @@ export default function OFykosPage() {
                   comercial dentro de regras definidas, com cada etapa registrada.
                 </p>
                 <div className="mt-auto">
-                  <TrackedCTA
-                    type="custom"
-                    location="o-fykos-revenue-os"
-                    variant="secondary"
-                    text="Como funciona"
-                    href="#como-funciona"
-                  />
+                  <a href="#como-funciona" className={LINK_TEXTO}>
+                    Como funciona →
+                  </a>
                 </div>
               </div>
             </div>
@@ -290,14 +287,13 @@ export default function OFykosPage() {
                 por cliente (single-tenant), com criptografia; como é cloud-agnostic, o Fykos roda na
                 nuvem homologada pela operação.
               </p>
-              <a
+              <LinkEvento
                 href="https://fykos.com.br/#nos"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-semibold text-[var(--text-link)] hover:underline"
+                evento={{ tipo: 'fykos_click' }}
+                className={LINK_TEXTO}
               >
                 Ver os componentes do Fykos (os sete nós) →
-              </a>
+              </LinkEvento>
             </div>
           </div>
         </div>
@@ -310,56 +306,31 @@ export default function OFykosPage() {
             <p className="text-overline mb-2">A ENGENHARIA POR TRÁS</p>
             <h2 className="text-h2 mb-4">Feito por quem constrói software crítico</h2>
             <p className="text-body text-[var(--text-secondary)] mb-6">
-              O Fykos é construído pela engenharia da Dexi Digital, com mais de uma década em sistemas
-              críticos e alta complexidade. À frente da tecnologia está Lorrayne Paraíso, arquiteta
-              principal do Fykos.
+              O Fykos é construído pela engenharia da Dexi Digital. À frente da tecnologia está
+              Lorrayne Paraiso, co-fundadora e CTO da Dexi Digital.
             </p>
-            <a
-              href="https://www.linkedin.com/in/lorrayne-paraiso"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-semibold text-[var(--text-link)] hover:underline"
-            >
-              Lorrayne Paraíso no LinkedIn →
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA final */}
-      <section id="cta" className="section-cta-premium text-white">
-        <div className="container">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-display-lg text-white mb-4">
-              Avaliar aderência técnica e econômica ao Fykos.
-            </h2>
-            <p className="text-lg text-white/90 mb-10 max-w-2xl mx-auto">
-              Uma conversa para entender sua operação, os sistemas em uso e os dados disponíveis, e
-              verificar se existe uma aplicação concreta.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <TrackedCTA
-                type="aderencia"
-                location="o-fykos-cta-final"
-                variant="money"
-                text="Entender a aplicação na minha operação"
-              />
-              <TrackedCTA type="synapse" location="o-fykos-cta-final" variant="white" text="Visitar fykos.com.br →" />
+            <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 justify-center items-center">
+              <a
+                href={LORRAYNE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={LINK_TEXTO}
+              >
+                Lorrayne Paraiso no LinkedIn →
+              </a>
+              <LinkEvento href="https://fykos.com.br" evento={{ tipo: 'fykos_click' }} className={LINK_TEXTO}>
+                Visitar fykos.com.br →
+              </LinkEvento>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Sticky CTA mobile */}
-      <div className="fixed bottom-0 left-0 right-0 p-4 bg-[var(--bg-primary)]/90 backdrop-blur-md border-t border-[var(--border-subtle)] md:hidden z-50 flex justify-center shadow-[0_-4px_20px_rgba(0,0,0,0.1)]">
-        <TrackedCTA
-          type="aderencia"
-          location="o-fykos-mobile-sticky"
-          variant="money"
-          text="Avaliar aderência"
-          className="w-full shadow-lg text-center flex justify-center items-center py-3 text-sm"
-        />
-      </div>
+      <CtaFinal
+        titulo="Descubra onde a IA vende na sua empresa."
+        texto="Uma conversa para entender sua operação, os sistemas em uso e os dados disponíveis, e verificar se existe uma aplicação concreta."
+        seg="geral"
+      />
     </main>
   );
 }

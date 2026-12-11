@@ -1,13 +1,17 @@
 import { buildMeta } from '@/lib/seo/meta';
 import Image from 'next/image';
 import { getRecentNews } from '@/lib/news-db';
-import TrackedCTA from '@/components/ui/TrackedCTA';
+import CtaFinal from '@/components/secoes/CtaFinal';
 
+// Fora do índice, do menu, do rodapé e do sitemap desde o reposicionamento de
+// dez/2026: a curadoria ainda traz matéria sem relação com IA aplicada a
+// vendas. A URL continua no ar.
 export const metadata = buildMeta({
   title: 'Notícias de Tecnologia e IA',
   description:
     'Acompanhe as principais notícias de tecnologia e inteligência artificial, selecionadas diariamente pela Dexi Digital.',
   path: '/noticias',
+  noindex: true,
 });
 
 export const dynamic = 'force-dynamic';
@@ -29,7 +33,7 @@ export default function NoticiasPage() {
       <section className="section-hero-premium py-24 md:py-32 border-b border-[var(--border-subtle)]">
         <div className="container">
           <div className="max-w-4xl mx-auto text-center">
-            <p className="text-overline mb-4">Radar Dexi</p>
+            <p className="text-overline mb-4">Radar da Dexi Digital</p>
             <h1 className="text-display-xl md:text-display-2xl text-[var(--text-primary)] mb-6">
               <span className="text-display-gradient">Notícias de Tecnologia e IA</span>
             </h1>
@@ -43,10 +47,6 @@ export default function NoticiasPage() {
       <section className="section bg-[var(--bg-surface)]">
         <div className="container">
           <div className="max-w-6xl mx-auto">
-            <div className="mb-10 text-center">
-              <TrackedCTA type="aderencia" location="noticias-topo" variant="money" text="Avaliar aderência da minha operação" />
-            </div>
-
             {news.length === 0 ? (
               <div className="text-center py-16">
                 <p className="text-body text-[var(--text-secondary)]">
@@ -83,7 +83,7 @@ export default function NoticiasPage() {
                         <span className="px-3 py-1 text-xs font-semibold bg-[var(--color-primary-100)] dark:bg-[var(--color-primary-900)]/30 text-[var(--color-primary-900)] dark:text-[var(--color-primary-300)] rounded-full">
                           {item.sourceName}
                         </span>
-                        <span className="text-xs text-[var(--text-muted)]">{formatRelativeDate(item.publishedAt)}</span>
+                        <span className="text-xs text-[var(--text-tertiary)]">{formatRelativeDate(item.publishedAt)}</span>
                       </div>
                       <h2 className="text-h5 mb-3">{item.title}</h2>
                       {item.summary && (
@@ -96,7 +96,7 @@ export default function NoticiasPage() {
                         className="text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] transition-base inline-flex items-center gap-1 mt-auto"
                       >
                         Leia em {item.sourceName}
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                         </svg>
                       </a>
@@ -108,6 +108,8 @@ export default function NoticiasPage() {
           </div>
         </div>
       </section>
+
+      <CtaFinal titulo="Descubra onde a IA vende na sua empresa." seg="geral" />
     </main>
   );
 }

@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { getWhatsAppUrl } from '@/lib/whatsapp';
-import { trackWhatsAppClick } from '@/lib/tracking';
+import CtaUnico, { MicrotextoCta } from '@/components/ui/CtaUnico';
 import {
   BASE_MAX,
   BASE_MIN,
@@ -55,15 +54,6 @@ export default function RevenueCalculator() {
   const salePct = (qualificacao * fechamento) / 100;
   const receitaText = formatBRL(receita);
 
-  const whatsappUrl = useMemo(() => {
-    const msg =
-      `Olá! Usei a calculadora de receita recuperável da Dexi: ` +
-      `${formatInt(base)} cotações paradas com ticket médio de ${formatBRL(ticket)} ` +
-      `→ estimativa de ${formatBRL(receita)} em receita recuperável. ` +
-      `Quero conversar sobre a aderência da minha operação.`;
-    return getWhatsAppUrl(msg);
-  }, [base, ticket, receita]);
-
   return (
     <main className="min-h-screen bg-[var(--bg-primary)]">
       {/* Hero compacto */}
@@ -71,7 +61,7 @@ export default function RevenueCalculator() {
         <div className="container">
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-overline mb-4 animate-fade-in-up-subtle">
-              Fykos · por Dexi
+              Fykos · por Dexi Digital
             </p>
             <h1 className="text-display-lg md:text-display-xl text-[var(--text-primary)] mb-4 animate-fade-in-up delay-75">
               Calculadora de <span className="text-result">Receita Recuperável</span>
@@ -290,16 +280,8 @@ export default function RevenueCalculator() {
               Você traz o número da sua operação.{' '}
               <span className="text-highlight">Avaliamos juntos se existe uma oportunidade concreta</span>.
             </p>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick('calculator_cta', 'calculator')}
-              className="btn btn-lg btn-money w-full sm:w-auto"
-            >
-              Solicitar conversa de aderência
-            </a>
-            <p className="mt-4 text-caption">Sem compromisso. Direto no WhatsApp.</p>
+            <CtaUnico local="cta-final" seg="geral" className="w-full sm:w-auto" />
+            <MicrotextoCta className="mt-4 text-[var(--text-secondary)]" />
           </div>
         </div>
       </section>
@@ -337,7 +319,7 @@ interface FieldProps {
   value: number;
   /** Como o valor aparece quando o input não está em edição. */
   display: string;
-  /** Posição do slider — pode estar em outra escala (log) que `value`. */
+  /** Posição do slider: pode estar em outra escala (log) que `value`. */
   sliderValue: number;
   sliderMin: number;
   sliderMax: number;

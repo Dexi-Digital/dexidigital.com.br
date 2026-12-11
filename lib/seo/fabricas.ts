@@ -5,14 +5,20 @@
  * prova ("< 30 segundos", "perfil psicológico", "qualquer DMS", "2 a 4
  * semanas", comparação com o Syonet). Reescrito só com o que
  * lib/regras-editoriais.ts afirma sobre o Fykos. As páginas falam do problema
- * comercial do perfil de concessionária, sem dizer que a Dexi atende esta ou
- * aquela marca.
+ * comercial do perfil de concessionária, sem dizer que a Dexi Digital atende
+ * esta ou aquela marca.
+ *
+ * Dez/2026 (reposicionamento): H1, título e meta falam da Dexi Digital e da
+ * venda, sem "Fykos". O produto continua citado no corpo ("Como a IA atua").
+ * São perfis de loja: o botão é "Descobrir onde a IA vende na minha loja".
  */
 export interface FabricaPage {
   slug: string;
   /** Uma linha para o card nas páginas índice (/guias, /setores, /solucoes). */
   resumo: string;
   brand: string;
+  /** H1 da página. Sem "Fykos". */
+  h1: string;
   metaTitle: string;
   metaDescription: string;
   keywords: string[];
@@ -20,28 +26,29 @@ export interface FabricaPage {
   desafios: { titulo: string; descricao: string }[];
   solucoes: { titulo: string; descricao: string }[];
   resultadosEsperados: string[];
-  diferencialDexi: string;
+  /** Texto da seção "Como a Dexi Digital trabalha". */
+  comoTrabalha: string;
   faq: { question: string; answer: string }[];
-  ctaText: string;
 }
 
 export const FABRICAS: FabricaPage[] = [
   {
     slug: 'montadoras-expansao',
-    resumo: 'Marcas que ainda montam o processo comercial e pagam caro por cada lead.',
+    resumo: 'Marcas que ainda montam o processo comercial e precisam levar o cliente novo à loja.',
     brand: 'Montadoras em Expansão',
-    metaTitle: 'IA para Concessionárias de Marcas em Expansão',
+    h1: 'Marcas em expansão: IA só vale se o cliente novo chega à loja e à venda.',
+    metaTitle: 'IA para concessionárias de marcas em expansão',
     metaDescription:
-      'Concessionárias de marcas em expansão: o lead que custou caro atendido com contexto e o time sabendo qual oportunidade priorizar, com o Fykos.',
+      'Marcas em expansão: a Dexi Digital decide onde a IA leva o cliente novo à loja e à venda e implementa com os sistemas que a concessionária já usa.',
     keywords: [
       'IA concessionária montadora expansão',
       'tecnologia concessionária novas marcas',
       'vendas concessionária nova marca',
       'leads concessionária nova marca',
-      'Fykos montadoras',
+      'IA para concessionárias',
     ],
     answerSnippet:
-      'Concessionárias de marcas em expansão pagam caro por cada lead e ainda estão montando o processo comercial. O Fykos, da Dexi Digital, atende quem chega com qualificação e contexto, passa ao vendedor no momento certo e aponta quais oportunidades da base merecem atenção agora, sem exigir que a concessionária troque os sistemas que já usa.',
+      'Concessionárias de marcas em expansão precisam vender enquanto ainda montam o processo comercial. A Dexi Digital trabalha com a loja para decidir onde a IA chega mais perto da venda: atender quem chega com qualificação e contexto, passar ao vendedor no momento certo e apontar quais contatos merecem atenção agora. Tudo sobre os sistemas que a concessionária já usa.',
     desafios: [
       {
         titulo: 'Rede nova, processo ainda imaturo',
@@ -79,46 +86,46 @@ export const FABRICAS: FabricaPage[] = [
     resultadosEsperados: [
       'Menos lead pago perdido por demora ou falta de retorno',
       'Vendedor novo atendendo com o contexto de cada contato',
-      'Oportunidades da base acionadas quando o estoque ou a condição muda',
+      'Contatos da base acionados quando o estoque ou a condição muda',
       'Gestão sabendo o que aconteceu em cada oportunidade',
     ],
-    diferencialDexi:
-      'O CRM registra o atendimento que a equipe conduz. O Fykos trabalha sobre esse registro: identifica qual oportunidade merece atenção agora e executa a próxima ação dentro de regras definidas, com uma pessoa nas exceções. Não substitui o CRM nem exige migração.',
+    comoTrabalha:
+      'A Dexi Digital começa pela decisão de onde a IA chega mais perto da venda e implementa sobre o que a loja já usa. O CRM registra o atendimento que a equipe conduz. O Fykos trabalha sobre esse registro: identifica qual oportunidade merece atenção agora e executa a próxima ação dentro de regras definidas, com uma pessoa nas exceções. Não substitui o CRM nem exige migração.',
     faq: [
       {
-        question: 'A Dexi atende concessionárias de marcas que estão chegando ao Brasil?',
+        question: 'A Dexi Digital atende concessionárias de marcas que estão chegando ao Brasil?',
         answer:
-          'Quando a operação tem volume e dados que justifiquem, sim. A conversa de aderência avalia isso antes de qualquer compromisso.',
+          'Quando a operação tem volume e dados que justifiquem, sim. A conversa de 30 minutos avalia isso antes de qualquer compromisso.',
       },
       {
         question: 'O Fykos se conecta ao DMS e ao CRM da concessionária?',
         answer:
-          'A Dexi tem capacidade de integrar o Fykos ao CRM, ao DMS ou ao ERP da operação quando o projeto pede. Quais conexões fazem sentido é definido caso a caso, a partir dos dados que a operação autoriza.',
+          'Quando o projeto pede, a Dexi Digital conecta o Fykos ao CRM, ao DMS ou ao ERP da operação. Quais conexões fazem sentido é definido caso a caso, a partir dos dados que a operação autoriza.',
       },
       {
         question: 'Quanto tempo leva para implementar?',
         answer:
-          'Depende dos sistemas envolvidos, dos dados disponíveis e do escopo. O prazo é definido depois da conversa de aderência, com a operação na mesa.',
+          'Depende dos sistemas envolvidos, dos dados disponíveis e do escopo. O prazo é definido depois da conversa de 30 minutos, com a operação na mesa.',
       },
     ],
-    ctaText: 'Avaliar aderência para minha concessionária',
   },
   {
     slug: 'motos-premium',
     resumo: 'Da primeira moto ao colecionador: qualificação e contexto para o vendedor.',
     brand: 'Motos Premium',
-    metaTitle: 'IA para Concessionárias de Motos Premium',
+    h1: 'Motos premium: IA só vale se o interessado chega à loja e à venda.',
+    metaTitle: 'IA para concessionárias de motos premium',
     metaDescription:
-      'Concessionárias de motos premium: lead qualificado, contexto para o vendedor e a base retomada quando algo muda, para o lead caro não esfriar.',
+      'Motos premium: a Dexi Digital decide onde a IA leva o interessado à loja e à venda e implementa com os sistemas que a concessionária já usa.',
     keywords: [
       'IA concessionária motos premium',
       'tecnologia dealer motocicletas',
       'leads motos premium Brasil',
       'CRM motos concessionária',
-      'Fykos motos',
+      'IA para concessionárias de motos',
     ],
     answerSnippet:
-      'Na concessionária de motos premium, o lead pode ser de quem compra a primeira moto ou de quem coleciona. O Fykos, da Dexi Digital, qualifica cada contato, passa ao vendedor com o contexto da conversa e retoma a oportunidade quando aparece um motivo concreto, para que o lead que custou caro não esfrie.',
+      'Na concessionária de motos premium, o interessado pode ser quem compra a primeira moto ou quem coleciona. A Dexi Digital trabalha com a loja para decidir onde a IA leva esse interessado à loja e à venda: qualificar cada contato, passar ao vendedor com o contexto da conversa e retomar a conversa quando aparece um motivo concreto.',
     desafios: [
       {
         titulo: 'Público diversificado com motivações distintas',
@@ -159,13 +166,13 @@ export const FABRICAS: FabricaPage[] = [
       'Menos lead pago perdido por falta de retorno',
       'Visão do que aconteceu com cada oportunidade',
     ],
-    diferencialDexi:
-      'O Fykos não é um robô de respostas prontas: trabalha com os dados da concessionária para decidir quem merece atenção agora e qual é a próxima ação, com regras definidas e o vendedor nas decisões que importam.',
+    comoTrabalha:
+      'A Dexi Digital começa pela decisão de onde a IA chega mais perto da venda, não pela ferramenta. O Fykos não é um robô de respostas prontas: trabalha com os dados da concessionária para decidir quem merece atenção agora e qual é a próxima ação, com regras definidas e o vendedor nas decisões que importam.',
     faq: [
       {
         question: 'O Fykos funciona para concessionárias de motos?',
         answer:
-          'Funciona para operações em que cada oportunidade tem valor alto e os dados estão em mais de um sistema. Se esse é o caso da sua concessionária, a conversa de aderência avalia antes de qualquer compromisso.',
+          'Funciona para operações em que cada oportunidade vale muito e os dados estão em mais de um sistema. Se esse é o caso da sua concessionária, a conversa de 30 minutos avalia antes de qualquer compromisso.',
       },
       {
         question: 'Preciso trocar o sistema que uso hoje?',
@@ -173,24 +180,24 @@ export const FABRICAS: FabricaPage[] = [
           'Não. O Fykos atua sobre os sistemas comerciais existentes, sem exigir que a concessionária substitua o CRM.',
       },
     ],
-    ctaText: 'Avaliar aderência para concessionária de motos',
   },
   {
     slug: 'seguranca-sustentabilidade',
     resumo: 'Comprador que pesquisa muito antes de decidir e espera atendimento consultivo.',
     brand: 'Segurança e Sustentabilidade',
-    metaTitle: 'IA para Concessionárias de Segurança e Sustentabilidade',
+    h1: 'Segurança e eletrificação: IA só vale se quem pesquisa muito chega à venda.',
+    metaTitle: 'IA para concessionárias de eletrificação',
     metaDescription:
-      'Concessionárias de marcas de segurança e eletrificação: o comprador que pesquisa muito atendido com contexto e no momento certo, com o Fykos.',
+      'Segurança e eletrificação: a Dexi Digital decide onde a IA acompanha quem pesquisa muito até a venda e implementa com os sistemas da loja.',
     keywords: [
       'IA concessionária veículos elétricos',
       'tecnologia dealer sustentabilidade',
       'CRM veículos eletrificados Brasil',
       'leads concessionária premium segurança',
-      'Fykos eletrificação',
+      'IA para concessionárias de eletrificação',
     ],
     answerSnippet:
-      'O comprador de marcas focadas em segurança e eletrificação pesquisa muito antes de decidir e espera atendimento consultivo. O Fykos, da Dexi Digital, qualifica cada contato, entrega ao vendedor o contexto da conversa e retoma a oportunidade quando aparece um motivo concreto, para que o lead que custou caro não esfrie no meio da pesquisa.',
+      'O comprador de marcas focadas em segurança e eletrificação pesquisa muito antes de decidir e espera atendimento consultivo. A Dexi Digital trabalha com a loja para decidir onde a IA acompanha esse comprador até a venda: qualificar cada contato, entregar ao vendedor o contexto da conversa e retomar a conversa quando aparece um motivo concreto.',
     desafios: [
       {
         titulo: 'Transição para eletrificação',
@@ -231,8 +238,8 @@ export const FABRICAS: FabricaPage[] = [
       'Menos lead pago perdido durante a fase de pesquisa',
       'Visão do que aconteceu com cada oportunidade',
     ],
-    diferencialDexi:
-      'Um CRM organiza o atendimento que a equipe conduz. O Fykos atua sobre esse registro e sobre os sinais da operação para dizer quem merece atenção agora, com regras definidas e o vendedor nas decisões. É uma camada de inteligência comercial, não um substituto do CRM.',
+    comoTrabalha:
+      'A Dexi Digital começa pela decisão de onde a IA chega mais perto da venda e implementa sobre o que a loja já usa. Um CRM organiza o atendimento que a equipe conduz. O Fykos atua sobre esse registro e sobre os sinais da operação para dizer quem merece atenção agora, com regras definidas e o vendedor nas decisões. É uma camada de IA sobre o CRM, não um substituto dele.',
     faq: [
       {
         question: 'O Fykos responde dúvidas técnicas sobre modelos híbridos e elétricos?',
@@ -242,27 +249,27 @@ export const FABRICAS: FabricaPage[] = [
       {
         question: 'Preciso trocar o DMS ou o CRM?',
         answer:
-          'Não. O Fykos atua sobre os sistemas existentes. A Dexi tem capacidade de integrá-lo ao CRM, ao DMS ou ao ERP da operação quando o projeto pede.',
+          'Não. O Fykos atua sobre os sistemas existentes. Quando o projeto pede, a Dexi Digital conecta o Fykos ao CRM, ao DMS ou ao ERP da operação.',
       },
     ],
-    ctaText: 'Avaliar aderência para concessionária de veículos premium',
   },
   {
     slug: 'luxo-tecnologia',
-    resumo: 'Lead de alto ticket que não pode receber resposta tardia nem genérica.',
+    resumo: 'Cliente de alto ticket que não pode receber resposta tardia nem genérica.',
     brand: 'Luxo e Tecnologia',
-    metaTitle: 'IA para Concessionárias de Luxo e Tecnologia',
+    h1: 'Luxo e tecnologia: IA só vale se o cliente de alto ticket chega à venda.',
+    metaTitle: 'IA para concessionárias de luxo e tecnologia',
     metaDescription:
-      'Concessionárias de luxo e tecnologia: o lead de alto ticket atendido com contexto e a base acionada quando algo muda, com o Fykos.',
+      'Luxo e tecnologia: a Dexi Digital decide onde a IA leva o cliente de alto ticket à venda e implementa com os sistemas da loja que você já usa.',
     keywords: [
       'IA concessionária luxo',
       'tecnologia dealer premium',
       'CRM marcas luxo Brasil',
       'leads concessionária alto ticket',
-      'Fykos premium',
+      'IA para concessionárias de luxo',
     ],
     answerSnippet:
-      'No mercado de luxo, um lead respondido tarde ou com informação genérica é venda perdida. O Fykos, da Dexi Digital, atende com qualificação e contexto, passa ao consultor no momento certo e aponta quais oportunidades da base merecem atenção agora, para que o lead que custou caro vire receita.',
+      'No mercado de luxo, um contato respondido tarde ou com informação genérica é venda perdida. A Dexi Digital trabalha com a loja para decidir onde a IA leva o cliente de alto ticket à venda: atender com qualificação e contexto, passar ao consultor no momento certo e apontar quais clientes merecem atenção agora.',
     desafios: [
       {
         titulo: 'Ticket alto exige atendimento impecável',
@@ -298,13 +305,13 @@ export const FABRICAS: FabricaPage[] = [
       },
     ],
     resultadosEsperados: [
-      'Lead de alto ticket atendido com contexto e no momento certo',
-      'Oportunidades da base retomadas quando há motivo concreto',
+      'Cliente de alto ticket atendido com contexto e no momento certo',
+      'Clientes da base retomados quando há motivo concreto',
       'Consultor dedicado a quem está perto de decidir',
       'Visão do que aconteceu com cada oportunidade',
     ],
-    diferencialDexi:
-      'O CRM organiza o funil e o histórico. O Fykos trabalha sobre eles: identifica a oportunidade que merece atenção agora, executa a próxima ação dentro de regras definidas e registra o que aconteceu. As decisões que pedem uma pessoa continuam com o consultor.',
+    comoTrabalha:
+      'A Dexi Digital começa pela decisão de onde a IA chega mais perto da venda e implementa sobre o que a loja já usa. O CRM organiza o funil e o histórico. O Fykos trabalha sobre eles: identifica a oportunidade que merece atenção agora, executa a próxima ação dentro de regras definidas e registra o que aconteceu. As decisões que pedem uma pessoa continuam com o consultor.',
     faq: [
       {
         question: 'O Fykos respeita o padrão de comunicação da marca?',
@@ -314,27 +321,27 @@ export const FABRICAS: FabricaPage[] = [
       {
         question: 'Consigo usar o Fykos junto com os sistemas da montadora?',
         answer:
-          'O Fykos atua sobre os sistemas existentes, sem substituí-los. A Dexi tem capacidade de integrá-lo ao CRM, ao DMS ou a outros sistemas quando o projeto pede; com sistemas da montadora, depende do acesso que ela libera.',
+          'O Fykos atua sobre os sistemas existentes, sem substituí-los. Quando o projeto pede, a Dexi Digital conecta o Fykos ao CRM, ao DMS ou a outros sistemas; com sistemas da montadora, depende do acesso que ela libera.',
       },
     ],
-    ctaText: 'Avaliar aderência para concessionária premium',
   },
   {
     slug: 'performance-premium',
-    resumo: 'Compra decidida por desempenho e status, em que cada lead que esfria custa caro.',
+    resumo: 'Compra decidida por desempenho e status, em que a demora na resposta manda o cliente para outra loja.',
     brand: 'Performance Premium',
-    metaTitle: 'IA para Concessionárias de Marcas de Performance',
+    h1: 'Marcas de performance: IA só vale se o cliente de alto ticket chega à venda.',
+    metaTitle: 'IA para concessionárias de performance',
     metaDescription:
-      'Concessionárias de marcas de performance: o lead de alto ticket qualificado, com contexto para o vendedor e retomado quando algo muda.',
+      'Marcas de performance: a Dexi Digital decide onde a IA leva o cliente de alto ticket à venda e implementa com os sistemas da loja que você já usa.',
     keywords: [
       'IA concessionária performance',
       'tecnologia dealer esportivo',
       'CRM marcas performance Brasil',
       'leads concessionária alto ticket',
-      'Fykos performance',
+      'IA para concessionárias de performance',
     ],
     answerSnippet:
-      'O comprador de performance decide por desempenho e status, e um lead de alto ticket que esfria custa caro. O Fykos, da Dexi Digital, qualifica cada contato, entrega ao vendedor o contexto da conversa e aponta quais oportunidades da base merecem atenção agora, para que a verba que trouxe o lead vire venda.',
+      'O comprador de performance decide por desempenho e status, e não espera por resposta. A Dexi Digital trabalha com a loja para decidir onde a IA leva o cliente de alto ticket à venda: qualificar cada contato, entregar ao vendedor o contexto da conversa e apontar quais clientes merecem atenção agora.',
     desafios: [
       {
         titulo: 'Lead premium não espera',
@@ -370,25 +377,24 @@ export const FABRICAS: FabricaPage[] = [
       },
     ],
     resultadosEsperados: [
-      'Lead de alto ticket qualificado antes de chegar ao vendedor',
+      'Cliente de alto ticket qualificado antes de chegar ao vendedor',
       'Oportunidades paradas retomadas quando há motivo concreto',
       'Vendedor novo atendendo com o contexto de cada contato',
       'Visão do que aconteceu com cada oportunidade',
     ],
-    diferencialDexi:
-      'O CRM organiza o funil e o histórico de atendimento. O Fykos parte de outra pergunta: qual oportunidade merece atenção agora? Ele identifica, prioriza e executa a próxima ação dentro de regras definidas, para que o lead de alto ticket que custou caro não esfrie.',
+    comoTrabalha:
+      'O CRM organiza o funil e o histórico de atendimento. A Dexi Digital parte de outra pergunta: qual oportunidade merece atenção agora? O Fykos identifica, prioriza e executa a próxima ação dentro de regras definidas, para que o cliente de alto ticket não esfrie sem resposta.',
     faq: [
       {
         question: 'O Fykos se conecta aos sistemas da montadora?',
         answer:
-          'O Fykos atua sobre os sistemas da concessionária, sem substituí-los. A Dexi tem capacidade de integrá-lo ao CRM, ao DMS ou ao ERP quando o projeto pede; com plataformas da montadora, depende do acesso que o fabricante libera.',
+          'O Fykos atua sobre os sistemas da concessionária, sem substituí-los. Quando o projeto pede, a Dexi Digital conecta o Fykos ao CRM, ao DMS ou ao ERP; com plataformas da montadora, depende do acesso que o fabricante libera.',
       },
       {
-        question: 'Quanto custa implementar o Fykos?',
+        question: 'Quanto custa implementar?',
         answer:
-          'O investimento varia conforme o porte da operação. Na conversa de aderência, olhamos a operação atual e avaliamos se o Fykos faz sentido financeiro antes de qualquer compromisso.',
+          'O investimento varia conforme o porte da operação. Na conversa de 30 minutos, olhamos a operação atual e avaliamos se o projeto faz sentido financeiro antes de qualquer compromisso.',
       },
     ],
-    ctaText: 'Avaliar aderência para concessionária de performance',
   },
 ];

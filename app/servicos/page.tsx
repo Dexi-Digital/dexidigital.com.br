@@ -1,32 +1,44 @@
 import { buildMeta } from '@/lib/seo/meta';
 import Link from 'next/link';
-import TrackedCTA from '@/components/ui/TrackedCTA';
+import CtaFinal from '@/components/secoes/CtaFinal';
+import LinkEvento from '@/components/ui/LinkEvento';
 
-export const metadata = buildMeta({
-  title: 'Serviços | Fykos, engenharia de dados e software sob medida',
-  description:
-    'O Fykos, engenharia de dados e software sob medida para que as oportunidades da operação virem receita e previsibilidade de venda.',
-  path: '/servicos',
-});
+export const metadata = {
+  ...buildMeta({
+    title: 'O que a Dexi Digital implementa',
+    description:
+      'Depois de decidir onde a IA vale, a Dexi Digital implementa com o Fykos, com software sob medida ou organizando os dados da sua operação.',
+    path: '/servicos',
+  }),
+  // O helper não repete a marca quando o título já a traz; o título final
+  // desta página termina com a marca mesmo assim (46 caracteres).
+  title: { absolute: 'O que a Dexi Digital implementa | Dexi Digital' },
+};
+
+const LINK_TEXTO =
+  'text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] transition-base';
 
 export default function ServicesPage() {
   const services = [
     {
-      title: 'Fykos: inteligência e execução comercial',
+      title: 'Fykos',
       href: '/o-fykos',
+      linkTexto: 'Conhecer o Fykos →',
+      fykos: true,
       description:
-        'Inteligência e execução comercial para que as oportunidades da sua base virem receita e previsibilidade de venda. O Fykos identifica o que merece atenção, prioriza a próxima ação e executa com regras definidas, em jornadas consultivas e operações multiunidade.',
+        'O Fykos é o produto que a Dexi Digital desenvolveu. Ele identifica o que merece atenção, prioriza a próxima ação e executa com regras definidas, em jornadas consultivas e operações multiunidade.',
       benefits: [
         'Prioriza oportunidades com contexto e critérios comerciais',
         'Atendimento com qualificação e passagem ao vendedor com o histórico',
         'Retoma a carteira quando uma condição relevante muda',
         'Regras, supervisão humana nas exceções e trilha auditável',
       ],
-      featured: true,
     },
     {
-      title: 'Desenvolvimento de Sistemas de Missão Crítica',
+      title: 'Software sob medida com IA',
       href: '/servicos/software-sob-medida',
+      linkTexto: 'Saiba mais sobre software sob medida com IA →',
+      fykos: false,
       description:
         'Engenharia para criar sistemas sob medida que se conectam aos sistemas e processos centrais da empresa, com IA onde ela resolve um problema do negócio.',
       benefits: [
@@ -37,8 +49,10 @@ export default function ServicesPage() {
       ],
     },
     {
-      title: 'Engenharia de Dados & Ativos de Inteligência',
+      title: 'Dados organizados para decidir',
       href: '/servicos/inteligencia-de-dados',
+      linkTexto: 'Saiba mais sobre dados organizados para decidir →',
+      fykos: false,
       description:
         'Organizamos os dados da operação para que a decisão comercial saia de dado, não de achismo. É a base que dá contexto ao Fykos para priorizar e agir.',
       benefits: [
@@ -56,13 +70,14 @@ export default function ServicesPage() {
       <section className="section-hero-premium py-24 md:py-32 border-b border-[var(--border-subtle)]">
         <div className="container">
           <div className="max-w-4xl mx-auto text-center">
-            <p className="text-overline mb-4 animate-fade-in-up-subtle">Soluções Enterprise</p>
+            <p className="text-overline mb-4 animate-fade-in-up-subtle">Implementação</p>
             <h1 className="text-display-xl md:text-display-2xl text-[var(--text-primary)] mb-6 animate-fade-in-up delay-75">
-              Tecnologia para <span className="text-display-gradient">decisões comerciais</span>
+              O que a Dexi Digital implementa,{' '}
+              <span className="text-display-gradient">depois de decidir onde a IA vale.</span>
             </h1>
             <p className="text-lead max-w-2xl mx-auto animate-fade-in-up delay-100">
-              Inteligência e execução comercial, software com IA integrada e inteligência de dados
-              para que as oportunidades da sua base virem receita e previsibilidade de venda.
+              A decisão vem primeiro. Em seguida, escolhemos entre estas frentes a que chega mais
+              perto da venda na sua operação.
             </p>
           </div>
         </div>
@@ -98,9 +113,15 @@ export default function ServicesPage() {
                           </li>
                         ))}
                       </ul>
-                      <Link href={service.href} className="text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] transition-base">
-                        Saiba mais sobre {service.title} →
-                      </Link>
+                      {service.fykos ? (
+                        <LinkEvento href={service.href} evento={{ tipo: 'fykos_click' }} className={LINK_TEXTO}>
+                          {service.linkTexto}
+                        </LinkEvento>
+                      ) : (
+                        <Link href={service.href} className={LINK_TEXTO}>
+                          {service.linkTexto}
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -110,31 +131,11 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="section-cta-premium text-white">
-        <div className="container">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-xs font-bold tracking-[0.15em] uppercase text-white mb-4">
-              CONVERSA DE ADERÊNCIA
-            </p>
-            <h2 className="text-display-lg text-white mb-5">
-              Pronto para começar?
-            </h2>
-            <p className="text-lg text-white/70 mb-10">
-              Uma conversa para entender sua operação, os dados disponíveis e se existe uma
-              oportunidade concreta. Sem compromisso e sem pedir dados confidenciais de carteira
-              nesta etapa.
-            </p>
-            <TrackedCTA
-              type="aderencia"
-              location="servicos-cta-final"
-              variant="white"
-              text="Solicitar conversa de aderência"
-            />
-          </div>
-        </div>
-      </section>
+      <CtaFinal
+        titulo="Descubra onde a IA vende na sua empresa."
+        texto="Você conta como vende hoje. Nós apontamos onde a IA pode chegar mais perto da venda e dizemos com clareza se não fizer sentido."
+        seg="geral"
+      />
     </main>
   );
 }
-

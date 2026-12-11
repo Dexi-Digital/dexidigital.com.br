@@ -4,13 +4,17 @@ import { notFound } from 'next/navigation';
 import { GRUPOS, findGrupo } from '@/lib/seo';
 import { FAQSchema } from '@/components/seo/FAQSchema';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
-import TrackedCTA from '@/components/ui/TrackedCTA';
+import CtaUnico, { MicrotextoCta } from '@/components/ui/CtaUnico';
+import LinkEvento from '@/components/ui/LinkEvento';
+import CtaFinal from '@/components/secoes/CtaFinal';
 import { ConteudosRelacionados } from '@/components/seo/ConteudosRelacionados';
 import { buildMeta } from '@/lib/seo/meta';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
+
+const LINK_TEXTO = 'text-sm font-semibold text-[var(--text-link)] hover:text-[var(--text-link-hover)] hover:underline';
 
 export async function generateStaticParams() {
   return GRUPOS.map((g) => ({ slug: g.slug }));
@@ -30,6 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
+// Perfil de grupo: o CTA sai com o rótulo "no meu grupo".
 export default async function GrupoPage({ params }: PageProps) {
   const { slug } = await params;
   const data = findGrupo(slug);
@@ -49,6 +54,11 @@ export default async function GrupoPage({ params }: PageProps) {
       <section className="section-hero-premium py-24 md:py-32 border-b border-[var(--border-subtle)]">
         <div className="container">
           <div className="max-w-4xl mx-auto">
+            <p className="mb-6">
+              <Link href="/automotivo" className={LINK_TEXTO}>
+                ← Ver todas as páginas para concessionárias
+              </Link>
+            </p>
             <nav className="text-sm text-[var(--text-tertiary)] mb-6">
               <Link href="/" className="hover:text-[var(--color-primary-500)]">Home</Link>
               <span className="mx-2">/</span>
@@ -58,8 +68,7 @@ export default async function GrupoPage({ params }: PageProps) {
             </nav>
             <p className="text-overline mb-4 animate-fade-in-up-subtle">IA PARA {data.nome.toUpperCase()}</p>
             <h1 className="text-display-xl md:text-display-2xl text-[var(--text-primary)] mb-6 animate-fade-in-up delay-75">
-              Inteligência comercial para{' '}
-              <span className="text-display-gradient">{data.nome}</span>
+              {data.h1}
             </h1>
             <p className="text-lead text-[var(--text-secondary)] max-w-3xl mb-8 animate-fade-in-up delay-100">
               {data.answerSnippet}
@@ -71,13 +80,9 @@ export default async function GrupoPage({ params }: PageProps) {
                 </span>
               ))}
             </div>
-            <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up delay-150">
-              <TrackedCTA
-                type="aderencia"
-                location={`grupos-${data.slug}-hero`}
-                variant="primary"
-                text="Avaliar aderência da minha operação"
-              />
+            <div className="animate-fade-in-up delay-150">
+              <CtaUnico local="hero" seg="automotivo" variante="grupo" />
+              <MicrotextoCta className="mt-4 text-[var(--text-tertiary)]" />
             </div>
           </div>
         </div>
@@ -100,11 +105,18 @@ export default async function GrupoPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Soluções */}
+      {/* Como atua */}
       <section className="section-lg">
         <div className="container">
           <div className="max-w-5xl mx-auto">
-            <h2 className="text-h2 mb-10">Como o Fykos atua no grupo</h2>
+            <h2 className="text-h2 mb-4">Como a IA atua no grupo</h2>
+            <p className="text-body text-[var(--text-secondary)] mb-10 max-w-3xl">
+              A implementação usa o Fykos, o produto que a Dexi Digital desenvolveu, sobre os sistemas que cada
+              unidade já usa.{' '}
+              <LinkEvento href="/o-fykos" evento={{ tipo: 'fykos_click' }} className={LINK_TEXTO}>
+                Conhecer o Fykos →
+              </LinkEvento>
+            </p>
             <div className="space-y-8">
               {data.solucoes.map((s, i) => (
                 <div key={s.titulo} className="card card-interactive p-8">
@@ -124,7 +136,7 @@ export default async function GrupoPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Resultados */}
+      {/* Onde está o valor */}
       <section className="section-lg bg-[var(--bg-surface)] border-y border-[var(--border-subtle)]">
         <div className="container">
           <div className="max-w-4xl mx-auto text-center">
@@ -140,13 +152,13 @@ export default async function GrupoPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Diferencial */}
+      {/* Como a Dexi Digital trabalha */}
       <section className="section-lg">
         <div className="container">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-h2 mb-6">O diferencial da Dexi</h2>
+            <h2 className="text-h2 mb-6">Como a Dexi Digital trabalha</h2>
             <p className="text-lg text-[var(--text-secondary)] leading-relaxed">
-              {data.diferencialDexi}
+              {data.comoTrabalha}
             </p>
           </div>
         </div>
@@ -176,31 +188,12 @@ export default async function GrupoPage({ params }: PageProps) {
 
       <ConteudosRelacionados caminho={`/setores/grupos/${data.slug}`} />
 
-      {/* CTA Final */}
-      <section className="section-lg border-t border-[var(--border-subtle)]">
-        <div className="container">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-overline mb-4">CONVERSA DE ADERÊNCIA</p>
-            <h2 className="text-h2 mb-4">Faz sentido para o seu grupo?</h2>
-            <p className="text-lead text-[var(--text-secondary)] mb-8">
-              Uma conversa para entender sua operação, os dados disponíveis e se existe uma
-              oportunidade concreta. Sem compromisso e sem pedir dados confidenciais de carteira
-              nesta etapa.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <TrackedCTA
-                type="aderencia"
-                location={`grupos-${data.slug}-cta-final`}
-                variant="primary"
-                text="Solicitar conversa de aderência"
-              />
-              <Link href="/comparativo/dexi-vs-crm-tradicional" className="btn btn-secondary">
-                CRM e inteligência comercial
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CtaFinal
+        titulo="Descubra onde a IA vende no seu grupo."
+        texto="Você conta como o grupo vende hoje. Nós apontamos onde a IA pode chegar mais perto da venda e dizemos com clareza se não fizer sentido."
+        seg="automotivo"
+        variante="grupo"
+      />
     </main>
   );
 }
