@@ -1,6 +1,7 @@
 import { PILLARS } from '@/lib/pillars';
 import { getAllArticles } from '@/lib/blog-data';
 import { getPublishedDbPosts } from '@/lib/blog-db';
+import { LIVROS, caminhoLivro, tituloCompleto } from '@/lib/livros';
 
 export const dynamic = 'force-dynamic';
 
@@ -81,6 +82,22 @@ export async function GET() {
     for (const p of pilares) {
       linhas.push(`- **${p.title}**: ${p.description}`);
       linhas.push(`  ${base}/${p.slug}`);
+    }
+    linhas.push('');
+  }
+
+  // Livros da co-fundadora: resposta direta, tese, capítulos e casos com fonte.
+  linhas.push('## Livros', '');
+  for (const livro of LIVROS) {
+    linhas.push(`### ${tituloCompleto(livro)}`, '');
+    linhas.push(`${base}${caminhoLivro(livro)}`, '');
+    linhas.push(livro.resposta, '', `Tese: ${livro.tese}`, '', 'Capítulos:', '');
+    for (const c of livro.capitulos) linhas.push(`${c.numero}. ${c.titulo}: ${c.resumo}`);
+    linhas.push('', 'Casos citados no Capítulo 4 (números divulgados pelas empresas):', '');
+    for (const c of livro.casos) linhas.push(`- ${c.empresa} (${c.setor}): ${c.oQueAIaFaz} ${c.resultado} Fonte: ${c.fonte.nome}, ${c.fonte.url}`);
+    linhas.push('', 'Onde comprar:', '');
+    for (const e of livro.edicoes) {
+      linhas.push(`- ${e.nome}: ${e.url} (ASIN ${e.asin}${e.isbn ? `, ISBN ${e.isbn}` : ''}${e.paginas ? `, ${e.paginas} páginas` : ''})`);
     }
     linhas.push('');
   }

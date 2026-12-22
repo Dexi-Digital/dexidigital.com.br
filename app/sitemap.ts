@@ -10,6 +10,7 @@ import { getAllArticles } from '@/lib/blog-data';
 import { getPublishedDbPosts } from '@/lib/blog-db';
 import { PILLARS, temaForaDoIndice } from '@/lib/pillars';
 import { ultimaEdicao, maisRecente } from '@/lib/datas-paginas';
+import { LIVROS, caminhoLivro } from '@/lib/livros';
 
 export const dynamic = 'force-dynamic';
 
@@ -101,6 +102,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // /produtos/webos e /noticias estão com noindex desde o reposicionamento de
   // dez/2026: continuam no ar, fora do sitemap.
 
+  // Livros da autora (vira série: cada livro novo entra em lib/livros.ts).
+  const livros = LIVROS.map((l) =>
+    url(caminhoLivro(l), [`app/livros/${l.slug}`, 'lib/livros.ts'], 'monthly', 0.8),
+  );
+
   const institucionais = [
     url('/sobre', ['app/sobre'], 'monthly', 0.6),
     url('/contato', ['app/contato'], 'monthly', 0.8),
@@ -154,6 +160,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...guias,
     ...glossario,
     ...integracoes,
+    ...livros,
     ...institucionais,
     ...pilares,
     ...blog,

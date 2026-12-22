@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
 
     // Validate type
     // O Checklist de Qualidade saiu em out/2026 (o PDF nunca existiu).
-    const validTypes = ['calculator'] as const;
+    const validTypes = ['calculator', 'livro'] as const;
     type ValidType = typeof validTypes[number];
 
     if (!validTypes.includes(type as ValidType)) {
@@ -143,6 +143,7 @@ export async function POST(request: NextRequest) {
 function getDefaultTitle(type: string): string {
   const titles: Record<string, string> = {
     calculator: 'Calculadora de ROI em Dados',
+    livro: 'Amostra do livro O Big Bang da IA',
   };
   return titles[type] || 'Material Dexi Digital';
 }

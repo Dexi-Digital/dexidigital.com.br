@@ -1,5 +1,8 @@
 import { Resend } from 'resend';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { escaparHtml } from '@/lib/lead-aderencia';
+import { BIG_BANG_DA_IA, caminhoLivro } from '@/lib/livros';
 
 // Lazy initialization of Resend client (avoid build-time errors)
 let resendInstance: Resend | null = null;
@@ -21,7 +24,7 @@ const INTERNAL_EMAIL = process.env.INTERNAL_NOTIFICATION_EMAIL || 'contato@dexid
 export interface LeadData {
   nome: string;
   email: string;
-  type: 'calculator';
+  type: 'calculator' | 'livro';
   title: string;
   // Calculator specific data
   roiData?: {
@@ -34,9 +37,9 @@ export interface LeadData {
   };
 }
 
-// Template do único material com envio por e-mail. O Checklist de Qualidade
-// saiu em out/2026: o PDF nunca existiu e o tema era de software house.
-const emailTemplates = {
+// Materiais com envio por e-mail. O Checklist de Qualidade saiu em out/2026:
+// o PDF nunca existiu e o tema era de software house.
+const emailTemplates: Record<LeadData['type'], { subject: string; getHtml: (nome: string, roiData?: LeadData['roiData']) => string }> = {
   calculator: {
     subject: '📊 Sua simulação de ROI',
     getHtml: (nome: string, roiData?: LeadData['roiData']) => {
@@ -92,7 +95,58 @@ const emailTemplates = {
       `;
     },
   },
+  livro: {
+    subject: 'Sua amostra de O Big Bang da IA (Prefácio e Capítulo 4)',
+    getHtml: (nome: string) => {
+      const livro = BIG_BANG_DA_IA;
+      const ebook = livro.edicoes.find((e) => e.formato === 'EBook')!;
+      const pagina = `https://dexidigital.com.br${caminhoLivro(livro)}`;
+      return `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+  <div style="background: #0b0e13; padding: 30px; border-radius: 12px 12px 0 0;">
+    <p style="color: #9aa3b2; margin: 0 0 6px; font-size: 13px; letter-spacing: 2px;">AMOSTRA GRATUITA</p>
+    <h1 style="color: #ECE8DF; margin: 0; font-size: 24px;">${livro.titulo}</h1>
+  </div>
+
+  <div style="background: #fff; padding: 30px; border: 1px solid #e5e7eb; border-top: none;">
+    <h2 style="color: #1a1a2e; margin-top: 0;">Olá, ${escaparHtml(nome)}!</h2>
+
+    <p>A amostra está em anexo, em PDF: o Prefácio e o Capítulo 4, "Onde a IA Já Gera Valor no Brasil", com os casos de Itaú, TIM e SulAmérica e as fontes de cada número.</p>
+
+    <p>Se quiser ler o livro inteiro, são 12 capítulos, e o eBook está no Kindle Unlimited.</p>
+
+    <a href="${ebook.url}" style="display: inline-block; background: #0b0e13; color: #ECE8DF; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">Ver o livro na Amazon</a>
+
+    <p style="margin-top: 28px;">Boa leitura,<br>${livro.autora.nome}</p>
+
+    <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 30px 0;">
+    <p style="font-size: 14px; color: #6b7280;">Recebeu este e-mail porque pediu a amostra em <a href="${pagina}" style="color: #6b7280;">dexidigital.com.br</a>.</p>
+  </div>
+
+  <div style="background: #f8fafc; padding: 20px; border-radius: 0 0 12px 12px; text-align: center; font-size: 14px; color: #6b7280;">
+    <p style="margin: 0;">Dexi Digital | Tecnologia para decisões comerciais de alto valor</p>
+    <p style="margin: 10px 0 0;">Uberlândia, MG | contato@dexidigital.com.br</p>
+  </div>
+</body>
+</html>
+      `;
+    },
+  },
 };
+
+/** Anexos por material: só a amostra do livro tem. Arquivo fora de /public. */
+async function anexosDe(type: LeadData['type']) {
+  if (type !== 'livro') return undefined;
+  const { arquivo, nomeAnexo } = BIG_BANG_DA_IA.amostra;
+  const content = await readFile(path.join(process.cwd(), arquivo));
+  return [{ filename: nomeAnexo, content }];
+}
 
 // Send lead magnet email to user
 export async function sendLeadMagnetEmail(data: LeadData): Promise<{ success: boolean; error?: string }> {
@@ -100,12 +154,15 @@ export async function sendLeadMagnetEmail(data: LeadData): Promise<{ success: bo
     const template = emailTemplates[data.type];
     const html = template.getHtml(data.nome, data.roiData);
 
+    const attachments = await anexosDe(data.type);
+
     const resend = getResend();
     const { error } = await resend.emails.send({
       from: FROM_EMAIL,
       to: data.email,
       subject: template.subject,
       html,
+      ...(attachments ? { attachments } : {}),
     });
 
     if (error) {
@@ -124,8 +181,9 @@ export async function sendLeadMagnetEmail(data: LeadData): Promise<{ success: bo
 export async function sendInternalNotification(data: LeadData): Promise<void> {
   try {
     const resend = getResend();
-    const typeLabels = {
+    const typeLabels: Record<LeadData['type'], string> = {
       calculator: 'Calculadora ROI',
+      livro: 'Amostra do livro O Big Bang da IA',
     };
 
     await resend.emails.send({

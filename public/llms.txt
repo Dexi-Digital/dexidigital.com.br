@@ -41,6 +41,10 @@ Depois de decidir onde a IA vale, a Dexi Digital implementa com o Fykos, com sof
 - [Setores automotivos](https://dexidigital.com.br/setores): páginas por perfil de fábrica e de grupo automotivo
 - [Guias](https://dexidigital.com.br/guias): transformação digital na concessionária, IA na venda de veículos e como escolher o CRM
 
+## Livro
+
+- [O Big Bang da IA](https://dexidigital.com.br/livros/o-big-bang-da-ia): livro de Lorrayne Paraiso, co-fundadora e CTO da Dexi Digital (mar/2026). Trata a IA como mudança de infraestrutura: a IA baixa o custo de interpretar contexto e apoiar decisões. 12 capítulos, com casos de Itaú, TIM e SulAmérica, riscos, governança e liderança. eBook na Amazon.com.br (ASIN B0GRX7K2B8) e impresso na Amazon.com (ISBN 9798251520651).
+
 ## Glossário
 
 Definições curtas, uma página por termo: o formato mais direto para responder "o que é X" no contexto de operação comercial com IA.

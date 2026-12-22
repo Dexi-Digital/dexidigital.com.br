@@ -46,7 +46,7 @@ export interface PageMeta {
   description: string;
   /** Caminho da página ("/guias"). Vira canonical e og:url. */
   path: string;
-  type?: 'website' | 'article';
+  type?: 'website' | 'article' | 'book';
   image?: ImagemOg;
   keywords?: string[];
   /** Página fora do índice (o link continua sendo seguido). */
@@ -56,6 +56,10 @@ export interface PageMeta {
   publishedTime?: string;
   modifiedTime?: string;
   authors?: string[];
+  /** Só para type 'book': og:book:isbn e og:book:release_date. */
+  isbn?: string;
+  releaseDate?: string;
+  tags?: string[];
 }
 
 /** Corta na última palavra inteira que cabe em `max`, com reticências. */
@@ -115,6 +119,10 @@ export function buildMeta(page: PageMeta): Metadata {
       ...(tipo === 'article' && page.publishedTime ? { publishedTime: page.publishedTime } : {}),
       ...(tipo === 'article' && page.modifiedTime ? { modifiedTime: page.modifiedTime } : {}),
       ...(tipo === 'article' && page.authors?.length ? { authors: page.authors } : {}),
+      ...(tipo === 'book' && page.authors?.length ? { authors: page.authors } : {}),
+      ...(tipo === 'book' && page.isbn ? { isbn: page.isbn } : {}),
+      ...(tipo === 'book' && page.releaseDate ? { releaseDate: page.releaseDate } : {}),
+      ...(tipo === 'book' && page.tags?.length ? { tags: page.tags } : {}),
     },
     twitter: {
       card: 'summary_large_image',
