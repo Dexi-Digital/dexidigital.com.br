@@ -136,6 +136,24 @@ export function getFykosSchema(descricao: string) {
   };
 }
 
+/**
+ * O Tekus como produto da Dexi Digital. Fica só em /o-tekus, pelo mesmo motivo do
+ * getFykosSchema: sem preço público, SoftwareApplication no layout daria erro.
+ */
+export function getTekusSchema(descricao: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': 'https://dexidigital.com.br/o-tekus#app',
+    name: 'Tekus',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    description: descricao,
+    url: 'https://dexidigital.com.br/o-tekus',
+    publisher: { '@id': 'https://dexidigital.com.br/#organization' },
+  };
+}
+
 export const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',

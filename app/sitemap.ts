@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const principais = [
     url('/', ['app/page.tsx'], 'weekly', 1),
     url('/o-fykos', ['app/o-fykos'], 'weekly', 0.95),
+    url('/o-tekus', ['app/o-tekus'], 'monthly', 0.9),
     url('/metodologia', ['app/metodologia'], 'monthly', 0.9),
   ];
 
