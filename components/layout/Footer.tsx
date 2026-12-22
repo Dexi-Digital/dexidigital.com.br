@@ -27,6 +27,7 @@ const colunas = [
       { name: 'Blog', href: '/blog' },
       { name: 'Guias', href: '/guias' },
       { name: 'Glossário', href: '/glossario-ia-automotiva' },
+      { name: 'Livro O Big Bang da IA', href: '/livros/o-big-bang-da-ia' },
       { name: 'Perguntas frequentes', href: '/faq' },
     ],
   },
