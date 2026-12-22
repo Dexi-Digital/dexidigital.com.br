@@ -36,6 +36,7 @@ const colunas = [
       { name: 'Sobre', href: '/sobre' },
       { name: 'Como trabalhamos', href: '/metodologia' },
       { name: 'Fykos', href: '/o-fykos', fykos: true },
+      { name: 'Tekus', href: '/o-tekus' },
       { name: 'Contato', href: '/contato' },
     ],
   },
